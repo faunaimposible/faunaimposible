@@ -1,0 +1,183 @@
+{
+ "formato": "top5",
+ "tema": "5 animales que parecen inventados",
+ "slug": "5-animales-que-parecen-inventados",
+ "caption": "5 animales que parecen inventados. Pero existen.\n\n5. Okapi (Okapia johnstoni). Tiene rayas de cebra en las patas, pero su pariente vivo más cercano es la jirafa. Vive en las selvas de la República Democrática del Congo y su lengua, de hasta 45 cm, le sirve hasta para limpiarse las orejas.\n\n4. Antílope saiga (Saiga tatarica). Su nariz abultada filtra el polvo en verano y calienta el aire frío en invierno. Habita las estepas de Asia central y ya existía en la era de los mamuts. En 2015 murieron más de 200.000 en pocas semanas en Kazajistán, por una bacteria.\n\n3. Dragón azul (Glaucus atlanticus). Es una babosa de mar de hasta 3 cm que flota en la superficie gracias al aire que traga. Se alimenta de carabelas portuguesas y guarda sus células urticantes para defenderse, así que mejor no tocarla.\n\n2. Aye-aye (Daubentonia madagascariensis). Es el mayor primate nocturno del mundo y vive en Madagascar. Golpea los troncos con su dedo medio, larguísimo y fino, y escucha dónde suena hueco para localizar larvas. Después roe la madera y las saca con ese mismo dedo.\n\n1. Camarón mantis pavo real (Odontodactylus scyllarus). Dispara su garra a unos 23 m/s, más de 80 km/h, con una aceleración de más de 10.000 veces la gravedad. Al golpear crea burbujas que, al estallar, dan un segundo impacto. Así rompe conchas de caracoles y cangrejos.\n\n¿Cuál te parece más raro? Guárdalo y mándaselo a quien no se lo vaya a creer.\n\nFuentes: Patek et al., Nature (2004); Kock et al., Science Advances (2018); Erickson et al., International Journal of Primatology (1998); UICN, Lista Roja; San Diego Zoo Wildlife Alliance.\n\nFotos: Лариса Артемьева (iNaturalist, CC0); Derek Keats (Flickr, CC BY 2.0); Лариса Артемьева (iNaturalist, CC0); lostandcold (Flickr, CC BY 2.0); Frank.Vassen (Flickr, CC BY 2.0); prilfish (Flickr, CC BY 2.0)\n\n#animales #faunaimposible #animalesraros #curiosidades #naturaleza",
+ "imagenes": [
+  "01.jpg",
+  "02.jpg",
+  "03.jpg",
+  "04.jpg",
+  "05.jpg",
+  "06.jpg",
+  "07.jpg"
+ ],
+ "especies": [
+  {
+   "nombre": "Aye-aye",
+   "latin": "Daubentonia madagascariensis"
+  },
+  {
+   "nombre": "Dragón azul",
+   "latin": "Glaucus atlanticus"
+  },
+  {
+   "nombre": "Camarón mantis pavo real",
+   "latin": "Odontodactylus scyllarus"
+  },
+  {
+   "nombre": "Antílope saiga",
+   "latin": "Saiga tatarica"
+  },
+  {
+   "nombre": "Okapi",
+   "latin": "Okapia johnstoni"
+  }
+ ],
+ "fotos": [
+  {
+   "autor": "Лариса Артемьева",
+   "licencia": "CC0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/108963028",
+   "titulo": "Saiga tatarica tatarica",
+   "openverse": "ad8520d9-8f92-4e63-979f-f6e001db2827"
+  },
+  {
+   "autor": "Derek Keats",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/93242958@N00/5269539626",
+   "titulo": "Okapi (Okapia johnstoni)",
+   "openverse": "427a2122-7f60-4f1c-82a0-6b975a437f07"
+  },
+  {
+   "autor": "Лариса Артемьева",
+   "licencia": "CC0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/78543300",
+   "titulo": "Saiga tatarica tatarica",
+   "openverse": "7299dcf4-0759-486f-a953-db5c51e3e272"
+  },
+  {
+   "autor": "lostandcold",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/65875897@N00/5480405423",
+   "titulo": "Glaucus atlanticus",
+   "openverse": "5d76d61a-3dec-435e-997b-5ac64769a24d"
+  },
+  {
+   "autor": "Frank.Vassen",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/42244964@N03/3897947810",
+   "titulo": "Aye-aye (Daubentonia madagascariensis), Tsimbazaza Zoo, Madagascar",
+   "openverse": "ba856e26-fa48-4b06-bd68-9986713b0993"
+  },
+  {
+   "autor": "prilfish",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/37707866@N00/923974479",
+   "titulo": "Mantis Shrimp - Odontodactylus scyllarus",
+   "openverse": "0780a5ce-ae3e-4db6-bcce-5419b3a1d040"
+  }
+ ],
+ "carrusel": {
+  "slides": [
+   {
+    "tipo": "portada",
+    "titulo": "5 animales que parecen inventados, pero existen",
+    "sub": "Narices raras, dedos imposibles y babosas azules. El número 1 te va a sorprender.",
+    "foto": "antilope-saiga-1"
+   },
+   {
+    "tipo": "item",
+    "num": "5",
+    "nombre": "Okapi",
+    "latin": "Okapia johnstoni",
+    "cuerpo": "Lleva rayas de cebra en las patas, pero su pariente vivo más cercano es la jirafa. Su lengua mide hasta 45 cm y le sirve hasta para limpiarse las orejas.",
+    "foto": "okapi-1"
+   },
+   {
+    "tipo": "item",
+    "num": "4",
+    "nombre": "Antílope saiga",
+    "latin": "Saiga tatarica",
+    "cuerpo": "Su nariz hinchada filtra el polvo en verano y calienta el aire en invierno. Vive en las estepas de Asia central y ya existía en la era de los mamuts.",
+    "foto": "antilope-saiga-2"
+   },
+   {
+    "tipo": "item",
+    "num": "3",
+    "nombre": "Dragón azul",
+    "latin": "Glaucus atlanticus",
+    "cuerpo": "Una babosa de mar de hasta 3 cm que flota en la superficie tragando aire. Se come a la carabela portuguesa y guarda sus células urticantes. Mejor no tocarla.",
+    "foto": "dragon-azul-1"
+   },
+   {
+    "tipo": "item",
+    "num": "2",
+    "nombre": "Aye-aye",
+    "latin": "Daubentonia madagascariensis",
+    "cuerpo": "Es el mayor primate nocturno del mundo. Golpea la madera con su dedo medio, larguísimo, y escucha dónde suena hueco. Roe un agujero y pesca las larvas con él.",
+    "foto": "aye-aye-1"
+   },
+   {
+    "tipo": "item",
+    "num": "1",
+    "nombre": "Camarón mantis pavo real",
+    "latin": "Odontodactylus scyllarus",
+    "cuerpo": "Dispara su garra a unos 23 m/s, más de 80 km/h. Al golpear crea burbujas que estallan y dan un segundo impacto. Rompe conchas de caracol y de cangrejo.",
+    "foto": "camaron-mantis-pavo-real-1"
+   },
+   {
+    "tipo": "cierre",
+    "titulo": "¿Cuál te parece más raro?",
+    "items": [
+     [
+      "5",
+      "Okapi"
+     ],
+     [
+      "4",
+      "Antílope saiga"
+     ],
+     [
+      "3",
+      "Dragón azul"
+     ],
+     [
+      "2",
+      "Aye-aye"
+     ],
+     [
+      "1",
+      "Camarón mantis"
+     ]
+    ],
+    "cta": "Guárdalo y mándaselo a quien no se lo vaya a creer"
+   }
+  ],
+  "caption": "5 animales que parecen inventados. Pero existen.\n\n5. Okapi (Okapia johnstoni). Tiene rayas de cebra en las patas, pero su pariente vivo más cercano es la jirafa. Vive en las selvas de la República Democrática del Congo y su lengua, de hasta 45 cm, le sirve hasta para limpiarse las orejas.\n\n4. Antílope saiga (Saiga tatarica). Su nariz abultada filtra el polvo en verano y calienta el aire frío en invierno. Habita las estepas de Asia central y ya existía en la era de los mamuts. En 2015 murieron más de 200.000 en pocas semanas en Kazajistán, por una bacteria.\n\n3. Dragón azul (Glaucus atlanticus). Es una babosa de mar de hasta 3 cm que flota en la superficie gracias al aire que traga. Se alimenta de carabelas portuguesas y guarda sus células urticantes para defenderse, así que mejor no tocarla.\n\n2. Aye-aye (Daubentonia madagascariensis). Es el mayor primate nocturno del mundo y vive en Madagascar. Golpea los troncos con su dedo medio, larguísimo y fino, y escucha dónde suena hueco para localizar larvas. Después roe la madera y las saca con ese mismo dedo.\n\n1. Camarón mantis pavo real (Odontodactylus scyllarus). Dispara su garra a unos 23 m/s, más de 80 km/h, con una aceleración de más de 10.000 veces la gravedad. Al golpear crea burbujas que, al estallar, dan un segundo impacto. Así rompe conchas de caracoles y cangrejos.\n\n¿Cuál te parece más raro? Guárdalo y mándaselo a quien no se lo vaya a creer.\n\nFuentes: Patek et al., Nature (2004); Kock et al., Science Advances (2018); Erickson et al., International Journal of Primatology (1998); UICN, Lista Roja; San Diego Zoo Wildlife Alliance.",
+  "hashtags": [
+   "#animales",
+   "#faunaimposible",
+   "#animalesraros",
+   "#curiosidades",
+   "#naturaleza"
+  ],
+  "cambios": [
+   "Portada: título con más gancho (\"..., pero existen\", 47 caracteres) y subtítulo nuevo que anticipa narices, dedos y babosas sin revelar el número 1 (81 caracteres, termina con la frase obligatoria). La foto sigue siendo la saiga (número 4), que no destripa nada y encaja con \"narices raras\".",
+   "Okapi: quitado \"cuerpo de caballo\", que es impreciso. Ahora dice solo que lleva rayas de cebra en las patas. Redacción más natural: \"le sirve hasta para limpiarse las orejas\" en lugar de \"le llega para\".",
+   "Aye-aye: corregido el método. Golpea la madera y escucha dónde suena hueco. Después roe un agujero y saca las larvas con el dedo. Antes parecía que solo usaba el dedo, y lo del \"eco\" era una simplificación discutible.",
+   "Dragón azul: \"unos 3 cm\" pasa a \"hasta 3 cm\", porque esa es la talla máxima habitual.",
+   "Camarón mantis: \"Su garra sale disparada\" pasa a \"Dispara su garra\", que es más directo. Se mantienen las cifras de Patek et al. (2004): unos 23 m/s y más de 10.000 g.",
+   "Caption: ajustados el aye-aye y el dragón azul para que coincidan con las diapositivas. Añadida la fuente Erickson et al., International Journal of Primatology (1998), que respalda lo del aye-aye.",
+   "Sin cambios: el caso de la saiga en 2015 (Kock et al., Science Advances, 2018), la lengua del okapi (14 a 18 pulgadas, unos 35 a 46 cm) y el aye-aye como mayor primate nocturno. Todos están contrastados.",
+   "Fotos y cierre: cada foto cuadra con su texto. El cierre cumple los límites y no se ha tocado.",
+   "Búsqueda web: solo pude hacer unas pocas consultas, porque se agotó el límite de búsquedas. Eso basta para aye-aye, okapi y dragón azul. Las cifras del camarón mantis y de la saiga las he contrastado de memoria con los artículos que citan."
+  ]
+ }
+}

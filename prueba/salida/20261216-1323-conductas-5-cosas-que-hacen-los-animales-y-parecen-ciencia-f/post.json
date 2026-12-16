@@ -1,0 +1,183 @@
+{
+ "formato": "conductas",
+ "tema": "5 cosas que hacen los animales y parecen ciencia ficción",
+ "slug": "5-cosas-que-hacen-los-animales-y-parecen-ciencia-f",
+ "caption": "5 animales que parecen sacados de la ciencia ficción, y son reales.\n\n5. Ajolote (Ambystoma mexicanum). Si pierde una pata, le crece otra entera, con huesos y músculos. También regenera la cola, la médula espinal y partes del corazón, casi sin cicatriz. En libertad solo vive en Xochimilco (México) y está en peligro crítico.\n\n4. Rana de los bosques (Rana sylvatica). Pasa el invierno congelada: hasta dos tercios del agua de su cuerpo se convierten en hielo y el corazón deja de latir. Su cuerpo acumula glucosa, que protege las células, y cuando sube la temperatura se descongela.\n\n3. Rana de cristal (Hyalinobatrachium fleischmanni). Mientras descansa de día, saca de la sangre casi todos sus glóbulos rojos y los esconde en el hígado, que refleja la luz. Así es mucho más transparente y se camufla mejor. Al despertar, devuelve las células a la sangre.\n\n2. Babosa marina solar (Elysia chlorotica). Se come algas, se queda con sus cloroplastos y los conserva durante meses dentro de su cuerpo, donde siguen haciendo fotosíntesis. Cuánto la alimenta eso de verdad es algo que los científicos aún debaten.\n\n1. Medusa inmortal (Turritopsis dohrnii). Cuando se hiere o le falta comida, la medusa adulta vuelve a la fase de pólipo, como una mariposa que volviera a ser oruga, y desde ahí crece otra vez. Por eso la llaman inmortal, aunque puede morir devorada o enferma.\n\n¿Cuál te parece más de película? Mándaselo a quien crea que la ciencia ficción es inventada.\n\nFuentes: Taboada et al., Science (2022); Piraino et al., Biological Bulletin (1996); Rumpho et al., PNAS (2008); Lista Roja de la UICN (ajolote).\n\nFotos: Carlos Funes (iNaturalist, CC BY 4.0); Tim Sheerman-Chase (Flickr, CC BY 2.0); 2ndPeter (Flickr, CC BY 2.0); Carlos Funes (iNaturalist, CC BY 4.0); ecovore (iNaturalist, CC BY 4.0); Dr. Karen J. Osborn (Smithsonian_National_Museum_Of_Natural_History, CC0)\n\n#animales #fauna #ciencia #naturaleza #curiosidades",
+ "imagenes": [
+  "01.jpg",
+  "02.jpg",
+  "03.jpg",
+  "04.jpg",
+  "05.jpg",
+  "06.jpg",
+  "07.jpg"
+ ],
+ "especies": [
+  {
+   "nombre": "Medusa inmortal",
+   "latin": "Turritopsis dohrnii"
+  },
+  {
+   "nombre": "Rana de los bosques",
+   "latin": "Rana sylvatica"
+  },
+  {
+   "nombre": "Babosa marina solar",
+   "latin": "Elysia chlorotica"
+  },
+  {
+   "nombre": "Rana de cristal",
+   "latin": "Hyalinobatrachium fleischmanni"
+  },
+  {
+   "nombre": "Ajolote",
+   "latin": "Ambystoma mexicanum"
+  }
+ ],
+ "fotos": [
+  {
+   "autor": "Carlos Funes",
+   "licencia": "CC BY 4.0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/246060825",
+   "titulo": "Hyalinobatrachium",
+   "openverse": "f634c15f-b80e-47b9-a216-485f5e2ef0dc"
+  },
+  {
+   "autor": "Tim Sheerman-Chase",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/68932647@N00/28375618019",
+   "titulo": "IMG_4829",
+   "openverse": "90c6dc01-0fbf-46bf-b5e8-f4a4bc62bcbb"
+  },
+  {
+   "autor": "2ndPeter",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/60601292@N02/25234151669",
+   "titulo": "Wood Frog (Rana sylvatica)",
+   "openverse": "ab1fdc03-3e0a-4fc7-8209-575070a7a1d6"
+  },
+  {
+   "autor": "Carlos Funes",
+   "licencia": "CC BY 4.0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/246060816",
+   "titulo": "Hyalinobatrachium",
+   "openverse": "cf9909f4-73f4-4649-921e-bb34bddbd0e8"
+  },
+  {
+   "autor": "ecovore",
+   "licencia": "CC BY 4.0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/290563845",
+   "titulo": "eastern emerald elysia, emerald elysia, emerald green sea slug, smaragd-samtschnecke",
+   "openverse": "6f337f22-3f00-4e29-b102-0198e0117d07"
+  },
+  {
+   "autor": "Dr. Karen J. Osborn",
+   "licencia": "CC0",
+   "fuente": "Smithsonian_National_Museum_Of_Natural_History",
+   "pagina": "https://n2t.net/ark:/65665/367fa5eab-d452-482e-8da5-d64538744982",
+   "titulo": "Turritopsis dohrnii",
+   "openverse": "5c7061c0-b926-4b1c-8583-73d85a8293a7"
+  }
+ ],
+ "carrusel": {
+  "slides": [
+   {
+    "tipo": "portada",
+    "titulo": "5 animales que parecen sacados de la ciencia ficción",
+    "sub": "Una rana se congela y revive. Otra esconde su sangre. El número 1 te va a sorprender.",
+    "foto": "rana-de-cristal-2"
+   },
+   {
+    "tipo": "item",
+    "num": "5",
+    "nombre": "Ajolote",
+    "latin": "Ambystoma mexicanum",
+    "cuerpo": "Si pierde una pata, le crece otra entera, con huesos y músculos. También regenera la cola, la médula espinal y partes del corazón, casi sin cicatriz.",
+    "foto": "ajolote-1"
+   },
+   {
+    "tipo": "item",
+    "num": "4",
+    "nombre": "Rana de los bosques",
+    "latin": "Rana sylvatica",
+    "cuerpo": "Pasa el invierno congelada: hasta dos tercios del agua de su cuerpo se vuelven hielo y el corazón se le para. Al subir la temperatura, se descongela y sale saltando.",
+    "foto": "rana-de-los-bosques-1"
+   },
+   {
+    "tipo": "item",
+    "num": "3",
+    "nombre": "Rana de cristal",
+    "latin": "Hyalinobatrachium fleischmanni",
+    "cuerpo": "De día, mientras descansa, guarda casi todos sus glóbulos rojos en el hígado, que refleja la luz. Así es mucho más transparente y se camufla mejor entre las hojas.",
+    "foto": "rana-de-cristal-1"
+   },
+   {
+    "tipo": "item",
+    "num": "2",
+    "nombre": "Babosa marina solar",
+    "latin": "Elysia chlorotica",
+    "cuerpo": "Roba los cloroplastos, la parte verde, de las algas que come y los conserva meses. Con luz, siguen haciendo fotosíntesis dentro de ella, como en una planta.",
+    "foto": "babosa-marina-solar-1"
+   },
+   {
+    "tipo": "item",
+    "num": "1",
+    "nombre": "Medusa inmortal",
+    "latin": "Turritopsis dohrnii",
+    "cuerpo": "Si se hiere o pasa hambre, la medusa adulta vuelve a ser pólipo, como si una mariposa volviera a ser oruga. En el laboratorio se ha visto repetir el ciclo.",
+    "foto": "medusa-inmortal-1"
+   },
+   {
+    "tipo": "cierre",
+    "titulo": "¿Cuál te parece más de película?",
+    "items": [
+     [
+      "5",
+      "Patas que vuelven a crecer"
+     ],
+     [
+      "4",
+      "La rana congelada"
+     ],
+     [
+      "3",
+      "Sangre escondida en el hígado"
+     ],
+     [
+      "2",
+      "La babosa que hace fotosíntesis"
+     ],
+     [
+      "1",
+      "La medusa que rejuvenece"
+     ]
+    ],
+    "cta": "Mándaselo a quien crea que la ciencia ficción es inventada"
+   }
+  ],
+  "caption": "5 animales que parecen sacados de la ciencia ficción, y son reales.\n\n5. Ajolote (Ambystoma mexicanum). Si pierde una pata, le crece otra entera, con huesos y músculos. También regenera la cola, la médula espinal y partes del corazón, casi sin cicatriz. En libertad solo vive en Xochimilco (México) y está en peligro crítico.\n\n4. Rana de los bosques (Rana sylvatica). Pasa el invierno congelada: hasta dos tercios del agua de su cuerpo se convierten en hielo y el corazón deja de latir. Su cuerpo acumula glucosa, que protege las células, y cuando sube la temperatura se descongela.\n\n3. Rana de cristal (Hyalinobatrachium fleischmanni). Mientras descansa de día, saca de la sangre casi todos sus glóbulos rojos y los esconde en el hígado, que refleja la luz. Así es mucho más transparente y se camufla mejor. Al despertar, devuelve las células a la sangre.\n\n2. Babosa marina solar (Elysia chlorotica). Se come algas, se queda con sus cloroplastos y los conserva durante meses dentro de su cuerpo, donde siguen haciendo fotosíntesis. Cuánto la alimenta eso de verdad es algo que los científicos aún debaten.\n\n1. Medusa inmortal (Turritopsis dohrnii). Cuando se hiere o le falta comida, la medusa adulta vuelve a la fase de pólipo, como una mariposa que volviera a ser oruga, y desde ahí crece otra vez. Por eso la llaman inmortal, aunque puede morir devorada o enferma.\n\n¿Cuál te parece más de película? Mándaselo a quien crea que la ciencia ficción es inventada.\n\nFuentes: Taboada et al., Science (2022); Piraino et al., Biological Bulletin (1996); Rumpho et al., PNAS (2008); Lista Roja de la UICN (ajolote).",
+  "hashtags": [
+   "#animales",
+   "#fauna",
+   "#ciencia",
+   "#naturaleza",
+   "#curiosidades"
+  ],
+  "cambios": [
+   "No pude hacer búsquedas web (la herramienta falló), así que revisé los datos y las fuentes con mi conocimiento previo. Conviene comprobar las fuentes antes de publicar.",
+   "Portada: título y subtítulo nuevos. El subtítulo anterior decía 'ranas transparentes' en plural, pero solo hay una. Ahora anticipa dos conductas concretas sin destripar el número 1 (53 y 85 caracteres).",
+   "Rana de los bosques: nombre científico cambiado a Rana sylvatica, el que usa la descripción de la foto. Cambié 'Al llegar el calor' por 'Al subir la temperatura', más exacto.",
+   "Rana de cristal: 'mientras duerme' pasa a 'de día, mientras descansa', como describe el estudio. Quité 'los depredadores la ven peor', que era una inferencia, y puse 'se camufla mejor'. Corregí el pie de foto con la misma idea.",
+   "Babosa solar: 'guarda' pasa a 'conserva' y quité 'azúcares', que era un detalle de más. El texto queda en 'siguen haciendo fotosíntesis'. El pie ya mencionaba el debate científico y se mantiene.",
+   "Medusa inmortal: aclaré que la que vuelve a ser pólipo es la medusa adulta. Quité 'en teoría puede repetirlo' y puse que en el laboratorio se ha visto repetir el ciclo, que es lo que describe Piraino et al. (1996). En el pie corregí 'su fase de pólipo' por 'la fase de pólipo'.",
+   "Ajolote: en el pie, 'casi sin dejar cicatriz' pasa a 'casi sin cicatriz', igual que en la diapositiva.",
+   "Pie de foto: título de apertura más atractivo. Añadí la Lista Roja de la UICN como fuente del estado de conservación del ajolote.",
+   "Comprobado y sin cambios: longitudes del cuerpo (149-165 caracteres), cierre (31 caracteres), resúmenes de 2-5 palabras, orden 5 a 1, y que la foto de portada no sea del número 1. Cada texto cuadra con su foto."
+  ]
+ }
+}
