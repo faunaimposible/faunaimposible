@@ -169,8 +169,9 @@ def latin_de(tema):
 def plan_top(formato, tema, h):
     evitar = sorted(recientes(h, 30))
     datos = ia.pedir_json(ESTILO, f"""Tema del carrusel ({'animales' if formato == 'top5' else 'conductas animales'}): "{tema}".
-Propón 9 candidatos (especies reales y bien documentadas) que encajen de verdad con el tema, ordenados de más a
-menos sorprendentes para el público general. No uses estas especies, salen en publicaciones recientes: {evitar}.
+Propón 10 candidatos (especies reales y bien documentadas) que encajen de verdad con el tema, ordenados de más a
+menos sorprendentes para el público general. Necesitamos fotos libres buenas de cada uno: evita especies casi
+nunca fotografiadas (abisales, microscópicas, conocidas por un solo ejemplar). No uses estas especies, salen en publicaciones recientes: {evitar}.
 Para cada uno:
 - "nombre": nombre común en español
 - "latin": nombre científico (binomio; o el género si el dato es de todo el género)
@@ -462,9 +463,20 @@ def generar_prueba(formatos):
     h = historial()
     salida = PRUEBA / "salida"
     for formato in formatos:
-        tema = elegir_tema(formato, h, set())
-        carpeta = salida / f"{ahora():%Y%m%d-%H%M}-{formato}-{slug(tema)}"
-        post = crear(formato, tema, h, carpeta)
+        descartados = set()
+        for intento in range(3):
+            tema = elegir_tema(formato, h, descartados)
+            carpeta = salida / f"{ahora():%Y%m%d-%H%M}-{formato}-{slug(tema)}"
+            try:
+                post = crear(formato, tema, h, carpeta)
+                break
+            except Exception as e:
+                traceback.print_exc()
+                print(f"  descarto «{tema}»: {e}")
+                descartados.add(tema)
+                shutil.rmtree(carpeta, ignore_errors=True)
+        else:
+            raise RuntimeError(f"No he podido crear la prueba de {formato}")
         escribir(carpeta / "post.json", post)
         # en prueba no se gasta el tema, pero sí se evita repetir especies dentro de la misma tanda
         h["especies"] += [{"latin": e["latin"], "fecha": ahora().date().isoformat()} for e in post["especies"]]

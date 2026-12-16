@@ -115,8 +115,7 @@ Eliges fotos reales para carruseles verticales (1080x1350). Solo apruebas una fo
 - Puede recortarse a vertical 4:5 sin perder al animal.
 Prefiere las fotos que enseñan de cerca lo raro o sorprendente del animal (sus colmillos, su dedo, sus ojos,
 lo que hace) y que impactan a primera vista: esas son las de nota alta.
-Sé exigente: solo apruebas fotos que lucirían a pantalla completa en Instagram. Mejor ninguna que una mediocre
-(borrosa, oscura, con el animal lejos o tapado).
+No apruebes fotos borrosas, muy oscuras o con el animal lejos o tapado.
 Respondes solo con JSON."""
 
 
@@ -145,7 +144,7 @@ def elegir(especie, candidatos, cuantas=1, ideal=""):
     contenido.append({"type": "text", "text":
         'Responde con JSON así: {"elegidas": [{"foto": 3, "nota": 8, "describe": "qué se ve, en una frase en español", '
         '"foco": [50, 40]}]}. "nota" es la calidad de 1 a 10 como foto de Instagram (10 = espectacular; por debajo '
-        'de 6 no la elijas). "foco" es el punto de interés (normalmente la cabeza u ojos) en % de ancho y alto '
+        'de 5 no la elijas). "foco" es el punto de interés (normalmente la cabeza u ojos) en % de ancho y alto '
         'de la foto, para encuadrarla.'})
     datos = ia.pedir_json(SISTEMA_FOTOS, contenido, modelo=ia.VISTA, max_tokens=4000)
     salida = []
@@ -158,7 +157,7 @@ def elegir(especie, candidatos, cuantas=1, ideal=""):
             nota = float(str(e.get("nota", 7)).split("/")[0].replace(",", "."))
         except (TypeError, ValueError):
             continue
-        if i in usados and nota >= 6:
+        if i in usados and nota >= 5:
             foco = e.get("foco") or [50, 45]
             salida.append((candidatos[i], e.get("describe", ""), [int(foco[0]), int(foco[1])], round(nota)))
     return salida
