@@ -1,0 +1,185 @@
+{
+ "formato": "top5",
+ "tema": "5 animales que parecen inventados",
+ "slug": "5-animales-que-parecen-inventados",
+ "caption": "5 animales tan raros que parecen inventados. Pero existen.\n\n5. Okapi (Okapia johnstoni). Tiene rayas de cebra en las patas, pero su pariente vivo más cercano es la jirafa. Su lengua puede medir unos 45 cm y le llega para limpiarse los párpados y las orejas. Vive en las selvas de la República Democrática del Congo y la ciencia no lo describió hasta 1901.\n\n4. Saiga (Saiga tatarica). Su nariz hinchada filtra el polvo de la estepa en verano y calienta el aire frío en invierno. En 2015 murieron más de 200.000 saigas en Kazajistán en unas tres semanas, más del 60 % de la población mundial, por una bacteria (Pasteurella multocida).\n\n3. Rana de cristal (Hyalinobatrachium fleischmanni). Tiene la piel del vientre translúcida y se le ve el corazón latir. Un estudio publicado en Science en 2022 mostró que, al dormir, guarda cerca del 89 % de sus glóbulos rojos en el hígado y así se vuelve mucho más transparente.\n\n2. Aye-aye (Daubentonia madagascariensis). Es el primate nocturno más grande del mundo y vive en Madagascar. Sus dientes no paran de crecer y tiene un dedo larguísimo y fino con el que saca larvas de dentro de la madera.\n\n1. Gamba mantis pavo real (Odontodactylus scyllarus). Su golpe parte del reposo y alcanza unos 23 m/s (cerca de 80 km/h) en milésimas de segundo. Es tan brusco que crea burbujas que, al estallar, rematan el impacto. Así rompe conchas de moluscos y cangrejos.\n\n¿Cuál te parece más increíble? Guárdalo y mándaselo a quien no se lo vaya a creer.\n\nFuentes: Patek et al., Nature (2004); Taboada et al., Science (2022); Kock et al., Science Advances (2018); Lista Roja de la UICN.\n\nFotos: Carlos Funes (iNaturalist, CC BY 4.0); Derek Keats (Flickr, CC BY 2.0); Лариса Артемьева (iNaturalist, CC0); Светлана Царахова (iNaturalist, CC0); prilfish (Flickr, CC BY 2.0)\n\n#animales #fauna #naturaleza #curiosidades #animalesraros",
+ "imagenes": [
+  "01.jpg",
+  "02.jpg",
+  "03.jpg",
+  "04.jpg",
+  "05.jpg",
+  "06.jpg",
+  "07.jpg"
+ ],
+ "especies": [
+  {
+   "nombre": "Gamba mantis pavo real",
+   "latin": "Odontodactylus scyllarus"
+  },
+  {
+   "nombre": "Aye-aye",
+   "latin": "Daubentonia madagascariensis"
+  },
+  {
+   "nombre": "Rana de cristal",
+   "latin": "Hyalinobatrachium fleischmanni"
+  },
+  {
+   "nombre": "Saiga",
+   "latin": "Saiga tatarica"
+  },
+  {
+   "nombre": "Okapi",
+   "latin": "Okapia johnstoni"
+  }
+ ],
+ "fotos": [
+  {
+   "autor": "Carlos Funes",
+   "licencia": "CC BY 4.0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/246060825",
+   "titulo": "Hyalinobatrachium",
+   "openverse": "f634c15f-b80e-47b9-a216-485f5e2ef0dc"
+  },
+  {
+   "autor": "Derek Keats",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/93242958@N00/5269539626",
+   "titulo": "Okapi (Okapia johnstoni)",
+   "openverse": "427a2122-7f60-4f1c-82a0-6b975a437f07"
+  },
+  {
+   "autor": "Лариса Артемьева",
+   "licencia": "CC0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/81831106",
+   "titulo": "Saiga tatarica tatarica",
+   "openverse": "ed759919-ba44-44c2-b1a9-f46210a01025"
+  },
+  {
+   "autor": "Carlos Funes",
+   "licencia": "CC BY 4.0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/246060816",
+   "titulo": "Hyalinobatrachium",
+   "openverse": "cf9909f4-73f4-4649-921e-bb34bddbd0e8"
+  },
+  {
+   "autor": "Светлана Царахова",
+   "licencia": "CC0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/386518475",
+   "titulo": "aye-aye",
+   "openverse": "46052e01-1dbc-47a2-9a5c-871211d189dd"
+  },
+  {
+   "autor": "prilfish",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/37707866@N00/4878586174",
+   "titulo": "Mantis Shrimp macro - Odontodactylus scyllarus",
+   "openverse": "89a27e47-9d53-4f8e-891d-bd68e9f72e41"
+  }
+ ],
+ "carrusel": {
+  "slides": [
+   {
+    "tipo": "portada",
+    "titulo": "5 animales tan raros que parecen inventados",
+    "sub": "Todos existen de verdad, aunque cueste creerlo. El número 1 te va a sorprender.",
+    "foto": "rana-de-cristal-1"
+   },
+   {
+    "tipo": "item",
+    "num": "5",
+    "nombre": "Okapi",
+    "latin": "Okapia johnstoni",
+    "cuerpo": "Tiene patas de cebra, pero su pariente vivo más cercano es la jirafa. Su lengua mide hasta unos 45 cm y le llega para limpiarse párpados y orejas.",
+    "foto": "okapi-1"
+   },
+   {
+    "tipo": "item",
+    "num": "4",
+    "nombre": "Saiga",
+    "latin": "Saiga tatarica",
+    "cuerpo": "Su nariz hinchada filtra el polvo en verano y calienta el aire frío en invierno. En 2015 murieron más de 200.000 saigas en tres semanas: más del 60 % de la especie.",
+    "foto": "saiga-1"
+   },
+   {
+    "tipo": "item",
+    "num": "3",
+    "nombre": "Rana de cristal",
+    "latin": "Hyalinobatrachium fleischmanni",
+    "cuerpo": "Su vientre es translúcido y se le ve el corazón latir. Al dormir guarda cerca del 89 % de sus glóbulos rojos en el hígado y se vuelve mucho más transparente.",
+    "foto": "rana-de-cristal-2"
+   },
+   {
+    "tipo": "item",
+    "num": "2",
+    "nombre": "Aye-aye",
+    "latin": "Daubentonia madagascariensis",
+    "cuerpo": "Es el primate nocturno más grande del mundo. Sus dientes no paran de crecer y golpea la madera con un dedo larguísimo para encontrar larvas y sacarlas.",
+    "foto": "aye-aye-1"
+   },
+   {
+    "tipo": "item",
+    "num": "1",
+    "nombre": "Gamba mantis pavo real",
+    "latin": "Odontodactylus scyllarus",
+    "cuerpo": "Su golpe arranca desde cero y alcanza unos 80 km/h en milésimas de segundo. Es tan brusco que crea burbujas que, al estallar, rematan el impacto.",
+    "foto": "gamba-mantis-pavo-real-1"
+   },
+   {
+    "tipo": "cierre",
+    "titulo": "¿Cuál te parece más increíble?",
+    "items": [
+     [
+      "5",
+      "Okapi"
+     ],
+     [
+      "4",
+      "Saiga"
+     ],
+     [
+      "3",
+      "Rana de cristal"
+     ],
+     [
+      "2",
+      "Aye-aye"
+     ],
+     [
+      "1",
+      "Gamba mantis pavo real"
+     ]
+    ],
+    "cta": "Guárdalo y mándaselo a quien no se lo vaya a creer"
+   }
+  ],
+  "caption": "5 animales tan raros que parecen inventados. Pero existen.\n\n5. Okapi (Okapia johnstoni). Tiene rayas de cebra en las patas, pero su pariente vivo más cercano es la jirafa. Su lengua puede medir unos 45 cm y le llega para limpiarse los párpados y las orejas. Vive en las selvas de la República Democrática del Congo y la ciencia no lo describió hasta 1901.\n\n4. Saiga (Saiga tatarica). Su nariz hinchada filtra el polvo de la estepa en verano y calienta el aire frío en invierno. En 2015 murieron más de 200.000 saigas en Kazajistán en unas tres semanas, más del 60 % de la población mundial, por una bacteria (Pasteurella multocida).\n\n3. Rana de cristal (Hyalinobatrachium fleischmanni). Tiene la piel del vientre translúcida y se le ve el corazón latir. Un estudio publicado en Science en 2022 mostró que, al dormir, guarda cerca del 89 % de sus glóbulos rojos en el hígado y así se vuelve mucho más transparente.\n\n2. Aye-aye (Daubentonia madagascariensis). Es el primate nocturno más grande del mundo y vive en Madagascar. Sus dientes no paran de crecer y tiene un dedo larguísimo y fino con el que saca larvas de dentro de la madera.\n\n1. Gamba mantis pavo real (Odontodactylus scyllarus). Su golpe parte del reposo y alcanza unos 23 m/s (cerca de 80 km/h) en milésimas de segundo. Es tan brusco que crea burbujas que, al estallar, rematan el impacto. Así rompe conchas de moluscos y cangrejos.\n\n¿Cuál te parece más increíble? Guárdalo y mándaselo a quien no se lo vaya a creer.\n\nFuentes: Patek et al., Nature (2004); Taboada et al., Science (2022); Kock et al., Science Advances (2018); Lista Roja de la UICN.",
+  "hashtags": [
+   "#animales",
+   "#fauna",
+   "#naturaleza",
+   "#curiosidades",
+   "#animalesraros"
+  ],
+  "cambios": [
+   "Rana de cristal: quitado 'casi invisible'. Taboada et al. (Science, 2022) dice que la rana gana transparencia (se vuelve más transparente), no que desaparezca. Cambiado también 'hasta el 89 %' por 'cerca del 89 %', que es la cifra que da el estudio.",
+   "Saiga: precisada la cifra de 2015. Kock et al. (2018) habla de más de 200.000 saigas muertas en unas tres semanas, más del 60 % de la población mundial. En la diapositiva, 'la mayoría' pasa a 'más del 60 %'. En el caption, 'más de la mitad' pasa a 'más del 60 %' y se añade el nombre de la bacteria (Pasteurella multocida) y 'unas tres semanas'.",
+   "Foto de la diapositiva 5 (okapi): el texto habla de patas de cebra y okapi-2 no las muestra. Ahora usa okapi-1 (9/10), que enseña las rayas de las patas y la cara de jirafa.",
+   "Foto de la diapositiva 3 (rana de cristal): el texto habla del vientre y del corazón, y rana-1 solo enseña el ojo. Ahora usa rana-2, donde se ve el vientre translúcido. Por eso el texto dice 'translúcido' y no 'transparente'.",
+   "Portada: la foto pasa a rana-de-cristal-1 (8/10), con el ojo dorado sobre fondo oscuro. No es el animal número 1 y deja libre okapi-1 para el número 5. El título pasa a 'tan raros que parecen inventados' para darle más gancho, y el subtítulo empieza con 'Todos existen de verdad'. Sigue terminando con 'El número 1 te va a sorprender.'",
+   "Aye-aye: 'usa un dedo para sacar larvas' pasa a 'golpea la madera con un dedo larguísimo para encontrar larvas y sacarlas', que describe mejor cómo las busca. 'No dejan de crecer' pasa a 'no paran de crecer', más natural.",
+   "Okapi: 'le llega para limpiarse los párpados y las orejas' queda más corto para ajustarse a los caracteres. Corregida también la frase del caption de la rana ('piel del vientre translúcida').",
+   "Gamba mantis: sin cambios. 23 m/s (unos 80 km/h) desde el reposo y las burbujas de cavitación coinciden con Patek et al., Nature (2004).",
+   "Fuentes: se mantienen Patek 2004, Taboada 2022, Kock 2018 y la Lista Roja de la UICN. Comprobé en la web Taboada y Kock. Patek 2004 lo cito de memoria (se acabó el límite de búsquedas antes de poder consultarlo). Tampoco pude contrastar con una fuente oficial la lengua del okapi (unos 45 cm) ni la fecha de 1901. Esos dos datos son habituales en la literatura, pero conviene comprobarlos antes de publicar.",
+   "Longitudes y formato revisados: 7 diapositivas, títulos, subtítulo, cuerpos (145-164 caracteres), cierre y CTA dentro de los límites."
+  ]
+ },
+ "hora": "2026-12-16T20:30:00+01:00"
+}
