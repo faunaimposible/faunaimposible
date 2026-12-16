@@ -1,0 +1,51 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/faunaimposible/faunaimposible/robot/generar.py", line 419, in <module>
+    generar_prueba(a.prueba or ["top5", "afondo", "conductas"])
+  File "/home/runner/work/faunaimposible/faunaimposible/robot/generar.py", line 404, in generar_prueba
+    post = crear(formato, tema, h, carpeta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/faunaimposible/faunaimposible/robot/generar.py", line 298, in crear
+    disponibles, especies = fotos_top(formato, tema, h, carpeta)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/faunaimposible/faunaimposible/robot/generar.py", line 197, in fotos_top
+    raise RuntimeError(f"Solo {len(especies)} animales con buenas fotos para «{tema}»")
+RuntimeError: Solo 1 animales con buenas fotos para «5 animales que parecen inventados»
+→ top5: 5 animales que parecen inventados
+  Ornitorrinco (Ornithorhynchus anatinus)
+    sin miniatura c6224484-9598-48d8-8df9-e7c2544429fa: 415 Client Error: Unsupported Media Type for url: https://api.openverse.org/v1/images/c6224484-9598-48d8-8df9-e7c2544429fa/thumb/
+    sin miniatura 2303b6cf-8d28-4bf8-8ab6-679e5913bbb6: 415 Client Error: Unsupported Media Type for url: https://api.openverse.org/v1/images/2303b6cf-8d28-4bf8-8ab6-679e5913bbb6/thumb/
+    sin fotos válidas, paso al siguiente
+  Pez de cabeza transparente (Macropinna microstoma)
+    sin miniatura d72514cc-0860-4710-aab5-7f357fb09a84: cannot identify image file <_io.BytesIO object at 0x7ac438ec8450>
+    sin fotos válidas, paso al siguiente
+  Dragón azul (Glaucus atlanticus)
+  JSON inválido, repito la petición
+  JSON inválido, repito la petición
+    error buscando fotos: Respuesta sin JSON válido: Expecting value: line 1 column 1 (char 0)
+
+  Topo de nariz estrellada (Condylura cristata)
+    sin miniatura 088236b4-56c3-4a98-9d41-ba2bcbcb3f52: 415 Client Error: Unsupported Media Type for url: https://api.openverse.org/v1/images/088236b4-56c3-4a98-9d41-ba2bcbcb3f52/thumb/
+    sin miniatura c06a69f6-dded-488b-b486-3379a366ff8c: 415 Client Error: Unsupported Media Type for url: https://api.openverse.org/v1/images/c06a69f6-dded-488b-b486-3379a366ff8c/thumb/
+    sin miniatura 02c67cc5-b4aa-40b3-87f5-bf8c718b4178: 415 Client Error: Unsupported Media Type for url: https://api.openverse.org/v1/images/02c67cc5-b4aa-40b3-87f5-bf8c718b4178/thumb/
+    sin miniatura 5297a754-fcfa-4141-a3ea-1e1e84a715a9: 415 Client Error: Unsupported Media Type for url: https://api.openverse.org/v1/images/5297a754-fcfa-4141-a3ea-1e1e84a715a9/thumb/
+    sin fotos válidas, paso al siguiente
+  Aye-aye (Daubentonia madagascariensis)
+    sin miniatura cc8188bf-91ce-40ba-8109-d60899e3f5ae: 415 Client Error: Unsupported Media Type for url: https://api.openverse.org/v1/images/cc8188bf-91ce-40ba-8109-d60899e3f5ae/thumb/
+    sin miniatura f45ce3fa-2e5e-4f5e-bcb8-2a58e6fbd8ca: 415 Client Error: Unsupported Media Type for url: https://api.openverse.org/v1/images/f45ce3fa-2e5e-4f5e-bcb8-2a58e6fbd8ca/thumb/
+  Narval (Monodon monoceros)
+    sin miniatura 1988a4c1-42a1-45df-80f8-35583b968233: cannot identify image file <_io.BytesIO object at 0x7ac438c1f880>
+    sin fotos válidas, paso al siguiente
+  Saiga (Saiga tatarica)
+  JSON inválido, repito la petición
+  JSON inválido, repito la petición
+    error buscando fotos: Respuesta sin JSON válido: Expecting value: line 1 column 1 (char 0)
+
+  Pez murciélago de labios rojos (Ogcocephalus darwini)
+    sin fotos válidas, paso al siguiente
+  Okapi (Okapia johnstoni)
+  JSON inválido, repito la petición
+  JSON inválido, repito la petición
+    error buscando fotos: Respuesta sin JSON válido: Expecting value: line 1 column 1 (char 0)
+
