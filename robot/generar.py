@@ -221,6 +221,25 @@ def fotos_afondo(tema, h):
 
 # ---------------------------------------------------------------- comprobar y montar
 
+def buscar_otra(k, disponibles, h):
+    """Busca otra foto del mismo animal cuando la elegida no vale."""
+    f = disponibles[k]
+    vistas = {d["cand"]["id"] for d in disponibles.values()} | set(h.get("fotos", [])) | set(h.get("fotos_malas", []))
+    try:
+        cands = fotos.buscar(f["latin"], n=12, excluir=vistas, paginas=2)
+        elegidas = fotos.elegir(f["especie"], cands, cuantas=1)
+    except Exception as e:
+        print(f"    error buscando otra foto: {e}")
+        return []
+    if not elegidas:
+        return []
+    cand, describe, foco, nota = elegidas[0]
+    nueva = k.rsplit("-", 1)[0] + "-extra"
+    disponibles[nueva] = {"cand": cand, "describe": describe, "foco": foco, "nota": nota,
+                          "especie": f["especie"], "latin": f["latin"]}
+    return [nueva]
+
+
 def validar(c, formato, claves):
     err = []
     sl = c.get("slides") or []
@@ -341,18 +360,27 @@ def crear(formato, tema, h, carpeta):
         malas = [k for k, n in notas.items() if n < 6]
         if not malas:
             break
+        cambiadas = 0
         for k in malas:
             h.setdefault("fotos_malas", []).append(disponibles[k]["cand"]["id"])
             libres = [a for a in disponibles if a not in usadas and a not in malas
                       and disponibles[a]["latin"] == disponibles[k]["latin"]]
             if not libres:
+                libres = buscar_otra(k, disponibles, h)
+            if not libres:
+                if notas[k] >= 5:
+                    print(f"  la foto {k} es justita pero no hay otra mejor; se queda")
+                    continue
                 raise RuntimeError(f"La foto {k} es mala y no hay otra del mismo animal")
             print(f"  cambio la foto {k} (mala) por {libres[0]}")
+            cambiadas += 1
             for s in c["slides"]:
                 for campo in ("foto", "miniatura"):
                     if s.get(campo) == k:
                         s[campo] = libres[0]
             disponibles[libres[0]]["describe"] += " (sustituye a otra foto)"
+        if not cambiadas:
+            break
     else:
         raise RuntimeError("No consigo fotos buenas para todas las diapositivas")
     rutas = {k: v for k, v in rutas.items() if k in usadas}
