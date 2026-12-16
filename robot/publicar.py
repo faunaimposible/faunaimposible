@@ -94,6 +94,8 @@ def mover(carpeta, post, **extra):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--comprobar", action="store_true")
+    ap.add_argument("--esperar", type=int, default=0,
+                    help="si falta poco (minutos) para la siguiente publicación, espera y la publica a su hora")
     a = ap.parse_args()
 
     token, cuenta = token_ig.obtener()
@@ -105,6 +107,13 @@ def main():
         return
 
     vencidas = [p for p in pendientes() if p[0] <= ahora()]
+    if not vencidas and a.esperar:
+        proximas = [p for p in pendientes() if p[0] - ahora() <= dt.timedelta(minutes=a.esperar)]
+        if proximas:
+            espera = (proximas[0][0] - ahora()).total_seconds()
+            print(f"Toca a las {proximas[0][0]:%H:%M}; espero {espera / 60:.0f} minutos")
+            time.sleep(max(0, espera) + 5)
+            vencidas = [p for p in pendientes() if p[0] <= ahora()]
     if not vencidas:
         print("No toca publicar nada ahora.")
         return

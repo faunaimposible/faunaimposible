@@ -1,9 +1,15 @@
 name: Publicar en Instagram
-# Se lanza varias veces alrededor de las 13:30 y las 20:30 (hora de Madrid, invierno y verano)
-# y publica el carrusel de la cola al que le toque. Si no toca nada, termina enseguida.
+# GitHub no lanza las tareas programadas a la hora exacta (a veces se retrasan o se saltan),
+# así que se lanza varias veces antes de las 13:30 y las 20:30 (hora de Madrid, invierno y verano):
+# si falta poco para la hora, espera y publica a su hora; si ya pasó, publica en cuanto puede.
 on:
   schedule:
-    - cron: "33,41,52 11,12,18,19 * * *"
+    - cron: "47 10,11,17,18 * * *"
+    - cron: "9 11,12,18,19 * * *"
+    - cron: "37 11,12,18,19 * * *"
+    - cron: "58 11,12,18,19 * * *"
+  push:
+    paths: [".github/workflows/publicar.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PYTHONUNBUFFERED: "1"
-    timeout-minutes: 20
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -28,7 +34,7 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python -m robot.publicar
+        run: python -m robot.publicar --esperar 55
       - name: Guardar
         if: always()
         run: bash robot/guardar.sh "Publicación"
