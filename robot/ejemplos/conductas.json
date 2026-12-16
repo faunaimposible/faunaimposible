@@ -1,0 +1,73 @@
+{
+ "formato": "conductas",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titulo": "5 cosas que hacen los animales y parecen ciencia ficción",
+   "sub": "La número 1 te va a sorprender."
+  },
+  {
+   "tipo": "item",
+   "num": "5",
+   "nombre": "Nutria marina",
+   "latin": "Enhydra lutris",
+   "cuerpo": "Duermen flotando boca arriba. Para no separarse con la corriente se enrollan en algas y, a veces, se agarran de las patas. Sobre todo madres y crías."
+  },
+  {
+   "tipo": "item",
+   "num": "4",
+   "nombre": "Pez arquero",
+   "latin": "Toxotes jaculatrix",
+   "cuerpo": "Caza insectos que están fuera del agua disparándoles un chorro desde abajo. Y acierta, aunque el agua le desvía la imagen, como cuando un palo parece torcido."
+  },
+  {
+   "tipo": "item",
+   "num": "3",
+   "nombre": "Pulpo del coco",
+   "latin": "Amphioctopus marginatus",
+   "cuerpo": "Carga mitades de cáscara de coco caminando sobre sus brazos como si fueran zancos. Cuando necesita esconderse, las junta y se mete dentro."
+  },
+  {
+   "tipo": "item",
+   "num": "2",
+   "nombre": "Rana de bosque",
+   "latin": "Lithobates sylvaticus",
+   "cuerpo": "Pasa el invierno congelada: hasta dos tercios del agua de su cuerpo se vuelven hielo y el corazón se le para. En primavera se descongela y sigue con su vida."
+  },
+  {
+   "tipo": "item",
+   "num": "1",
+   "nombre": "Avispa esmeralda",
+   "latin": "Ampulex compressa",
+   "cuerpo": "Pica a una cucaracha en el cerebro y la deja sin voluntad de huir. Luego la lleva de la antena, como a un perro con correa, hasta su madriguera y pone un huevo sobre ella."
+  },
+  {
+   "tipo": "cierre",
+   "titulo": "¿Cuál te ha dejado peor?",
+   "items": [
+    [
+     "5",
+     "Nutrias que duermen juntas"
+    ],
+    [
+     "4",
+     "El pez que dispara agua"
+    ],
+    [
+     "3",
+     "El pulpo del coco"
+    ],
+    [
+     "2",
+     "La rana congelada"
+    ],
+    [
+     "1",
+     "La avispa de las cucarachas zombi"
+    ]
+   ],
+   "cta": "Mándaselo a quien piense que la naturaleza es aburrida"
+  }
+ ],
+ "caption": "5 cosas que hacen los animales y parecen ciencia ficción.\n\n5. Nutria marina (Enhydra lutris). Duermen flotando boca arriba. Para no separarse con la corriente se enrollan en algas y, a veces, se agarran de las patas, sobre todo madres y crías. Lo de dormir de la mano es menos habitual de lo que parece en redes: lo normal son las algas.\n\n4. Pez arquero (Toxotes). Caza insectos posados fuera del agua disparándoles un chorro desde la boca. Apunta con los ojos bajo el agua y aun así corrige la desviación que produce la superficie, la misma que hace que un palo metido en el agua parezca torcido.\n\n3. Pulpo del coco (Amphioctopus marginatus). Recoge mitades de cáscara de coco (también usa conchas), las carga caminando sobre sus brazos como si fueran zancos y, cuando necesita esconderse, las junta y se mete dentro. Sus descubridores lo presentaron en 2009 como el primer invertebrado conocido que usa herramientas.\n\n2. Rana de bosque (Lithobates sylvaticus). Pasa el invierno congelada: hasta dos tercios del agua de su cuerpo se convierten en hielo y el corazón deja de latir. La glucosa que fabrica su hígado protege sus células, y en primavera se descongela.\n\n1. Avispa esmeralda (Ampulex compressa). Pica a una cucaracha en el cerebro y la deja sin voluntad de huir. Luego la guía tirándole de una antena, como a un perro con correa, hasta una madriguera donde pone un huevo sobre ella. La larva se alimenta de la cucaracha.\n\n¿Cuál te ha dejado peor? Mándaselo a quien piense que la naturaleza es aburrida."
+}

@@ -1,0 +1,37 @@
+name: Publicar en Instagram
+# Se lanza varias veces alrededor de las 13:30 y las 20:30 (hora de Madrid, invierno y verano)
+# y publica el carrusel de la cola al que le toque. Si no toca nada, termina enseguida.
+on:
+  schedule:
+    - cron: "33,41,52 11,12,18,19 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: robot
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install requests cryptography
+      - name: Publicar si toca
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m robot.publicar
+      - name: Guardar
+        if: always()
+        run: bash robot/guardar.sh "Publicación"
+      - name: Avisar si falla
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash robot/avisar.sh "Ha fallado la publicación en Instagram"

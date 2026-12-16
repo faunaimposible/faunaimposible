@@ -1,0 +1,37 @@
+name: Preparar publicaciones
+# Cada mañana crea los dos carruseles del día y los deja en la cola.
+on:
+  schedule:
+    - cron: "17 6 * * *"   # 07:17 en invierno / 08:17 en verano (hora de Madrid)
+    - cron: "43 8 * * *"   # segundo intento por si el primero falla
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: robot
+  cancel-in-progress: false
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Crear los carruseles de hoy
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m robot.generar
+      - name: Guardar
+        if: always()
+        run: bash robot/guardar.sh "Carruseles preparados"
+      - name: Avisar si falla
+        if: failure() && github.run_attempt == 1 && github.event.schedule == '43 8 * * *'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash robot/avisar.sh "No se han podido preparar las publicaciones de hoy"

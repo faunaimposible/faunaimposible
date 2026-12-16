@@ -1,0 +1,37 @@
+name: Prueba (sin publicar)
+# Crea carruseles de prueba en prueba/salida sin publicar nada.
+# Se lanza a mano o al cambiar prueba/pedir.txt (una línea con los formatos: top5 afondo conductas).
+on:
+  workflow_dispatch:
+  push:
+    paths: ["prueba/pedir.txt"]
+permissions:
+  contents: write
+concurrency:
+  group: robot
+  cancel-in-progress: false
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Comprobar Instagram
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m robot.publicar --comprobar 2>&1 | tee prueba/instagram.txt
+      - name: Crear carruseles de prueba
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m robot.generar --prueba $(cat prueba/pedir.txt) 2>&1 | tee prueba/registro.txt; exit ${PIPESTATUS[0]}
+      - name: Guardar
+        if: always()
+        run: bash robot/guardar.sh "Carruseles de prueba"

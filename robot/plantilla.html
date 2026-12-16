@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Fauna Imposible – render</title>
+<style>
+@font-face { font-family: "Fraunces"; font-weight: 800; src: url("{{FONTS}}/fraunces-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 900; src: url("{{FONTS}}/fraunces-latin-900-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 800; font-style: italic; src: url("{{FONTS}}/fraunces-latin-800-italic.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 500; src: url("{{FONTS}}/figtree-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 600; src: url("{{FONTS}}/figtree-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 700; src: url("{{FONTS}}/figtree-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 800; src: url("{{FONTS}}/figtree-latin-800-normal.woff2") format("woff2"); }
+
+:root { --abisal: #0E2F4F; --coral: #FF6F59; --blanco: #FFFFFF; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #666; font-family: "Figtree", sans-serif; }
+#root { display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; }
+
+.slide {
+  --k: 1;
+  position: relative; width: 1080px; height: 1350px; overflow: hidden;
+  background: var(--abisal); color: var(--blanco);
+  display: grid; grid-template-rows: auto 1fr auto; padding: 72px 84px 70px;
+}
+.slide > .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.slide.con-foto::before { content: ""; position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 16%),
+    linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.78) 30%, rgba(0,0,0,.35) 52%, rgba(0,0,0,0) 66%); }
+.top, .main, .pie { position: relative; z-index: 2; }
+.top { display: flex; justify-content: space-between; align-items: baseline; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+.marca { font-family: "Fraunces"; font-weight: 900; font-size: 40px; letter-spacing: -.01em; }
+.cuenta { font-weight: 700; font-size: 28px; opacity: .9; font-variant-numeric: tabular-nums; }
+.main { display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; min-height: 0; }
+.pie { font-weight: 500; font-size: 21px; line-height: 1.3; opacity: .72; padding-top: 22px; min-height: 27px; }
+
+h1, h2, .comun { font-family: "Fraunces"; font-weight: 900; line-height: .98; letter-spacing: -.015em; }
+.latin { font-family: "Fraunces"; font-style: italic; font-weight: 800; font-size: calc(38px * var(--k)); opacity: .86; margin-top: calc(12px * var(--k)); }
+.cuerpo { font-weight: 600; font-size: calc(42px * var(--k)); line-height: 1.26; margin-top: calc(30px * var(--k)); max-width: 900px; }
+
+/* Ventana: foto arriba, texto debajo sobre fondo liso */
+.slide.ventana > .foto { height: var(--vh); }
+.slide.ventana .main { justify-content: flex-start; padding-top: calc(var(--vh) - 285px); }
+.slide.ventana.texto-abajo .main { padding-top: calc(var(--vh) - 95px); }
+.slide.ventana.con-foto::before { background: linear-gradient(to bottom, rgba(0,0,0,.45) 0, rgba(0,0,0,0) 190px, rgba(14,47,79,0) calc(var(--vh) - 170px), var(--abisal) var(--vh), var(--abisal) 100%); }
+
+/* Portada */
+.portada h1 { font-size: calc(124px * var(--k)); max-width: 920px; }
+.portada .sub { font-weight: 700; font-size: calc(42px * var(--k)); line-height: 1.22; margin-top: calc(30px * var(--k)); max-width: 860px; }
+.portada .pie { display: flex; justify-content: space-between; align-items: center; opacity: 1; font-weight: 700; font-size: 28px; padding-top: 40px; }
+.desliza { display: flex; align-items: center; gap: 12px; }
+.desliza b { display: inline-grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--coral); }
+
+/* Elemento numerado del top */
+.num { font-family: "Fraunces"; font-weight: 900; font-size: calc(150px * var(--k)); line-height: .8; color: var(--coral); margin-bottom: calc(18px * var(--k)); }
+.item .comun, .foto-texto .comun { font-size: calc(96px * var(--k)); }
+.foto-texto h2 { font-size: calc(96px * var(--k)); }
+
+/* Dato grande sobre fondo liso */
+.dato .main { justify-content: center; }
+.dato .cifra { white-space: nowrap; font-family: "Fraunces"; font-weight: 900; font-size: calc(250px * var(--k)); line-height: .85; color: var(--coral); letter-spacing: -.03em; }
+.dato .etiqueta { font-family: "Fraunces"; font-weight: 800; font-size: calc(64px * var(--k)); line-height: 1.02; margin-top: calc(26px * var(--k)); }
+.dato .cuerpo { opacity: .92; }
+.dato .miniatura { position: absolute; right: 84px; top: 160px; width: 300px; height: 300px; border-radius: 50%; object-fit: cover; border: 8px solid var(--coral); z-index: 2; }
+
+/* Cierre */
+.cierre .main { justify-content: flex-start; padding-top: 80px; }
+.cierre h2 { font-size: calc(104px * var(--k)); max-width: 900px; }
+.cierre ul { list-style: none; margin-top: calc(56px * var(--k)); display: flex; flex-direction: column; gap: calc(26px * var(--k)); }
+.cierre li { font-weight: 700; font-size: calc(44px * var(--k)); line-height: 1.2; display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: baseline; }
+.cierre li b { min-width: 52px; }
+.cierre li b { font-family: "Fraunces"; font-weight: 900; color: var(--coral); font-size: calc(52px * var(--k)); }
+.cierre .cta { margin-top: auto; background: var(--coral); color: #fff; padding: 34px 40px; font-weight: 800; font-size: calc(42px * var(--k)); line-height: 1.16; display: flex; align-items: center; gap: 26px; }
+.cierre .pie { opacity: .8; font-size: 24px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const DATA = {{DATA}};
+const MARCA = "Fauna Imposible";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const chevron = `<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M9 4 L18 13 L9 22" fill="none" stroke="#fff" stroke-width="4"/></svg>`;
+const marcador = `<svg width="46" height="58" viewBox="0 0 46 58" aria-hidden="true"><path d="M4 4 H42 V54 L23 40 L4 54 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/></svg>`;
+
+function foto(sl) {
+  return sl.foto ? `<img class="foto" src="${esc(sl.foto)}" style="object-position:${esc(sl.pos || "50% 50%")}" alt="">` : "";
+}
+function credito(sl) { return sl.credito ? `<div class="pie">${esc(sl.credito)}</div>` : `<div class="pie"></div>`; }
+
+function slideHTML(sl, i, n) {
+  const top = `<div class="top"><div class="marca">${MARCA}</div><div class="cuenta">${i ? `${i + 1}/${n}` : ""}</div></div>`;
+  switch (sl.tipo) {
+    case "portada":
+      return `${foto(sl)}${top}<div class="main"><h1>${esc(sl.titulo)}</h1><p class="sub">${esc(sl.sub)}</p></div>
+        <div class="pie"><span>${esc(sl.credito || "")}</span><span class="desliza">Desliza <b>${chevron}</b></span></div>`;
+    case "item":
+      return `${foto(sl)}${top}<div class="main"><div class="num">${esc(sl.num)}</div><div class="comun">${esc(sl.nombre)}</div>
+        <div class="latin">${esc(sl.latin)}</div><p class="cuerpo">${esc(sl.cuerpo)}</p></div>${credito(sl)}`;
+    case "foto":
+      return `${foto(sl)}${top}<div class="main"><h2>${esc(sl.titulo)}</h2><p class="cuerpo">${esc(sl.cuerpo)}</p></div>${credito(sl)}`;
+    case "dato":
+      return `${sl.miniatura ? `<img class="miniatura" src="${esc(sl.miniatura)}" style="object-position:${esc(sl.pos || "50% 50%")}" alt="">` : ""}${top}
+        <div class="main"><div class="cifra">${esc(sl.cifra)}</div><div class="etiqueta">${esc(sl.etiqueta)}</div><p class="cuerpo">${esc(sl.cuerpo)}</p></div>${credito(sl)}`;
+    case "cierre":
+      return `${top}<div class="main"><h2>${esc(sl.titulo)}</h2>${sl.items ? `<ul>${sl.items.map(t => `<li><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join("")}</ul>` : ""}
+        <div class="cta">${marcador}<span>${esc(sl.cta)}</span></div></div><div class="pie">Sigue a @faunaimposible para más animales que no parecen de este planeta</div>`;
+    default: throw new Error("Tipo desconocido: " + sl.tipo);
+  }
+}
+
+function desborda(el) {
+  const m = el.querySelector(".main");
+  if (m.scrollHeight > m.clientHeight + 1) return true;
+  if (el.dataset.vh) {
+    // en ventana, el texto no puede subir más allá del degradado de la foto
+    const primero = m.firstElementChild.getBoundingClientRect().top - el.getBoundingClientRect().top;
+    if (primero < +el.dataset.vh - 170) return true;
+  }
+  for (const t of el.querySelectorAll("h1,h2,.comun,.cuerpo,.sub,li span,.etiqueta,.cifra")) if (t.scrollWidth > t.clientWidth + 1) return true;
+  return false;
+}
+
+async function render() {
+  const root = document.getElementById("root");
+  DATA.slides.forEach((sl, i) => {
+    const el = document.createElement("section");
+    el.className = `slide ${sl.tipo === "foto" ? "foto-texto" : sl.tipo}${sl.foto ? " con-foto" : ""}`;
+    if (sl.layout === "ventana") el.dataset.forzar = "1";
+    if (sl.texto_abajo) el.classList.add("texto-abajo");
+    el.id = `s${i + 1}`;
+    el.innerHTML = slideHTML(sl, i, DATA.slides.length);
+    root.appendChild(el);
+  });
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+  const rotas = [...document.images].filter(im => !im.naturalWidth).map(im => im.src);
+  if (rotas.length) throw new Error("Fotos que no cargan: " + rotas.join(", "));
+  // Si la foto no tiene resolución para llenar la diapositiva sin verse borrosa, va en ventana
+  document.querySelectorAll(".slide").forEach(el => {
+    const im = el.querySelector(":scope > .foto");
+    if (!im) return;
+    const escala = Math.max(1080 / im.naturalWidth, 1350 / im.naturalHeight);
+    if (escala > 1.35 || el.dataset.forzar) {
+      const vh = Math.min(Math.round(1080 * im.naturalHeight / im.naturalWidth), 760);
+      el.classList.add("ventana"); el.style.setProperty("--vh", vh + "px"); el.dataset.vh = vh;
+    }
+    el.dataset.escala = escala.toFixed(2);
+  });
+  document.querySelectorAll(".slide").forEach(el => {
+    let k = 1;
+    while (desborda(el) && k > 0.76) { k = +(k - 0.03).toFixed(2); el.style.setProperty("--k", k); }
+    el.dataset.k = k; el.dataset.desborda = desborda(el) ? "1" : "0";
+  });
+  document.body.dataset.listo = "1";
+}
+render().catch(e => { document.body.dataset.error = e.message; document.body.dataset.listo = "1"; });
+</script>
+</body>
+</html>

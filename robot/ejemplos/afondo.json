@@ -1,0 +1,62 @@
+{
+ "formato": "afondo",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titulo": "Busca comida a golpecitos",
+   "sub": "Y en Madagascar muchos creen que trae la muerte."
+  },
+  {
+   "tipo": "foto",
+   "titulo": "¿Qué es?",
+   "cuerpo": "Un lémur nocturno que solo vive en Madagascar. Es el primate nocturno más grande del mundo: el aye-aye."
+  },
+  {
+   "tipo": "foto",
+   "titulo": "El dedo",
+   "cuerpo": "Su dedo corazón es larguísimo y fino como una ramita, y tan flexible que puede girar en casi cualquier dirección. Es su herramienta para todo."
+  },
+  {
+   "tipo": "dato",
+   "cifra": "8",
+   "etiqueta": "golpes por segundo",
+   "cuerpo": "Con ese dedo golpea la madera hasta 8 veces por segundo y escucha el eco con sus enormes orejas. Así encuentra los huecos donde se esconden las larvas."
+  },
+  {
+   "tipo": "foto",
+   "titulo": "Luego roe y pesca",
+   "cuerpo": "Cuando oye un hueco, abre un agujero con sus dientes, que no paran de crecer en toda su vida, y saca la larva con el mismo dedo."
+  },
+  {
+   "tipo": "dato",
+   "cifra": "1",
+   "etiqueta": "familia científica propia",
+   "cuerpo": "Es tan raro que no tiene parientes cercanos vivos. Su forma de cazar solo la comparten unos pequeños marsupiales de Australia y Nueva Guinea."
+  },
+  {
+   "tipo": "foto",
+   "titulo": "Mala fama",
+   "cuerpo": "En muchas zonas de Madagascar se cree que trae mala suerte, y lo han matado al verlo. Hoy está protegido por ley y en peligro de extinción."
+  },
+  {
+   "tipo": "cierre",
+   "titulo": "En resumen",
+   "items": [
+    [
+     "8",
+     "golpes por segundo para encontrar larvas"
+    ],
+    [
+     "1",
+     "familia científica propia"
+    ],
+    [
+     "Madagascar",
+     "el único lugar del mundo donde vive en libertad"
+    ]
+   ],
+   "cta": "Guárdalo y mándaselo a quien le gusten los animales raros"
+  }
+ ],
+ "caption": "Busca comida a golpecitos. Es el aye-aye (Daubentonia madagascariensis).\n\n• Es un lémur nocturno que solo vive en Madagascar y el primate nocturno más grande del mundo.\n• Su dedo corazón es larguísimo, fino como una ramita y muy flexible. Es su herramienta para todo.\n• Con él golpea la madera hasta 8 veces por segundo y escucha el eco con sus enormes orejas para localizar los huecos donde viven las larvas. A esta técnica se le llama forrajeo percusivo.\n• Cuando encuentra uno, abre un agujero con los dientes, que le crecen toda la vida como a los roedores, y saca la larva con el mismo dedo.\n• Es tan particular que tiene una familia científica para él solo. Su forma de cazar solo la comparten unos pequeños marsupiales de Australia y Nueva Guinea.\n• En muchas zonas de Madagascar se considera de mal agüero y se le ha matado al verlo. Hoy está protegido por ley y la UICN lo clasifica como en peligro de extinción.\n\nGuárdalo y mándaselo a quien le gusten los animales raros.\n\nFuentes: Duke Lemur Center; National Geographic; WWF; Erickson y cols., 1998 (International Journal of Primatology)."
+}

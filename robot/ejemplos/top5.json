@@ -1,0 +1,73 @@
+{
+ "formato": "top5",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titulo": "5 animales que parecen inventados",
+   "sub": "Pero existen. Y el número 1 te va a sorprender."
+  },
+  {
+   "tipo": "item",
+   "num": "5",
+   "nombre": "Okapi",
+   "latin": "Okapia johnstoni",
+   "cuerpo": "Patas de cebra, cuerpo de caballo… y es pariente de la jirafa. Vive solo en las selvas del Congo y la ciencia no lo describió hasta 1901."
+  },
+  {
+   "tipo": "item",
+   "num": "4",
+   "nombre": "Picozapato",
+   "latin": "Balaeniceps rex",
+   "cuerpo": "Mide hasta 1,40 m y puede pasar horas quieto como una estatua. Cuando un pez pulmonado sube a respirar, lo atrapa con su pico en forma de zueco."
+  },
+  {
+   "tipo": "item",
+   "num": "3",
+   "nombre": "Dragón azul",
+   "latin": "Glaucus atlanticus",
+   "cuerpo": "Una babosa de mar de unos 3 cm que flota boca arriba. Se come a la carabela portuguesa y guarda sus células urticantes para defenderse. Mejor no tocarla."
+  },
+  {
+   "tipo": "item",
+   "num": "2",
+   "nombre": "Aye-aye",
+   "latin": "Daubentonia madagascariensis",
+   "cuerpo": "Un lémur de Madagascar que golpea los troncos con un dedo larguísimo y escucha el eco para encontrar larvas. En muchas zonas lo consideran de mal agüero."
+  },
+  {
+   "tipo": "item",
+   "num": "1",
+   "nombre": "Topo de nariz estrellada",
+   "latin": "Condylura cristata",
+   "cuerpo": "Su nariz son 22 tentáculos con 25.000 sensores táctiles. Es el mamífero que más rápido come: localiza y traga una presa en 120 milésimas de segundo."
+  },
+  {
+   "tipo": "cierre",
+   "titulo": "¿Cuál te parece más raro?",
+   "items": [
+    [
+     "5",
+     "Okapi"
+    ],
+    [
+     "4",
+     "Picozapato"
+    ],
+    [
+     "3",
+     "Dragón azul"
+    ],
+    [
+     "2",
+     "Aye-aye"
+    ],
+    [
+     "1",
+     "Topo de nariz estrellada"
+    ]
+   ],
+   "cta": "Guárdalo y mándaselo a quien no se lo vaya a creer"
+  }
+ ],
+ "caption": "5 animales que parecen inventados. Pero existen.\n\n5. Okapi (Okapia johnstoni). Tiene patas de cebra y cuerpo de caballo, pero su pariente más cercano es la jirafa. Vive solo en las selvas del noreste de la República Democrática del Congo y la ciencia no lo describió hasta 1901.\n\n4. Picozapato (Balaeniceps rex). Mide entre 1,10 y 1,40 m y puede pasar horas inmóvil esperando a que un pez pulmonado salga a respirar. Su pico tiene forma de zueco y bordes afilados.\n\n3. Dragón azul (Glaucus atlanticus). Es una babosa de mar de unos 3 cm que flota boca arriba en mar abierto gracias a una burbuja de aire en el estómago. Se alimenta de carabelas portuguesas y guarda sus células urticantes para defenderse, así que su picadura puede ser muy dolorosa.\n\n2. Aye-aye (Daubentonia madagascariensis). Es un lémur nocturno de Madagascar. Golpea los troncos con su dedo medio, larguísimo y fino, escucha el eco para localizar larvas, roe la madera y las saca con ese mismo dedo. En muchas zonas lo consideran de mal agüero.\n\n1. Topo de nariz estrellada (Condylura cristata). Su nariz tiene 22 tentáculos cubiertos por unos 25.000 sensores táctiles. Según un estudio publicado en Nature, es el mamífero que más rápido come: puede localizar y tragarse una presa en 120 milésimas de segundo.\n\n¿Cuál te parece más raro? Guárdalo y mándaselo a quien no se lo vaya a creer."
+}

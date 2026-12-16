@@ -1,0 +1,423 @@
+"""Crea los carruseles del día y los deja en la cola, listos para publicar.
+
+Uso:
+  python -m robot.generar                 # crea los que falten para hoy
+  python -m robot.generar --fecha 2026-12-20
+  python -m robot.generar --prueba top5 afondo conductas   # pruebas en prueba/salida, sin tocar nada
+"""
+import argparse
+import datetime as dt
+import json
+import re
+import shutil
+import sys
+import traceback
+import unicodedata
+
+from . import fotos, ia
+from .comun import (COLA, HORAS, MADRID, PRUEBA, PUBLICADAS, ROBOT, ahora, escribir, formato_de,
+                    guardar_historial, historial, leer)
+from .render import render
+
+TEMAS = leer(ROBOT / "temas.json")
+EJEMPLOS = {f: (ROBOT / "ejemplos" / f"{f}.json").read_text(encoding="utf-8") for f in ("top5", "conductas", "afondo")}
+
+# ---------------------------------------------------------------- textos para la IA
+
+ESTILO = """Escribes carruseles para @faunaimposible (Fauna Imposible), una cuenta de Instagram en español de España
+sobre animales raros y conductas animales sorprendentes, para público general.
+
+Estilo:
+- Frases cortas y claras, tono cercano y con gancho. Nada de tecnicismos ni tono académico. Tutea.
+- Cada diapositiva cuenta algo concreto y sorprendente, no generalidades.
+- Intriga: la portada promete algo y el carrusel lo cumple; lo más fuerte va al final.
+- Solo datos verificados y aceptados por la ciencia. Si una cifra varía, da la prudente ("hasta", "unos").
+  Nada de mitos virales sin confirmar. Si no estás seguro de algo, no lo digas.
+- Ortografía perfecta. Números en formato español (1,40 m; 25.000).
+- Sin emojis en las diapositivas. En el pie de foto, como mucho uno o dos.
+- Fuentes: cita solo instituciones o estudios reales que hayas comprobado.
+Respondes solo con JSON válido."""
+
+REGLAS = {
+    "top5": """Formato TOP 5 (exactamente 7 diapositivas):
+1. {"tipo":"portada","titulo": máx 55 caracteres, empieza por "5 ...","sub": máx 90 caracteres y TERMINA con "El número 1 te va a sorprender.","foto": clave}
+   La foto de portada NO puede ser del animal número 1 (no destripes la sorpresa).
+2-6. {"tipo":"item","num":"5".."1","nombre": nombre común (máx 26),"latin": nombre científico,"cuerpo": 120-175 caracteres,"foto": clave}
+   Orden del 5 al 1; el 1 es el más sorprendente.
+7. {"tipo":"cierre","titulo": pregunta que invite a comentar (máx 32),"items":[["5","nombre corto"],...,["1","..."]],"cta": invitación a guardar o compartir (máx 70)}""",
+    "conductas": """Formato CONDUCTAS (exactamente 7 diapositivas):
+1. {"tipo":"portada","titulo": máx 55 caracteres, empieza por "5 ...","sub": máx 90 caracteres y TERMINA con "La número 1 te va a sorprender." o "El número 1 te va a sorprender.","foto": clave}
+   La foto de portada NO puede ser del animal número 1.
+2-6. {"tipo":"item","num":"5".."1","nombre": el animal (máx 26),"latin": nombre científico,"cuerpo": 120-175 caracteres explicando la conducta,"foto": clave}
+   Orden del 5 al 1; la 1 es la más sorprendente.
+7. {"tipo":"cierre","titulo": pregunta que invite a comentar (máx 32),"items":[["5","resumen de la conducta en 2-5 palabras"],...],"cta": máx 70}""",
+    "afondo": """Formato UN ANIMAL A FONDO (7 u 8 diapositivas):
+1. {"tipo":"portada","titulo": gancho intrigante de máx 40 caracteres,"sub": máx 90 caracteres,"foto": clave}
+2. {"tipo":"foto","titulo":"¿Qué es?","cuerpo": 100-170 caracteres presentando al animal,"foto": clave}
+3-6. Mezcla de:
+   {"tipo":"foto","titulo": máx 22 caracteres,"cuerpo": 110-180 caracteres,"foto": clave}
+   {"tipo":"dato","cifra": número corto (máx 6 caracteres, p. ej. "8", "120", "1,40"),"etiqueta": máx 32,"cuerpo": máx 170,"miniatura": clave opcional}
+   (1 o 2 diapositivas "dato" como mucho; las "dato" no llevan foto de fondo.)
+Última. {"tipo":"cierre","titulo":"En resumen","items":[["dato corto","explicación breve"]] (3 items, el primer elemento máx 12 caracteres),"cta": máx 70}
+Cada diapositiva con foto usa una foto distinta, y su texto debe cuadrar con lo que se ve en ella.""",
+}
+
+PIE = """El pie de foto ("caption") sigue la estructura del ejemplo: primera línea con el titular, luego la
+explicación completa de cada punto (puede ampliar lo de las diapositivas), una pregunta o invitación final y una
+línea "Fuentes: ..." con 2 a 4 fuentes reales. Máx 1600 caracteres. NO pongas hashtags ni créditos de fotos en el
+caption: los hashtags van aparte en "hashtags" (entre 4 y 6, en minúsculas, sin tildes)."""
+
+
+def _fotos_para_prompt(disponibles):
+    lineas = []
+    for clave, f in disponibles.items():
+        lineas.append(f'- "{clave}": {f["especie"]} — {f["describe"]}')
+    return "\n".join(lineas)
+
+
+def escribir_carrusel(formato, tema, disponibles):
+    contenido = f"""Tema: {tema}
+{REGLAS[formato]}
+
+Fotos disponibles (usa estas claves exactas en "foto"/"miniatura"; cada foto solo una vez como fondo):
+{_fotos_para_prompt(disponibles)}
+
+{PIE}
+
+Ejemplo de un carrusel aprobado de este formato (estilo y extensión a imitar; las claves de foto son otras):
+{EJEMPLOS[formato]}
+
+Comprueba en la web los datos de los que no estés seguro. Devuelve SOLO el JSON:
+{{"slides": [...], "caption": "...", "hashtags": ["#animales", ...]}}"""
+    return ia.pedir_json(ESTILO, contenido, max_tokens=8000, buscar=4)
+
+
+def revisar(formato, tema, carrusel, disponibles):
+    sistema = ESTILO + "\nAhora actúas como verificador y corrector exigente."
+    contenido = f"""Revisa este carrusel de Instagram sobre "{tema}".
+1. Datos falsos, exagerados o dudosos: corrígelos o quítalos (busca en la web si hace falta). Las fuentes del
+   caption deben ser reales y decir lo que se afirma.
+2. Que el texto de cada diapositiva cuadre con lo que se ve en su foto (descripciones abajo).
+3. Reglas de formato y longitudes:
+{REGLAS[formato]}
+4. Ortografía, gramática y naturalidad (español de España).
+5. Que tenga gancho: si la portada es sosa, mejórala sin exagerar.
+
+Fotos:
+{_fotos_para_prompt(disponibles)}
+
+Carrusel:
+{json.dumps(carrusel, ensure_ascii=False, indent=1)}
+
+Devuelve SOLO el JSON completo corregido, con la misma estructura, y añade "cambios": [lista breve de lo que has cambiado]."""
+    return ia.pedir_json(sistema, contenido, max_tokens=8000, buscar=3)
+
+
+def acortar(carrusel, numeros, formato):
+    contenido = f"""En estas diapositivas el texto no cabe: {numeros} (contando desde 1).
+Acorta sus textos un 25 % sin perder lo esencial ni la gracia. No toques el resto.
+{REGLAS[formato]}
+Carrusel:
+{json.dumps(carrusel, ensure_ascii=False, indent=1)}
+Devuelve SOLO el JSON completo."""
+    return ia.pedir_json(ESTILO, contenido, max_tokens=8000)
+
+
+# ---------------------------------------------------------------- elegir tema y fotos
+
+def slug(texto):
+    t = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:50]
+
+
+def recientes(h, dias):
+    limite = (ahora() - dt.timedelta(days=dias)).date().isoformat()
+    return {e["latin"].lower() for e in h["especies"] if e["fecha"] >= limite}
+
+
+def elegir_tema(formato, h, descartados):
+    usados = {t["tema"] for t in h["temas"]}
+    opciones = [t for t in TEMAS[formato] if t not in usados and t not in descartados]
+    if formato == "afondo":
+        evitar = recientes(h, 45)
+        opciones = [t for t in opciones if latin_de(t).lower() not in evitar]
+    if opciones:
+        return opciones[0]
+    # Se acabó la lista: la IA propone uno nuevo
+    vistos = [t["tema"] for t in h["temas"] if t.get("formato") == formato] + list(descartados)
+    datos = ia.pedir_json(ESTILO, f"""Propón un tema nuevo para el formato "{formato}" de la cuenta.
+Ejemplos de temas de este formato: {json.dumps(TEMAS[formato][:8], ensure_ascii=False)}
+Ya usados (no repitas ni hagas uno casi igual): {json.dumps(vistos[-120:], ensure_ascii=False)}
+{"Para este formato el tema es una sola especie con su nombre científico entre paréntesis." if formato == "afondo" else ""}
+Responde {{"tema": "..."}}""", max_tokens=300)
+    return datos["tema"]
+
+
+def latin_de(tema):
+    m = re.search(r"\(([^)]+)\)", tema)
+    return m.group(1) if m else tema
+
+
+def plan_top(formato, tema, h):
+    evitar = sorted(recientes(h, 30))
+    datos = ia.pedir_json(ESTILO, f"""Tema del carrusel ({'animales' if formato == 'top5' else 'conductas animales'}): "{tema}".
+Propón 9 candidatos (especies reales y bien documentadas) que encajen de verdad con el tema, ordenados de más a
+menos sorprendentes para el público general. No uses estas especies, salen en publicaciones recientes: {evitar}.
+Para cada uno:
+- "nombre": nombre común en español
+- "latin": nombre científico (binomio; o el género si el dato es de todo el género)
+- "busqueda": término para buscar fotos en un banco de imágenes (normalmente el nombre científico)
+- "foto_ideal": qué debería verse en la foto para ilustrar el tema (breve, en español)
+Responde {{"candidatos": [...]}}""", max_tokens=2000)
+    return datos["candidatos"]
+
+
+def fotos_top(formato, tema, h, carpeta):
+    excluir = set(h.get("fotos", []))
+    disponibles, especies = {}, []
+    for i, c in enumerate(plan_top(formato, tema, h)):
+        if len(especies) == 5:
+            break
+        print(f"  {c['nombre']} ({c['latin']})")
+        try:
+            cands = fotos.buscar(c.get("busqueda") or c["latin"], n=6, excluir=excluir)
+            elegidas = fotos.elegir(f"{c['nombre']} ({c['latin']})", cands, cuantas=2, ideal=c.get("foto_ideal", ""))
+        except Exception as e:
+            print(f"    error buscando fotos: {e}")
+            continue
+        if not elegidas:
+            print("    sin fotos válidas, paso al siguiente")
+            continue
+        especies.append(c)
+        for j, (cand, describe, foco) in enumerate(elegidas):
+            clave = f"{slug(c['nombre'])}-{j + 1}"
+            disponibles[clave] = {"cand": cand, "describe": describe, "foco": foco,
+                                  "especie": f"{c['nombre']} ({c['latin']})", "latin": c["latin"]}
+    if len(especies) < 5:
+        raise RuntimeError(f"Solo {len(especies)} animales con buenas fotos para «{tema}»")
+    return disponibles, especies
+
+
+def fotos_afondo(tema, h):
+    latin = latin_de(tema)
+    nombre = tema.split("(")[0].strip()
+    excluir = set(h.get("fotos", []))
+    cands = fotos.buscar(latin, n=12, excluir=excluir)
+    if len(cands) < 6:
+        cands += fotos.buscar(nombre, n=8, excluir=excluir | {c["id"] for c in cands})
+    elegidas = fotos.elegir(f"{nombre} ({latin})", cands[:14], cuantas=6,
+                            ideal="variedad: retrato de cerca, cuerpo entero, en su hábitat o haciendo algo característico")
+    if len(elegidas) < 4:
+        raise RuntimeError(f"Solo {len(elegidas)} fotos buenas de {tema}")
+    disponibles = {}
+    for j, (cand, describe, foco) in enumerate(elegidas):
+        disponibles[f"foto-{j + 1}"] = {"cand": cand, "describe": describe, "foco": foco,
+                                        "especie": f"{nombre} ({latin})", "latin": latin}
+    return disponibles, [{"nombre": nombre, "latin": latin}]
+
+
+# ---------------------------------------------------------------- comprobar y montar
+
+def validar(c, formato, claves):
+    err = []
+    sl = c.get("slides") or []
+    tipos = [s.get("tipo") for s in sl]
+    if formato in ("top5", "conductas"):
+        if tipos != ["portada"] + ["item"] * 5 + ["cierre"]:
+            err.append(f"Las diapositivas deben ser portada, 5 item y cierre; hay {tipos}")
+        else:
+            nums = [s.get("num") for s in sl[1:6]]
+            if nums != ["5", "4", "3", "2", "1"]:
+                err.append(f"Los números deben ir 5,4,3,2,1; hay {nums}")
+            uno = sl[5].get("foto")
+            if uno and sl[0].get("foto") and uno.rsplit("-", 1)[0] == sl[0]["foto"].rsplit("-", 1)[0]:
+                err.append("La portada usa una foto del animal número 1")
+    else:
+        if not (7 <= len(sl) <= 8) or tipos[0] != "portada" or tipos[-1] != "cierre":
+            err.append(f"Debe tener 7-8 diapositivas, empezar en portada y acabar en cierre; hay {tipos}")
+    fondos = [s.get("foto") for s in sl if s.get("foto")]
+    for k in fondos + [s.get("miniatura") for s in sl if s.get("miniatura")]:
+        if k not in claves:
+            err.append(f"La clave de foto «{k}» no existe")
+    if len(fondos) != len(set(fondos)):
+        err.append("Hay fotos de fondo repetidas")
+    for i, s in enumerate(sl):
+        if s.get("tipo") in ("portada", "item", "foto") and not s.get("foto"):
+            err.append(f"La diapositiva {i + 1} ({s.get('tipo')}) no tiene foto")
+    if not c.get("caption"):
+        err.append("Falta el caption")
+    return err
+
+
+def regla_portada(c, formato):
+    """Regla fija de la cuenta: en los tops, la portada avisa de que el número 1 sorprende."""
+    if formato in ("top5", "conductas"):
+        p = c["slides"][0]
+        if not re.search(r"n[úu]mero 1.*sorprender", p.get("sub", ""), re.I):
+            p["sub"] = (p.get("sub", "").rstrip() + " El número 1 te va a sorprender.").strip()
+
+
+def resolver(c, disponibles, rutas):
+    """Pasa de claves a fotos reales con su encuadre y crédito."""
+    datos = json.loads(json.dumps(c))
+    for s in datos["slides"]:
+        if s.get("foto"):
+            f = disponibles[s["foto"]]
+            s["pos"] = f"{f['foco'][0]}% {f['foco'][1]}%"
+            cr = fotos.credito(f["cand"])
+            s["credito"] = f"Foto: {cr['autor']} / {cr['fuente']}, {cr['licencia']}"
+            s["foto"] = str(rutas[s["foto"]])
+        if s.get("miniatura"):
+            f = disponibles[s["miniatura"]]
+            s.setdefault("pos", f"{f['foco'][0]}% {f['foco'][1]}%")
+            s["miniatura"] = str(rutas[s["miniatura"]])
+    return datos
+
+
+def caption_final(c, usadas, disponibles):
+    vistos, creditos = set(), []
+    for k in usadas:
+        cr = fotos.credito(disponibles[k]["cand"])
+        if cr["pagina"] not in vistos:
+            vistos.add(cr["pagina"])
+            creditos.append(f"{cr['autor']} ({cr['fuente']}, {cr['licencia']})")
+    tags = " ".join(t if t.startswith("#") else "#" + t for t in (c.get("hashtags") or [])[:6])
+    cuerpo = c["caption"].strip()
+    extra = f"\n\nFotos: {'; '.join(creditos)}" + (f"\n\n{tags}" if tags else "")
+    if len(cuerpo) + len(extra) > 2150:
+        cuerpo = cuerpo[: 2150 - len(extra) - 1].rsplit("\n", 1)[0]
+    return cuerpo + extra
+
+
+def crear(formato, tema, h, carpeta):
+    carpeta.mkdir(parents=True, exist_ok=True)
+    print(f"→ {formato}: {tema}")
+    if formato == "afondo":
+        disponibles, especies = fotos_afondo(tema, h)
+    else:
+        disponibles, especies = fotos_top(formato, tema, h, carpeta)
+
+    print("  escribiendo textos…")
+    c = escribir_carrusel(formato, tema, disponibles)
+    errores = validar(c, formato, disponibles)
+    if errores:
+        print("  corrigiendo:", errores)
+        c = ia.pedir_json(ESTILO, f"Corrige estos problemas del carrusel y devuelve SOLO el JSON completo:\n{errores}\n"
+                          f"{REGLAS[formato]}\nClaves de foto válidas: {list(disponibles)}\n"
+                          f"{json.dumps(c, ensure_ascii=False, indent=1)}", max_tokens=8000)
+    print("  revisando datos…")
+    revisado = revisar(formato, tema, c, disponibles)
+    if not validar(revisado, formato, disponibles):
+        c = revisado
+        print("  cambios del revisor:", revisado.get("cambios"))
+    errores = validar(c, formato, disponibles)
+    if errores:
+        raise RuntimeError(f"El carrusel no cumple las reglas: {errores}")
+    regla_portada(c, formato)
+
+    # bajar solo las fotos que se usan
+    usadas = []
+    for s in c["slides"]:
+        for k in (s.get("foto"), s.get("miniatura")):
+            if k and k not in usadas:
+                usadas.append(k)
+    rutas = {}
+    fotos_dir = carpeta / "_fotos"
+    fotos_dir.mkdir(exist_ok=True)
+    for k in usadas:
+        rutas[k] = fotos_dir / f"{k}.jpg"
+        fotos.descargar(disponibles[k]["cand"], rutas[k])
+
+    for intento in range(3):
+        jpgs, no_caben = render(resolver(c, disponibles, rutas), carpeta)
+        if not no_caben:
+            break
+        if intento == 2:
+            raise RuntimeError(f"Texto que no cabe en las diapositivas {no_caben}")
+        print(f"  no caben {no_caben}, acortando…")
+        corto = acortar(c, no_caben, formato)
+        if not validar(corto, formato, disponibles):
+            c = corto
+            regla_portada(c, formato)
+    shutil.rmtree(fotos_dir)
+
+    caption = caption_final(c, usadas, disponibles)
+    (carpeta / "pie.txt").write_text(caption, encoding="utf-8")
+    post = {
+        "formato": formato, "tema": tema, "slug": slug(tema), "caption": caption,
+        "imagenes": [j.name for j in jpgs],
+        "especies": [{"nombre": e["nombre"], "latin": e["latin"]} for e in especies],
+        "fotos": [fotos.credito(disponibles[k]["cand"]) for k in usadas],
+        "carrusel": c,
+    }
+    return post
+
+
+def generar_dia(fecha, forzar=False):
+    h = historial()
+    hechos = 0
+    for slot, hora in enumerate(HORAS):
+        hhmm = hora.replace(":", "")
+        prefijo = f"{fecha.isoformat()}-{hhmm}-"
+        if any(COLA.glob(prefijo + "*")) or any(PUBLICADAS.glob(prefijo + "*")):
+            print(f"{fecha} {hora}: ya está preparado")
+            continue
+        momento = dt.datetime.combine(fecha, dt.time.fromisoformat(hora), MADRID)
+        if momento < ahora() - dt.timedelta(hours=2) and not forzar:
+            print(f"{fecha} {hora}: ya ha pasado la hora, no lo preparo")
+            continue
+        formato = formato_de(fecha, slot)
+        descartados = set()
+        for intento in range(3):
+            tema = elegir_tema(formato, h, descartados)
+            tmp = COLA / f"_tmp-{prefijo}{slug(tema)}"
+            try:
+                post = crear(formato, tema, h, tmp)
+            except Exception as e:
+                traceback.print_exc()
+                print(f"  descarto «{tema}»: {e}")
+                descartados.add(tema)
+                shutil.rmtree(tmp, ignore_errors=True)
+                continue
+            post["hora"] = momento.isoformat()
+            destino = COLA / f"{prefijo}{post['slug']}"
+            tmp.rename(destino)
+            escribir(destino / "post.json", post)
+            h["temas"].append({"tema": tema, "formato": formato, "fecha": fecha.isoformat()})
+            h["especies"] += [{"latin": e["latin"], "fecha": fecha.isoformat()} for e in post["especies"]]
+            h.setdefault("fotos", []).extend(f["openverse"] for f in post["fotos"])
+            guardar_historial(h)
+            print(f"✓ listo: {destino.name}")
+            hechos += 1
+            break
+        else:
+            raise RuntimeError(f"No he podido preparar la publicación de las {hora}")
+    return hechos
+
+
+def generar_prueba(formatos):
+    h = historial()
+    salida = PRUEBA / "salida"
+    for formato in formatos:
+        tema = elegir_tema(formato, h, set())
+        carpeta = salida / f"{ahora():%Y%m%d-%H%M}-{formato}-{slug(tema)}"
+        post = crear(formato, tema, h, carpeta)
+        escribir(carpeta / "post.json", post)
+        # en prueba no se gasta el tema, pero sí se evita repetir especies dentro de la misma tanda
+        h["especies"] += [{"latin": e["latin"], "fecha": ahora().date().isoformat()} for e in post["especies"]]
+        h["temas"].append({"tema": tema, "formato": formato, "fecha": "prueba"})
+        print(f"✓ prueba lista: {carpeta.name}")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--fecha")
+    ap.add_argument("--forzar", action="store_true")
+    ap.add_argument("--prueba", nargs="*")
+    a = ap.parse_args()
+    if a.prueba is not None:
+        generar_prueba(a.prueba or ["top5", "afondo", "conductas"])
+    else:
+        fecha = dt.date.fromisoformat(a.fecha) if a.fecha else ahora().date()
+        generar_dia(fecha, forzar=a.forzar)
+    sys.exit(0)
