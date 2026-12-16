@@ -1,6 +1,33 @@
 {
- "temas": [],
- "especies": [],
+ "temas": [
+  {
+   "tema": "5 animales que parecen inventados",
+   "formato": "top5",
+   "fecha": "2026-12-16"
+  }
+ ],
+ "especies": [
+  {
+   "latin": "Odontodactylus scyllarus",
+   "fecha": "2026-12-16"
+  },
+  {
+   "latin": "Daubentonia madagascariensis",
+   "fecha": "2026-12-16"
+  },
+  {
+   "latin": "Babyrousa",
+   "fecha": "2026-12-16"
+  },
+  {
+   "latin": "Centrolenidae",
+   "fecha": "2026-12-16"
+  },
+  {
+   "latin": "Saiga tatarica",
+   "fecha": "2026-12-16"
+  }
+ ],
  "publicadas": [],
  "fotos": [
   "8d452cda-dcde-4d22-834a-d487e8f2a0ea",
@@ -9,9 +36,16 @@
   "ba856e26-fa48-4b06-bd68-9986713b0993",
   "0780a5ce-ae3e-4db6-bcce-5419b3a1d040",
   "7db40f93-5cb8-4269-b8c9-ad3a9b40603e",
-  "46052e01-1dbc-47a2-9a5c-871211d189dd"
+  "46052e01-1dbc-47a2-9a5c-871211d189dd",
+  "8752b5af-9843-4177-b7d5-6aefc6000829",
+  "ed759919-ba44-44c2-b1a9-f46210a01025",
+  "3c12cfdb-f936-40e0-8475-38f1cb905884",
+  "cc464009-c900-479a-8ce2-3f4a66d9f90d",
+  "ee92be87-31cd-402c-98b1-6d40afc78fde",
+  "89a27e47-9d53-4f8e-891d-bd68e9f72e41"
  ],
  "fotos_malas": [
-  "46052e01-1dbc-47a2-9a5c-871211d189dd"
+  "46052e01-1dbc-47a2-9a5c-871211d189dd",
+  "271d373d-d9ac-4ea9-a521-5e1117c94fe4"
  ]
 }

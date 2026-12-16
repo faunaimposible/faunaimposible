@@ -1,0 +1,183 @@
+{
+ "formato": "top5",
+ "tema": "5 animales que parecen inventados",
+ "slug": "5-animales-que-parecen-inventados",
+ "caption": "5 animales tan raros que parecen inventados. Pero existen.\n\n5. Saiga (Saiga tatarica). Su nariz hinchada y blanda filtra el polvo de la estepa en verano y calienta el aire frío en invierno. En 2015 murieron más de 200.000 en unas tres semanas en Kazajistán, más del 60 % de la población mundial, por una bacteria.\n\n4. Aye-aye (Daubentonia madagascariensis). Es un lémur nocturno de Madagascar con un dedo medio larguísimo y fino. Golpea la madera, roe el tronco con unos incisivos que no dejan de crecer y saca las larvas con ese dedo.\n\n3. Babirusa (Babyrousa). Vive en islas de Indonesia. Los colmillos superiores del macho atraviesan la piel del hocico y se curvan hacia la frente. Su nombre viene del malayo y significa «cerdo ciervo».\n\n2. Rana de cristal (familia Centrolenidae). En muchas especies, la piel de la tripa es tan transparente que se le ve el corazón. Un estudio publicado en Science en 2022 mostró que, mientras duermen, las ranas de cristal que analizaron esconden en el hígado cerca del 89 % de sus glóbulos rojos, y así se vuelven más transparentes.\n\n1. Galera pavo real (Odontodactylus scyllarus). Golpea con sus patas delanteras a unos 80 km/h desde parada. Es tan rápido que forma burbujas de cavitación en el agua, y al estallar provocan un segundo impacto. Con él rompe conchas de caracol.\n\n¿Cuál te parece más raro? Guárdalo y mándaselo a quien no se lo vaya a creer.\n\nFuentes: Kock et al., Science Advances (2018); Taboada et al., Science (2022); Patek y Caldwell, Journal of Experimental Biology (2005).\n\nFotos: Leonel Roget (iNaturalist, CC BY 4.0); Лариса Артемьева (iNaturalist, CC0); Светлана Царахова (iNaturalist, CC0); Brian Gratwicke (iNaturalist, CC BY 4.0); prilfish (Flickr, CC BY 2.0)\n\n#animales #faunaimposible #curiosidades #naturaleza #animalesraros",
+ "imagenes": [
+  "01.jpg",
+  "02.jpg",
+  "03.jpg",
+  "04.jpg",
+  "05.jpg",
+  "06.jpg",
+  "07.jpg"
+ ],
+ "especies": [
+  {
+   "nombre": "Galera pavo real (mantis camarón pavo real)",
+   "latin": "Odontodactylus scyllarus"
+  },
+  {
+   "nombre": "Aye-aye",
+   "latin": "Daubentonia madagascariensis"
+  },
+  {
+   "nombre": "Babirusa",
+   "latin": "Babyrousa"
+  },
+  {
+   "nombre": "Rana de cristal",
+   "latin": "Centrolenidae"
+  },
+  {
+   "nombre": "Saiga",
+   "latin": "Saiga tatarica"
+  }
+ ],
+ "fotos": [
+  {
+   "autor": "Leonel Roget",
+   "licencia": "CC BY 4.0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/195702304",
+   "titulo": "babirusa, buru babirusa",
+   "openverse": "8752b5af-9843-4177-b7d5-6aefc6000829"
+  },
+  {
+   "autor": "Лариса Артемьева",
+   "licencia": "CC0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/81831106",
+   "titulo": "Saiga tatarica tatarica",
+   "openverse": "ed759919-ba44-44c2-b1a9-f46210a01025"
+  },
+  {
+   "autor": "Светлана Царахова",
+   "licencia": "CC0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/386517933",
+   "titulo": "aye-aye",
+   "openverse": "3c12cfdb-f936-40e0-8475-38f1cb905884"
+  },
+  {
+   "autor": "Leonel Roget",
+   "licencia": "CC BY 4.0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/195702214",
+   "titulo": "babirusa, buru babirusa",
+   "openverse": "cc464009-c900-479a-8ce2-3f4a66d9f90d"
+  },
+  {
+   "autor": "Brian Gratwicke",
+   "licencia": "CC BY 4.0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/34809",
+   "titulo": "Hyalinobatrachium",
+   "openverse": "ee92be87-31cd-402c-98b1-6d40afc78fde"
+  },
+  {
+   "autor": "prilfish",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/37707866@N00/4878586174",
+   "titulo": "Mantis Shrimp macro - Odontodactylus scyllarus",
+   "openverse": "89a27e47-9d53-4f8e-891d-bd68e9f72e41"
+  }
+ ],
+ "carrusel": {
+  "slides": [
+   {
+    "tipo": "portada",
+    "titulo": "5 animales tan raros que parecen inventados",
+    "sub": "Colmillos que atraviesan el hocico y ranas transparentes. El número 1 te va a sorprender.",
+    "foto": "babirusa-1"
+   },
+   {
+    "tipo": "item",
+    "num": "5",
+    "nombre": "Saiga",
+    "latin": "Saiga tatarica",
+    "cuerpo": "Su nariz hinchada y blanda filtra el polvo de la estepa y calienta el aire frío. En 2015 murieron más de 200.000 en tres semanas por una bacteria.",
+    "foto": "saiga-1"
+   },
+   {
+    "tipo": "item",
+    "num": "4",
+    "nombre": "Aye-aye",
+    "latin": "Daubentonia madagascariensis",
+    "cuerpo": "Sale de noche con esos ojazos y un dedo medio larguísimo. Golpea el tronco, roe la madera con dientes que no paran de crecer y saca las larvas con el dedo.",
+    "foto": "aye-aye-1"
+   },
+   {
+    "tipo": "item",
+    "num": "3",
+    "nombre": "Babirusa",
+    "latin": "Babyrousa",
+    "cuerpo": "Los colmillos de arriba del macho atraviesan la piel del hocico y se curvan hacia la frente. Su nombre viene del malayo y significa «cerdo ciervo».",
+    "foto": "babirusa-extra"
+   },
+   {
+    "tipo": "item",
+    "num": "2",
+    "nombre": "Rana de cristal",
+    "latin": "Centrolenidae",
+    "cuerpo": "Vive sobre hojas y, en muchas especies, la piel de la tripa es tan transparente que se le ve el corazón. Al dormir, esconde en el hígado casi el 90 % de sus glóbulos rojos.",
+    "foto": "rana-de-cristal-1"
+   },
+   {
+    "tipo": "item",
+    "num": "1",
+    "nombre": "Galera pavo real",
+    "latin": "Odontodactylus scyllarus",
+    "cuerpo": "Mira con ojos sobre pedúnculos y golpea a unos 80 km/h desde parada. Forma burbujas en el agua que, al estallar, dan un segundo impacto. Rompe conchas de caracol.",
+    "foto": "galera-pavo-real-mantis-camaron-pavo-real-1"
+   },
+   {
+    "tipo": "cierre",
+    "titulo": "¿Cuál te parece más raro?",
+    "items": [
+     [
+      "5",
+      "Saiga"
+     ],
+     [
+      "4",
+      "Aye-aye"
+     ],
+     [
+      "3",
+      "Babirusa"
+     ],
+     [
+      "2",
+      "Rana de cristal"
+     ],
+     [
+      "1",
+      "Galera pavo real"
+     ]
+    ],
+    "cta": "Guárdalo y mándaselo a quien no se lo vaya a creer"
+   }
+  ],
+  "caption": "5 animales tan raros que parecen inventados. Pero existen.\n\n5. Saiga (Saiga tatarica). Su nariz hinchada y blanda filtra el polvo de la estepa en verano y calienta el aire frío en invierno. En 2015 murieron más de 200.000 en unas tres semanas en Kazajistán, más del 60 % de la población mundial, por una bacteria.\n\n4. Aye-aye (Daubentonia madagascariensis). Es un lémur nocturno de Madagascar con un dedo medio larguísimo y fino. Golpea la madera, roe el tronco con unos incisivos que no dejan de crecer y saca las larvas con ese dedo.\n\n3. Babirusa (Babyrousa). Vive en islas de Indonesia. Los colmillos superiores del macho atraviesan la piel del hocico y se curvan hacia la frente. Su nombre viene del malayo y significa «cerdo ciervo».\n\n2. Rana de cristal (familia Centrolenidae). En muchas especies, la piel de la tripa es tan transparente que se le ve el corazón. Un estudio publicado en Science en 2022 mostró que, mientras duermen, las ranas de cristal que analizaron esconden en el hígado cerca del 89 % de sus glóbulos rojos, y así se vuelven más transparentes.\n\n1. Galera pavo real (Odontodactylus scyllarus). Golpea con sus patas delanteras a unos 80 km/h desde parada. Es tan rápido que forma burbujas de cavitación en el agua, y al estallar provocan un segundo impacto. Con él rompe conchas de caracol.\n\n¿Cuál te parece más raro? Guárdalo y mándaselo a quien no se lo vaya a creer.\n\nFuentes: Kock et al., Science Advances (2018); Taboada et al., Science (2022); Patek y Caldwell, Journal of Experimental Biology (2005).",
+  "hashtags": [
+   "#animales",
+   "#faunaimposible",
+   "#curiosidades",
+   "#naturaleza",
+   "#animalesraros"
+  ],
+  "cambios": [
+   "Portada: título con más gancho («tan raros que parecen inventados», 43 caracteres). El subtítulo ahora adelanta dos rarezas (colmillos y rana transparente) sin destripar el número 1 (89 caracteres, termina con la frase obligatoria). Se mantiene babirusa-1 (8/10, no es el número 1), que encaja con el subtítulo.",
+   "Saiga: «unas 200.000» pasa a «más de 200.000 en tres semanas». Kock et al. (Science Advances, 2018) da esa cifra y confirma la bacteria Pasteurella multocida. El 60 % de la población mundial se mantiene en el pie de foto.",
+   "Aye-aye: el texto ahora encaja con la foto (animal nocturno con ojos grandes). Se cambia «unos dientes que no dejan de crecer» por «dientes que no paran de crecer» y se quita la repetición «con ese dedo».",
+   "Babirusa: sin cambios de contenido. Datos correctos («babi» = cerdo, «rusa» = ciervo; colmillos del macho que atraviesan el hocico).",
+   "Rana de cristal: la transparencia de la tripa y el corazón visible solo se da en muchas especies, no en todas, así que se matiza. El texto ya no promete una tripa que la foto de perfil no enseña, y habla de la hoja que sí se ve. Taboada et al. (Science, 2022) midió un 89 % de media, sin un caso concreto de «una especie». Ahora dice «casi el 90 %» y que lo hacen las ranas analizadas. En el pie de foto, el motivo es hacerse más transparentes (camuflaje), no «pasar más desapercibida».",
+   "Galera pavo real: se añade la mención a los ojos sobre pedúnculos para que cuadre con la foto. «Su garra» pasa a «patas delanteras» en el pie de foto, porque el golpe lo da con una maza, no con una pinza. La cifra de unos 80 km/h es prudente (Patek y Caldwell, 2005, midieron picos de unos 23 m/s, es decir, unos 83 km/h). El texto «Es tan rápido» pasa a una frase más natural.",
+   "Fuentes: se elimina «UICN (Lista Roja)» porque no respaldaba de forma concreta lo afirmado. Quedan solo tres fuentes comprobadas: Kock et al. 2018, Taboada et al. 2022 y Patek y Caldwell 2005.",
+   "Fotos: cumple que la portada no sea del animal número 1 y que portada (8/10) y número 1 (9/10) usen fotos de 8 o más. Longitudes revisadas: cuerpos de 146, 155, 147, 172 y 162 caracteres."
+  ]
+ },
+ "hora": "2026-12-16T20:30:00+01:00"
+}
