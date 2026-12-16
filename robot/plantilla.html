@@ -26,36 +26,45 @@ body { background: #666; font-family: "Figtree", sans-serif; }
 .slide > .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
 .slide.con-foto::before { content: ""; position: absolute; inset: 0; z-index: 1;
   background:
-    linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 16%),
-    linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.78) 30%, rgba(0,0,0,.35) 52%, rgba(0,0,0,0) 66%); }
+    linear-gradient(to bottom, rgba(0,0,0,.38) 0%, rgba(0,0,0,0) 11%),
+    linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.72) 22%, rgba(0,0,0,.25) 40%, rgba(0,0,0,0) 50%); }
+.slide.portada.con-foto::before { background:
+    linear-gradient(to bottom, rgba(0,0,0,.38) 0%, rgba(0,0,0,0) 11%),
+    linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.75) 28%, rgba(0,0,0,.3) 48%, rgba(0,0,0,0) 60%); }
 .top, .main, .pie { position: relative; z-index: 2; }
 .top { display: flex; justify-content: space-between; align-items: baseline; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
-.marca { font-family: "Fraunces"; font-weight: 900; font-size: 40px; letter-spacing: -.01em; }
-.cuenta { font-weight: 700; font-size: 28px; opacity: .9; font-variant-numeric: tabular-nums; }
+.marca { font-family: "Fraunces"; font-weight: 900; font-size: 32px; letter-spacing: -.01em; }
+.cuenta { font-weight: 700; font-size: 24px; opacity: .9; font-variant-numeric: tabular-nums; }
 .main { display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; min-height: 0; }
-.pie { font-weight: 500; font-size: 21px; line-height: 1.3; opacity: .72; padding-top: 22px; min-height: 27px; }
+.pie { font-weight: 500; font-size: 19px; line-height: 1.3; opacity: .65; padding-top: 18px; min-height: 25px; }
 
 h1, h2, .comun { font-family: "Fraunces"; font-weight: 900; line-height: .98; letter-spacing: -.015em; }
-.latin { font-family: "Fraunces"; font-style: italic; font-weight: 800; font-size: calc(38px * var(--k)); opacity: .86; margin-top: calc(12px * var(--k)); }
-.cuerpo { font-weight: 600; font-size: calc(42px * var(--k)); line-height: 1.26; margin-top: calc(30px * var(--k)); max-width: 900px; }
+.latin { font-family: "Fraunces"; font-style: italic; font-weight: 800; font-size: calc(30px * var(--k)); opacity: .8; margin-top: calc(8px * var(--k)); }
+.cuerpo { font-weight: 600; font-size: calc(36px * var(--k)); line-height: 1.28; margin-top: calc(16px * var(--k)); max-width: 880px; opacity: .92; }
+.gancho { font-family: "Fraunces"; font-weight: 800; font-size: calc(50px * var(--k)); line-height: 1.06; letter-spacing: -.01em; margin-top: calc(26px * var(--k)); max-width: 900px; }
+.gancho::before { content: ""; display: block; width: 72px; height: 6px; background: var(--coral); margin-bottom: calc(20px * var(--k)); }
 
 /* Ventana: foto arriba, texto debajo sobre fondo liso */
 .slide.ventana > .foto { height: var(--vh); }
-.slide.ventana .main { justify-content: flex-start; padding-top: calc(var(--vh) - 285px); }
+.slide.ventana .main { justify-content: flex-start; padding-top: calc(var(--vh) - 200px); }
+.slide > .fondo { position: absolute; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: 0; filter: blur(38px) brightness(.42) saturate(1.2); }
 .slide.ventana.texto-abajo .main { padding-top: calc(var(--vh) - 95px); }
-.slide.ventana.con-foto::before { background: linear-gradient(to bottom, rgba(0,0,0,.45) 0, rgba(0,0,0,0) 190px, rgba(14,47,79,0) calc(var(--vh) - 170px), var(--abisal) var(--vh), var(--abisal) 100%); }
+.slide.ventana.con-foto::before { background: linear-gradient(to bottom, rgba(0,0,0,.38) 0, rgba(0,0,0,0) 150px, rgba(0,0,0,0) calc(var(--vh) - 220px), rgba(0,0,0,.55) var(--vh), rgba(0,0,0,.35) 100%); }
+.slide.ventana > .foto { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent); }
 
 /* Portada */
-.portada h1 { font-size: calc(124px * var(--k)); max-width: 920px; }
-.portada .sub { font-weight: 700; font-size: calc(42px * var(--k)); line-height: 1.22; margin-top: calc(30px * var(--k)); max-width: 860px; }
+.portada h1 { font-size: calc(118px * var(--k)); max-width: 920px; }
+.portada .sub { font-weight: 700; font-size: calc(38px * var(--k)); line-height: 1.22; margin-top: calc(24px * var(--k)); max-width: 860px; }
 .portada .pie { display: flex; justify-content: space-between; align-items: center; opacity: 1; font-weight: 700; font-size: 28px; padding-top: 40px; }
 .desliza { display: flex; align-items: center; gap: 12px; }
 .desliza b { display: inline-grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--coral); }
 
 /* Elemento numerado del top */
-.num { font-family: "Fraunces"; font-weight: 900; font-size: calc(150px * var(--k)); line-height: .8; color: var(--coral); margin-bottom: calc(18px * var(--k)); }
-.item .comun, .foto-texto .comun { font-size: calc(96px * var(--k)); }
-.foto-texto h2 { font-size: calc(96px * var(--k)); }
+.cabecera { display: flex; align-items: flex-end; gap: calc(26px * var(--k)); }
+.num { font-family: "Fraunces"; font-weight: 900; font-size: calc(132px * var(--k)); line-height: .74; color: var(--coral); }
+.item .comun { font-size: calc(72px * var(--k)); }
+.foto-texto h2 { font-family: "Fraunces"; font-size: calc(62px * var(--k)); line-height: 1.04; }
+.foto-texto h2::before { content: ""; display: block; width: 72px; height: 6px; background: var(--coral); margin-bottom: calc(22px * var(--k)); }
 
 /* Dato grande sobre fondo liso */
 .dato .main { justify-content: center; }
@@ -97,8 +106,9 @@ function slideHTML(sl, i, n) {
       return `${foto(sl)}${top}<div class="main"><h1>${esc(sl.titulo)}</h1><p class="sub">${esc(sl.sub)}</p></div>
         <div class="pie"><span>${esc(sl.credito || "")}</span><span class="desliza">Desliza <b>${chevron}</b></span></div>`;
     case "item":
-      return `${foto(sl)}${top}<div class="main"><div class="num">${esc(sl.num)}</div><div class="comun">${esc(sl.nombre)}</div>
-        <div class="latin">${esc(sl.latin)}</div><p class="cuerpo">${esc(sl.cuerpo)}</p></div>${credito(sl)}`;
+      return `${foto(sl)}${top}<div class="main"><div class="cabecera"><div class="num">${esc(sl.num)}</div>
+        <div><div class="comun">${esc(sl.nombre)}</div><div class="latin">${esc(sl.latin)}</div></div></div>
+        ${sl.gancho ? `<p class="gancho">${esc(sl.gancho)}</p>` : ""}<p class="cuerpo">${esc(sl.cuerpo)}</p></div>${credito(sl)}`;
     case "foto":
       return `${foto(sl)}${top}<div class="main"><h2>${esc(sl.titulo)}</h2><p class="cuerpo">${esc(sl.cuerpo)}</p></div>${credito(sl)}`;
     case "dato":
@@ -119,7 +129,7 @@ function desborda(el) {
     const primero = m.firstElementChild.getBoundingClientRect().top - el.getBoundingClientRect().top;
     if (primero < +el.dataset.vh - 170) return true;
   }
-  for (const t of el.querySelectorAll("h1,h2,.comun,.cuerpo,.sub,li span,.etiqueta,.cifra")) if (t.scrollWidth > t.clientWidth + 1) return true;
+  for (const t of el.querySelectorAll("h1,h2,.comun,.cuerpo,.gancho,.sub,li span,.etiqueta,.cifra")) if (t.scrollWidth > t.clientWidth + 1) return true;
   return false;
 }
 
@@ -143,9 +153,11 @@ async function render() {
     const im = el.querySelector(":scope > .foto");
     if (!im) return;
     const escala = Math.max(1080 / im.naturalWidth, 1350 / im.naturalHeight);
-    if (escala > 1.35 || el.dataset.forzar) {
+    if (escala > 1.8 || el.dataset.forzar) {
       const vh = Math.min(Math.round(1080 * im.naturalHeight / im.naturalWidth), 760);
       el.classList.add("ventana"); el.style.setProperty("--vh", vh + "px"); el.dataset.vh = vh;
+      const fondo = im.cloneNode(); fondo.className = "fondo"; fondo.removeAttribute("data-foco"); fondo.style.objectPosition = "50% 50%";
+      el.insertBefore(fondo, im);
     }
     el.dataset.escala = escala.toFixed(2);
   });

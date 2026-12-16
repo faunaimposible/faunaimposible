@@ -8,13 +8,13 @@
   },
   {
    "tipo": "foto",
-   "titulo": "¿Qué es?",
-   "cuerpo": "Un lémur nocturno que solo vive en Madagascar. Es el primate nocturno más grande del mundo: el aye-aye."
+   "titulo": "Un primate con cara de duende",
+   "cuerpo": "Es un lémur nocturno de Madagascar, el primate nocturno más grande del mundo: el aye-aye."
   },
   {
    "tipo": "foto",
-   "titulo": "El dedo",
-   "cuerpo": "Su dedo corazón es larguísimo y fino como una ramita, y tan flexible que puede girar en casi cualquier dirección. Es su herramienta para todo."
+   "titulo": "Tiene un dedo que parece una ramita",
+   "cuerpo": "Su dedo corazón es larguísimo y fino, y gira en casi cualquier dirección. Es su herramienta para todo."
   },
   {
    "tipo": "dato",
@@ -24,8 +24,8 @@
   },
   {
    "tipo": "foto",
-   "titulo": "Luego roe y pesca",
-   "cuerpo": "Cuando oye un hueco, abre un agujero con sus dientes, que no paran de crecer en toda su vida, y saca la larva con el mismo dedo."
+   "titulo": "Oye el hueco, roe y pesca",
+   "cuerpo": "Abre un agujero con dientes que no paran de crecer y saca la larva con el mismo dedo."
   },
   {
    "tipo": "dato",
@@ -35,8 +35,8 @@
   },
   {
    "tipo": "foto",
-   "titulo": "Mala fama",
-   "cuerpo": "En muchas zonas de Madagascar se cree que trae mala suerte, y lo han matado al verlo. Hoy está protegido por ley y en peligro de extinción."
+   "titulo": "Su peor enemigo: una leyenda",
+   "cuerpo": "En zonas de Madagascar se cree que trae mala suerte y lo han matado al verlo. Hoy está en peligro."
   },
   {
    "tipo": "cierre",

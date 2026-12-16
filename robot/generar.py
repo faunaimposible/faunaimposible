@@ -27,9 +27,14 @@ EJEMPLOS = {f: (ROBOT / "ejemplos" / f"{f}.json").read_text(encoding="utf-8") fo
 ESTILO = """Escribes carruseles para @faunaimposible (Fauna Imposible), una cuenta de Instagram en español de España
 sobre animales raros y conductas animales sorprendentes, para público general.
 
-Estilo:
-- Frases cortas y claras, tono cercano y con gancho. Nada de tecnicismos ni tono académico. Tutea.
-- Cada diapositiva cuenta algo concreto y sorprendente, no generalidades.
+Estilo (lo más importante: que enganche y den ganas de seguir deslizando):
+- Cuenta, no enumeres. Cada diapositiva abre con un GANCHO: una frase corta que sorprende, choca o plantea un
+  misterio ("Escucha a su comida a través de la madera."). Luego el texto lo resuelve con un dato concreto.
+- Haz los datos visuales con comparaciones cotidianas ("golpea tan rápido como una bala de pistola",
+  "pesa lo mismo que un clip"). Cifras exactas solo si impresionan.
+- Crea curiosidad: insinúa antes de explicar, deja pequeñas preguntas abiertas y guarda lo mejor para el final.
+- Prohibido el relleno y lo obvio ("es un animal muy curioso", "vive en la naturaleza", "es único").
+- Frases cortas, tono cercano y con chispa, sin tecnicismos ni tono académico. Tutea.
 - Intriga: la portada promete algo y el carrusel lo cumple; lo más fuerte va al final.
 - Solo datos verificados y aceptados por la ciencia. Si una cifra varía, da la prudente ("hasta", "unos").
   Nada de mitos virales sin confirmar. Si no estás seguro de algo, no lo digas.
@@ -40,32 +45,33 @@ Respondes solo con JSON válido."""
 
 REGLAS = {
     "top5": """Formato TOP 5 (exactamente 7 diapositivas):
-1. {"tipo":"portada","titulo": máx 55 caracteres, empieza por "5 ...","sub": máx 90 caracteres y TERMINA con "El número 1 te va a sorprender.","foto": clave}
+1. {"tipo":"portada","titulo": máx 55 caracteres, empieza por "5 ...","sub": máx 75 caracteres y TERMINA con "El número 1 te va a sorprender.","foto": clave}
    La foto de portada NO puede ser del animal número 1 (no destripes la sorpresa).
    La portada y el número 1 son lo que más se ve: usa para ellos las fotos de más calidad (8/10 o más si las hay).
-2-6. {"tipo":"item","num":"5".."1","nombre": nombre común (máx 26),"latin": nombre científico,"cuerpo": 120-175 caracteres,"foto": clave}
-   Orden del 5 al 1; el 1 es el más sorprendente.
+2-6. {"tipo":"item","num":"5".."1","nombre": nombre común (máx 26),"latin": nombre científico,"gancho": frase que sorprenda o intrigue (máx 55 caracteres),"cuerpo": 70-115 caracteres que lo explica,"foto": clave}
+   Orden del 5 al 1; el 1 es el más sorprendente. El texto debe ser corto: la foto es la protagonista.
 7. {"tipo":"cierre","titulo": pregunta que invite a comentar (máx 32),"items":[["5","nombre corto"],...,["1","..."]],"cta": invitación a guardar o compartir (máx 70)}""",
     "conductas": """Formato CONDUCTAS (exactamente 7 diapositivas):
-1. {"tipo":"portada","titulo": máx 55 caracteres, empieza por "5 ...","sub": máx 90 caracteres y TERMINA con "La número 1 te va a sorprender." o "El número 1 te va a sorprender.","foto": clave}
+1. {"tipo":"portada","titulo": máx 55 caracteres, empieza por "5 ...","sub": máx 75 caracteres y TERMINA con "La número 1 te va a sorprender." o "El número 1 te va a sorprender.","foto": clave}
    La foto de portada NO puede ser del animal número 1.
    La portada y el número 1 son lo que más se ve: usa para ellos las fotos de más calidad (8/10 o más si las hay).
-2-6. {"tipo":"item","num":"5".."1","nombre": el animal (máx 26),"latin": nombre científico,"cuerpo": 120-175 caracteres explicando la conducta,"foto": clave}
-   Orden del 5 al 1; la 1 es la más sorprendente.
+2-6. {"tipo":"item","num":"5".."1","nombre": el animal (máx 26),"latin": nombre científico,"gancho": la conducta contada como algo que cuesta creer (máx 55 caracteres),"cuerpo": 70-115 caracteres que la explica,"foto": clave}
+   Orden del 5 al 1; la 1 es la más sorprendente. El texto debe ser corto: la foto es la protagonista.
 7. {"tipo":"cierre","titulo": pregunta que invite a comentar (máx 32),"items":[["5","resumen de la conducta en 2-5 palabras"],...],"cta": máx 70}""",
     "afondo": """Formato UN ANIMAL A FONDO (de 6 a 8 diapositivas, según las fotos que haya):
 1. {"tipo":"portada","titulo": gancho intrigante de máx 40 caracteres,"sub": máx 90 caracteres,"foto": clave}
-2. {"tipo":"foto","titulo":"¿Qué es?","cuerpo": 100-170 caracteres presentando al animal,"foto": clave}
+2. {"tipo":"foto","titulo": gancho que presente al animal (máx 40 caracteres),"cuerpo": 80-130 caracteres,"foto": clave}
 3-6. Mezcla de:
-   {"tipo":"foto","titulo": máx 22 caracteres,"cuerpo": 110-180 caracteres,"foto": clave}
+   {"tipo":"foto","titulo": gancho que sorprenda o intrigue (máx 40 caracteres),"cuerpo": 80-130 caracteres que lo resuelve,"foto": clave}
    {"tipo":"dato","cifra": número corto (máx 6 caracteres, p. ej. "8", "120", "1,40"),"etiqueta": máx 32,"cuerpo": máx 170,"miniatura": clave opcional}
    (1 o 2 diapositivas "dato"; las "dato" no llevan foto de fondo. Con pocas fotos, usa 2 "dato".)
 Última. {"tipo":"cierre","titulo":"En resumen","items":[["dato corto","explicación breve"]] (3 items, el primer elemento máx 12 caracteres),"cta": máx 70}
 Cada diapositiva con foto usa una foto distinta, y su texto debe cuadrar con lo que se ve en ella.""",
 }
 
-PIE = """El pie de foto ("caption") sigue la estructura del ejemplo: primera línea con el titular, luego la
-explicación completa de cada punto (puede ampliar lo de las diapositivas), una pregunta o invitación final y una
+PIE = """El pie de foto ("caption") sigue la estructura del ejemplo. La primera línea es lo único que se ve antes del
+"más": tiene que enganchar (una pregunta o un dato que choque). Luego cuenta cada punto con más detalle y algún
+dato extra que no esté en las diapositivas (premia al que lee), una pregunta o invitación final y una
 línea "Fuentes: ..." con 2 a 4 fuentes reales. Máx 1600 caracteres. NO pongas hashtags ni créditos de fotos en el
 caption: los hashtags van aparte en "hashtags" (entre 4 y 6, en minúsculas, sin tildes)."""
 
@@ -169,7 +175,7 @@ Para cada uno:
 - "nombre": nombre común en español
 - "latin": nombre científico (binomio; o el género si el dato es de todo el género)
 - "busqueda": término para buscar fotos en un banco de imágenes (normalmente el nombre científico)
-- "foto_ideal": qué debería verse en la foto para ilustrar el tema (breve, en español)
+- "foto_ideal": qué debería verse en la foto: el rasgo raro de cerca o la conducta en acción (breve, en español)
 Responde {{"candidatos": [...]}}""", max_tokens=6000)
     return datos["candidatos"]
 

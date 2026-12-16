@@ -11,35 +11,40 @@
    "num": "5",
    "nombre": "Nutria marina",
    "latin": "Enhydra lutris",
-   "cuerpo": "Duermen flotando boca arriba. Para no separarse con la corriente se enrollan en algas y, a veces, se agarran de las patas. Sobre todo madres y crías."
+   "cuerpo": "Flotan boca arriba y se agarran entre ellas o se enrollan en algas para no separarse.",
+   "gancho": "Duermen cogidas de la mano."
   },
   {
    "tipo": "item",
    "num": "4",
    "nombre": "Pez arquero",
    "latin": "Toxotes jaculatrix",
-   "cuerpo": "Caza insectos que están fuera del agua disparándoles un chorro desde abajo. Y acierta, aunque el agua le desvía la imagen, como cuando un palo parece torcido."
+   "cuerpo": "Les dispara un chorro de agua desde abajo y acierta aunque el agua le engañe la vista.",
+   "gancho": "Caza insectos a escupitajos."
   },
   {
    "tipo": "item",
    "num": "3",
    "nombre": "Pulpo del coco",
    "latin": "Amphioctopus marginatus",
-   "cuerpo": "Carga mitades de cáscara de coco caminando sobre sus brazos como si fueran zancos. Cuando necesita esconderse, las junta y se mete dentro."
+   "cuerpo": "Carga medias cáscaras de coco y, si hay peligro, las junta y se encierra dentro.",
+   "gancho": "Lleva su casa a cuestas. Literalmente."
   },
   {
    "tipo": "item",
    "num": "2",
    "nombre": "Rana de bosque",
    "latin": "Lithobates sylvaticus",
-   "cuerpo": "Pasa el invierno congelada: hasta dos tercios del agua de su cuerpo se vuelven hielo y el corazón se le para. En primavera se descongela y sigue con su vida."
+   "cuerpo": "Hasta dos tercios de su agua se vuelven hielo y el corazón se le para. En primavera, revive.",
+   "gancho": "Se congela en invierno. Y sobrevive."
   },
   {
    "tipo": "item",
    "num": "1",
    "nombre": "Avispa esmeralda",
    "latin": "Ampulex compressa",
-   "cuerpo": "Pica a una cucaracha en el cerebro y la deja sin voluntad de huir. Luego la lleva de la antena, como a un perro con correa, hasta su madriguera y pone un huevo sobre ella."
+   "cuerpo": "Le pica en el cerebro y luego la pasea de la antena, como a un perro con correa, hasta su nido.",
+   "gancho": "Convierte a una cucaracha en su zombi."
   },
   {
    "tipo": "cierre",

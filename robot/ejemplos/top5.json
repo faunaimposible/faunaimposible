@@ -11,35 +11,40 @@
    "num": "5",
    "nombre": "Okapi",
    "latin": "Okapia johnstoni",
-   "cuerpo": "Patas de cebra, cuerpo de caballo… y es pariente de la jirafa. Vive solo en las selvas del Congo y la ciencia no lo describió hasta 1901."
+   "cuerpo": "Pero su pariente más cercano es la jirafa. La ciencia no lo describió hasta 1901.",
+   "gancho": "Parece una cebra a medio pintar."
   },
   {
    "tipo": "item",
    "num": "4",
    "nombre": "Picozapato",
    "latin": "Balaeniceps rex",
-   "cuerpo": "Mide hasta 1,40 m y puede pasar horas quieto como una estatua. Cuando un pez pulmonado sube a respirar, lo atrapa con su pico en forma de zueco."
+   "cuerpo": "Mide hasta 1,40 m. Espera inmóvil a que un pez suba a respirar y lo caza de un picotazo.",
+   "gancho": "Puede pasar horas sin mover ni una pluma."
   },
   {
    "tipo": "item",
    "num": "3",
    "nombre": "Dragón azul",
    "latin": "Glaucus atlanticus",
-   "cuerpo": "Una babosa de mar de unos 3 cm que flota boca arriba. Se come a la carabela portuguesa y guarda sus células urticantes para defenderse. Mejor no tocarla."
+   "cuerpo": "Guarda sus células urticantes y las usa para defenderse. Mide unos 3 cm.",
+   "gancho": "Se come a la carabela portuguesa. Y le roba el veneno."
   },
   {
    "tipo": "item",
    "num": "2",
    "nombre": "Aye-aye",
    "latin": "Daubentonia madagascariensis",
-   "cuerpo": "Un lémur de Madagascar que golpea los troncos con un dedo larguísimo y escucha el eco para encontrar larvas. En muchas zonas lo consideran de mal agüero."
+   "cuerpo": "Golpea los troncos con un dedo larguísimo y localiza las larvas por el sonido.",
+   "gancho": "Escucha a su comida a través de la madera."
   },
   {
    "tipo": "item",
    "num": "1",
    "nombre": "Topo de nariz estrellada",
    "latin": "Condylura cristata",
-   "cuerpo": "Su nariz son 22 tentáculos con 25.000 sensores táctiles. Es el mamífero que más rápido come: localiza y traga una presa en 120 milésimas de segundo."
+   "cuerpo": "Tocan el suelo tan rápido que decide si algo es comida en solo 120 milisegundos.",
+   "gancho": "Su nariz tiene 22 dedos."
   },
   {
    "tipo": "cierre",
