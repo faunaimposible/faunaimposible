@@ -276,12 +276,12 @@ def resolver(c, disponibles, rutas):
 
 
 def caption_final(c, usadas, disponibles):
-    vistos, creditos = set(), []
+    creditos = []
     for k in usadas:
         cr = fotos.credito(disponibles[k]["cand"])
-        if cr["pagina"] not in vistos:
-            vistos.add(cr["pagina"])
-            creditos.append(f"{cr['autor']} ({cr['fuente']}, {cr['licencia']})")
+        texto = f"{cr['autor']} ({cr['fuente']}, {cr['licencia']})"
+        if texto not in creditos:
+            creditos.append(texto)
     tags = " ".join(t if t.startswith("#") else "#" + t for t in (c.get("hashtags") or [])[:6])
     cuerpo = c["caption"].strip()
     extra = f"\n\nFotos: {'; '.join(creditos)}" + (f"\n\n{tags}" if tags else "")

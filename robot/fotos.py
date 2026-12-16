@@ -113,6 +113,8 @@ Eliges fotos reales para carruseles verticales (1080x1350). Solo apruebas una fo
 - No salen personas en primer plano ni manos sujetando al animal (salvo que sea inevitable por su tamaño
   y quede bien).
 - Puede recortarse a vertical 4:5 sin perder al animal.
+Sé exigente: solo apruebas fotos que lucirían a pantalla completa en Instagram. Mejor ninguna que una mediocre
+(borrosa, oscura, con el animal lejos o tapado).
 Respondes solo con JSON."""
 
 
