@@ -141,16 +141,24 @@ def elegir(especie, candidatos, cuantas=1, ideal=""):
     if not usados:
         return []
     contenido.append({"type": "text", "text":
-        'Responde con JSON así: {"elegidas": [{"foto": 3, "describe": "qué se ve, en una frase en español", '
-        '"foco": [50, 40]}]}. "foco" es el punto de interés (normalmente la cabeza u ojos) en % de ancho y alto '
+        'Responde con JSON así: {"elegidas": [{"foto": 3, "nota": 8, "describe": "qué se ve, en una frase en español", '
+        '"foco": [50, 40]}]}. "nota" es la calidad de 1 a 10 como foto de Instagram (10 = espectacular; por debajo '
+        'de 6 no la elijas). "foco" es el punto de interés (normalmente la cabeza u ojos) en % de ancho y alto '
         'de la foto, para encuadrarla.'})
     datos = ia.pedir_json(SISTEMA_FOTOS, contenido, modelo=ia.VISTA, max_tokens=4000)
     salida = []
-    for e in datos.get("elegidas", [])[:cuantas]:
-        i, nota = e.get("foto"), int(e.get("nota") or 0)
-        if isinstance(i, int) and i in usados and nota >= 6:
+    elegidas = datos.get("elegidas", [])
+    print(f"    la IA aprueba {len(elegidas)}: " + ", ".join(f"foto {e.get('foto')} nota {e.get('nota')}" for e in elegidas))
+    for e in elegidas[:cuantas]:
+        i = e.get("foto")
+        try:
+            i = int(i)
+            nota = float(str(e.get("nota", 7)).split("/")[0].replace(",", "."))
+        except (TypeError, ValueError):
+            continue
+        if i in usados and nota >= 6:
             foco = e.get("foco") or [50, 45]
-            salida.append((candidatos[i], e.get("describe", ""), [int(foco[0]), int(foco[1])], nota))
+            salida.append((candidatos[i], e.get("describe", ""), [int(foco[0]), int(foco[1])], round(nota)))
     return salida
 
 
