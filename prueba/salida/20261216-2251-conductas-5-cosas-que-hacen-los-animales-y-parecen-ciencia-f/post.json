@@ -1,0 +1,187 @@
+{
+ "formato": "conductas",
+ "tema": "5 cosas que hacen los animales y parecen ciencia ficción",
+ "slug": "5-cosas-que-hacen-los-animales-y-parecen-ciencia-f",
+ "caption": "¿Un bicho que dispara líquido a 100 °C? Existe, y no es el único que parece sacado de una película.\n\n5. Babosa de mar solar (Elysia chlorotica). Se alimenta de algas y se queda con sus cloroplastos, las piezas que captan la luz. Los mantiene activos dentro de su cuerpo durante meses y puede pasar largas temporadas sin comer.\n\n4. Escarabajo bombardero (Brachinus). Guarda dos sustancias por separado y las mezcla en una cámara de su abdomen: la reacción es tan violenta que el chorro sale a unos 100 °C. En una especie estudiada, el chorro salía en pulsos de unos 500 por segundo.\n\n3. Rana de los bosques (Rana sylvatica). Aguanta el invierno congelada: hasta dos tercios de su agua corporal se convierten en hielo y el corazón se detiene. Es de los anfibios que viven más al norte del planeta, hasta el Círculo Polar Ártico.\n\n2. Anguila eléctrica (Electrophorus electricus). Ni siquiera es una anguila de verdad, sino un pez cuchillo. En 2016, el biólogo Kenneth Catania documentó que salta fuera del agua y apoya la barbilla en la amenaza para descargarle la corriente directamente.\n\n1. Avispa joya (Ampulex compressa). Inyecta veneno en el cerebro de una cucaracha y le quita las ganas de escapar. La arrastra de una antena hasta su madriguera y pone un huevo sobre ella. La larva se la come desde dentro.\n\n¿Cuál te parece más de película? Mándaselo a quien crea que la ciencia ficción lo inventa todo.\n\nFuentes: Rumpho et al. (2011), Journal of Experimental Biology; Dean, Aneshansley, Edgerton y Eisner (1990), Science; Eisner y Aneshansley (1999), PNAS; Costanzo y Lee (2013), Journal of Experimental Biology; Catania, K. C. (2016), PNAS; Haspel, Rosenberg y Libersat (2003), Journal of Neurobiology.\n\nFotos: gailhampshire (Flickr, CC BY 2.0); wildsagesprout (iNaturalist, CC BY 4.0); 2ndPeter (Flickr, CC BY 2.0); Rpblk (Flickr, CC BY 2.0); Dutta Roy Sagnik (iNaturalist, CC BY 4.0)\n\n#animales #faunaimposible #curiosidades #naturaleza #cienciaficcion",
+ "imagenes": [
+  "01.jpg",
+  "02.jpg",
+  "03.jpg",
+  "04.jpg",
+  "05.jpg",
+  "06.jpg",
+  "07.jpg"
+ ],
+ "especies": [
+  {
+   "nombre": "Babosa de mar solar",
+   "latin": "Elysia chlorotica"
+  },
+  {
+   "nombre": "Avispa joya",
+   "latin": "Ampulex compressa"
+  },
+  {
+   "nombre": "Rana de los bosques",
+   "latin": "Rana sylvatica"
+  },
+  {
+   "nombre": "Anguila eléctrica",
+   "latin": "Electrophorus electricus"
+  },
+  {
+   "nombre": "Escarabajo bombardero",
+   "latin": "Brachinus crepitans"
+  }
+ ],
+ "fotos": [
+  {
+   "autor": "gailhampshire",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/43272765@N04/49137040738",
+   "titulo": "Bombardier Beetle Brachinus crepitans",
+   "openverse": "d418baab-ee24-46e3-951f-076c315304f3"
+  },
+  {
+   "autor": "wildsagesprout",
+   "licencia": "CC BY 4.0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/392668429",
+   "titulo": "eastern emerald elysia, emerald elysia, emerald green sea slug, smaragd-samtschnecke",
+   "openverse": "d83c5980-06ae-4812-abe3-ca0ba5ecb528"
+  },
+  {
+   "autor": "gailhampshire",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/43272765@N04/49137531061",
+   "titulo": "Bombardier Beetle Brachinus crepitans",
+   "openverse": "0d6dd234-2c74-42c2-bdfc-c8d8f5ebc8c2"
+  },
+  {
+   "autor": "2ndPeter",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/60601292@N02/25234151669",
+   "titulo": "Wood Frog (Rana sylvatica)",
+   "openverse": "ab1fdc03-3e0a-4fc7-8209-575070a7a1d6"
+  },
+  {
+   "autor": "Rpblk",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/42471950@N04/3915005142",
+   "titulo": "Electrophorus electricus",
+   "openverse": "76d00ad2-62f1-41ad-ac72-a179122b7a01"
+  },
+  {
+   "autor": "Dutta Roy Sagnik",
+   "licencia": "CC BY 4.0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/361557670",
+   "titulo": "emerald cockroach wasp",
+   "openverse": "77c50d14-3802-49fe-ba0e-6a0ff656fcd9"
+  }
+ ],
+ "carrusel": {
+  "slides": [
+   {
+    "tipo": "portada",
+    "titulo": "5 animales que hacen cosas de ciencia ficción",
+    "sub": "Todo esto es real y está documentado. El número 1 te va a sorprender.",
+    "foto": "escarabajo-bombardero-1"
+   },
+   {
+    "tipo": "item",
+    "num": "5",
+    "nombre": "Babosa de mar solar",
+    "latin": "Elysia chlorotica",
+    "gancho": "Roba la fotosíntesis a las algas que se come.",
+    "cuerpo": "Se queda con los cloroplastos de las algas y los usa con la luz. Así puede pasar meses sin comer.",
+    "foto": "babosa-de-mar-solar-1"
+   },
+   {
+    "tipo": "item",
+    "num": "4",
+    "nombre": "Escarabajo bombardero",
+    "latin": "Brachinus crepitans",
+    "gancho": "Dispara un chorro hirviendo desde el abdomen.",
+    "cuerpo": "Mezcla dos sustancias en su cuerpo y las lanza a unos 100 °C. Y puede apuntar en varias direcciones.",
+    "foto": "escarabajo-bombardero-2"
+   },
+   {
+    "tipo": "item",
+    "num": "3",
+    "nombre": "Rana de los bosques",
+    "latin": "Rana sylvatica",
+    "gancho": "Se congela cada invierno y vuelve a la vida.",
+    "cuerpo": "Hasta dos tercios de su agua se vuelven hielo y el corazón se para. Al deshelar, vuelve a arrancar.",
+    "foto": "rana-de-los-bosques-1"
+   },
+   {
+    "tipo": "item",
+    "num": "2",
+    "nombre": "Anguila eléctrica",
+    "latin": "Electrophorus electricus",
+    "gancho": "Salta fuera del agua para dar la descarga.",
+    "cuerpo": "Si algo grande sobresale del agua, salta, le apoya la barbilla y le suelta la corriente directamente.",
+    "foto": "anguila-electrica-1"
+   },
+   {
+    "tipo": "item",
+    "num": "1",
+    "nombre": "Avispa joya",
+    "latin": "Ampulex compressa",
+    "gancho": "Le roba la voluntad de huir a una cucaracha.",
+    "cuerpo": "Le inyecta veneno en el cerebro, la lleva de una antena como con correa y pone un huevo sobre ella.",
+    "foto": "avispa-joya-1"
+   },
+   {
+    "tipo": "cierre",
+    "titulo": "¿Cuál te parece más de película?",
+    "items": [
+     [
+      "5",
+      "La babosa solar ladrona"
+     ],
+     [
+      "4",
+      "El escarabajo del chorro hirviendo"
+     ],
+     [
+      "3",
+      "La rana congelada"
+     ],
+     [
+      "2",
+      "La anguila que salta"
+     ],
+     [
+      "1",
+      "La cucaracha sin voluntad"
+     ]
+    ],
+    "cta": "Mándaselo a quien crea que la ciencia ficción lo inventa todo"
+   }
+  ],
+  "caption": "¿Un bicho que dispara líquido a 100 °C? Existe, y no es el único que parece sacado de una película.\n\n5. Babosa de mar solar (Elysia chlorotica). Se alimenta de algas y se queda con sus cloroplastos, las piezas que captan la luz. Los mantiene activos dentro de su cuerpo durante meses y puede pasar largas temporadas sin comer.\n\n4. Escarabajo bombardero (Brachinus). Guarda dos sustancias por separado y las mezcla en una cámara de su abdomen: la reacción es tan violenta que el chorro sale a unos 100 °C. En una especie estudiada, el chorro salía en pulsos de unos 500 por segundo.\n\n3. Rana de los bosques (Rana sylvatica). Aguanta el invierno congelada: hasta dos tercios de su agua corporal se convierten en hielo y el corazón se detiene. Es de los anfibios que viven más al norte del planeta, hasta el Círculo Polar Ártico.\n\n2. Anguila eléctrica (Electrophorus electricus). Ni siquiera es una anguila de verdad, sino un pez cuchillo. En 2016, el biólogo Kenneth Catania documentó que salta fuera del agua y apoya la barbilla en la amenaza para descargarle la corriente directamente.\n\n1. Avispa joya (Ampulex compressa). Inyecta veneno en el cerebro de una cucaracha y le quita las ganas de escapar. La arrastra de una antena hasta su madriguera y pone un huevo sobre ella. La larva se la come desde dentro.\n\n¿Cuál te parece más de película? Mándaselo a quien crea que la ciencia ficción lo inventa todo.\n\nFuentes: Rumpho et al. (2011), Journal of Experimental Biology; Dean, Aneshansley, Edgerton y Eisner (1990), Science; Eisner y Aneshansley (1999), PNAS; Costanzo y Lee (2013), Journal of Experimental Biology; Catania, K. C. (2016), PNAS; Haspel, Rosenberg y Libersat (2003), Journal of Neurobiology.",
+  "hashtags": [
+   "#animales",
+   "#faunaimposible",
+   "#curiosidades",
+   "#naturaleza",
+   "#cienciaficcion"
+  ],
+  "cambios": [
+   "Portada: título más directo ('animales que hacen cosas de ciencia ficción') y subtítulo que promete veracidad; cumple longitudes y cierra con 'El número 1 te va a sorprender.'. Foto 8/10 y no es la del número 1.",
+   "Babosa solar: cuerpo reformulado; se evita afirmar que vive solo de fotosíntesis (es un tema debatido) y se mantiene 'puede pasar meses sin comer'.",
+   "Bombardero: cuerpo acortado a la longitud permitida; datos (100 °C, apuntado) respaldados por Dean et al. 1990 y Eisner y Aneshansley 1999.",
+   "Rana: quitado 'entera' del gancho (solo se congela parte del agua corporal); 'deshielo' sustituido por 'al deshelar'; caption más prudente sobre su distribución ('de los anfibios que viven más al norte').",
+   "Anguila: 'desde arriba' cambiado por 'sobresale del agua' (más fiel al estudio de Catania) y cuerpo reescrito con la barbilla como punto de contacto.",
+   "Avispa joya: cuerpo con comparación visual ('como con correa'); caption con 'inyecta veneno en el cerebro', más preciso que 'pica'.",
+   "Cierre: resumen del número 1 reducido de 7 a 4 palabras (máximo 5).",
+   "Fuentes: añadidas las que faltaban (babosa, rana, avispa) y mantenidas las ya reales y pertinentes; eliminada la frase del caption sin respaldo claro."
+  ]
+ }
+}

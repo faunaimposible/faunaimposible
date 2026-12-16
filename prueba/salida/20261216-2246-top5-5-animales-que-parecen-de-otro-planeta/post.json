@@ -1,0 +1,186 @@
+{
+ "formato": "top5",
+ "tema": "5 animales que parecen de otro planeta",
+ "slug": "5-animales-que-parecen-de-otro-planeta",
+ "caption": "¿Sabías que hay un pez que puede pesar más que un coche y nace de una larva de unos 2,5 mm, más pequeña que una uña? Todos estos animales son reales.\n\n5. Pangolín malayo (Manis javanica). Es el único mamífero cubierto de escamas, hechas de queratina como tus uñas. No tiene dientes: recoge hormigas y termitas con su lengua pegajosa y, si se asusta, se enrolla como una bola. Está en peligro crítico por la caza y el tráfico ilegal.\n\n4. Ajolote (Ambystoma mexicanum). Regenera patas, partes del corazón y de la médula espinal. Además conserva de adulto sus branquias externas. En libertad solo queda en los canales de Xochimilco, en México, y está en peligro crítico.\n\n3. Dragón de mar foliado (Phycodurus eques). Sus apéndices en forma de hoja son camuflaje, no sirven para nadar: se mueve con unas aletas diminutas casi transparentes. Vive en el sur y el oeste de Australia. El macho cuida los huevos bajo la cola.\n\n2. Sapo de Surinam (Pipa pipa). Vive en Sudamérica, es plano como una hoja y no tiene lengua. Los huevos quedan incrustados en la piel de la espalda de la hembra y las crías salen ya formadas.\n\n1. Pez luna (Mola mola). Es uno de los peces óseos más pesados del mundo y puede rondar las 2 toneladas. Una sola hembra puede producir hasta 300 millones de huevos, de los que nacen larvas diminutas con pinchos.\n\n¿Cuál te parece más alienígena? Guárdalo y mándaselo a quien crea que lo ha visto todo.\n\nFuentes: UICN (Lista Roja), Australian Museum, AmphibiaWeb, Freedman y Noakes (2002).\n\nFotos: naotakem (Flickr, CC BY 2.0); John Baur (iNaturalist, CC BY 4.0); Attila Oláh (iNaturalist, CC BY 4.0); batra3x (Flickr, CC BY 2.0); Ilse Reijs and Jan-Noud Hutten (Flickr, CC BY 2.0)\n\n#animales #fauna #naturaleza #animalesraros #curiosidades",
+ "imagenes": [
+  "01.jpg",
+  "02.jpg",
+  "03.jpg",
+  "04.jpg",
+  "05.jpg",
+  "06.jpg",
+  "07.jpg"
+ ],
+ "especies": [
+  {
+   "nombre": "Sapo de Surinam",
+   "latin": "Pipa pipa"
+  },
+  {
+   "nombre": "Ajolote",
+   "latin": "Ambystoma mexicanum"
+  },
+  {
+   "nombre": "Pez luna",
+   "latin": "Mola mola"
+  },
+  {
+   "nombre": "Dragón de mar foliado",
+   "latin": "Phycodurus eques"
+  },
+  {
+   "nombre": "Pangolín malayo",
+   "latin": "Manis javanica"
+  }
+ ],
+ "fotos": [
+  {
+   "autor": "naotakem",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/12832970@N00/3750828419",
+   "titulo": "Leafy Sea Dragon (Phycodurus eques)",
+   "openverse": "e9cf89f4-3470-4ea3-9589-ebc509653dc2"
+  },
+  {
+   "autor": "John Baur",
+   "licencia": "CC BY 4.0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/14708922",
+   "titulo": "Manis javanica",
+   "openverse": "977979ed-4ea7-4259-ac5d-8e102444afc7"
+  },
+  {
+   "autor": "Attila Oláh",
+   "licencia": "CC BY 4.0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/45495818",
+   "titulo": "axolotl, salamandra ajolote",
+   "openverse": "dc0a70bc-4d1e-4052-a67b-01138cfeb11d"
+  },
+  {
+   "autor": "naotakem",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/12832970@N00/3751620796",
+   "titulo": "Leafy Sea Dragon (Phycodurus eques)",
+   "openverse": "e5634508-ff10-4f1a-82ee-de833d332dad"
+  },
+  {
+   "autor": "batra3x",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/24927114@N00/754476632",
+   "titulo": "pipa pipa - juin 2007",
+   "openverse": "dbdb0045-e1b2-497d-8e4d-3720a468d525"
+  },
+  {
+   "autor": "Ilse Reijs and Jan-Noud Hutten",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/39891373@N07/4163166661",
+   "titulo": "Scuba diving Bali Nusa Lembongan (mola mola)",
+   "openverse": "3b91e66a-2078-4ae5-a83e-4f7d74034f55"
+  }
+ ],
+ "carrusel": {
+  "slides": [
+   {
+    "tipo": "portada",
+    "titulo": "5 animales de la Tierra que parecen de otro planeta",
+    "sub": "Parecen alienígenas, pero son reales. El número 1 te va a sorprender.",
+    "foto": "dragon-de-mar-foliado-1"
+   },
+   {
+    "tipo": "item",
+    "num": "5",
+    "nombre": "Pangolín malayo",
+    "latin": "Manis javanica",
+    "gancho": "Es un mamífero con armadura.",
+    "cuerpo": "Sus escamas son de queratina, como tus uñas. No tiene dientes y come hormigas y termitas.",
+    "foto": "pangolin-malayo-1"
+   },
+   {
+    "tipo": "item",
+    "num": "4",
+    "nombre": "Ajolote",
+    "latin": "Ambystoma mexicanum",
+    "gancho": "Si pierde una pata, le crece otra.",
+    "cuerpo": "También regenera partes del corazón y de la médula. Y de adulto conserva las branquias de larva.",
+    "foto": "ajolote-1"
+   },
+   {
+    "tipo": "item",
+    "num": "3",
+    "nombre": "Dragón de mar foliado",
+    "latin": "Phycodurus eques",
+    "gancho": "No es un alga. Es un pez.",
+    "cuerpo": "Es primo del caballito de mar y mide hasta 35 cm. El macho lleva los huevos pegados bajo la cola.",
+    "foto": "dragon-de-mar-foliado-extra"
+   },
+   {
+    "tipo": "item",
+    "num": "2",
+    "nombre": "Sapo de Surinam",
+    "latin": "Pipa pipa",
+    "gancho": "Sus crías nacen de la piel de su espalda.",
+    "cuerpo": "Los huevos se hunden en la espalda de la madre. Las crías salen ya formadas, como sapos en miniatura.",
+    "foto": "sapo-de-surinam-2"
+   },
+   {
+    "tipo": "item",
+    "num": "1",
+    "nombre": "Pez luna",
+    "latin": "Mola mola",
+    "gancho": "Una cabeza que nada. Puede pesar como un coche.",
+    "cuerpo": "Nace de un huevo diminuto: sus larvas miden unos 2,5 mm. Y puede rondar las 2 toneladas.",
+    "foto": "pez-luna-1"
+   },
+   {
+    "tipo": "cierre",
+    "titulo": "¿Cuál te parece más alienígena?",
+    "items": [
+     [
+      "5",
+      "Pangolín malayo"
+     ],
+     [
+      "4",
+      "Ajolote"
+     ],
+     [
+      "3",
+      "Dragón de mar foliado"
+     ],
+     [
+      "2",
+      "Sapo de Surinam"
+     ],
+     [
+      "1",
+      "Pez luna"
+     ]
+    ],
+    "cta": "Guárdalo y mándaselo a quien crea que lo ha visto todo"
+   }
+  ],
+  "caption": "¿Sabías que hay un pez que puede pesar más que un coche y nace de una larva de unos 2,5 mm, más pequeña que una uña? Todos estos animales son reales.\n\n5. Pangolín malayo (Manis javanica). Es el único mamífero cubierto de escamas, hechas de queratina como tus uñas. No tiene dientes: recoge hormigas y termitas con su lengua pegajosa y, si se asusta, se enrolla como una bola. Está en peligro crítico por la caza y el tráfico ilegal.\n\n4. Ajolote (Ambystoma mexicanum). Regenera patas, partes del corazón y de la médula espinal. Además conserva de adulto sus branquias externas. En libertad solo queda en los canales de Xochimilco, en México, y está en peligro crítico.\n\n3. Dragón de mar foliado (Phycodurus eques). Sus apéndices en forma de hoja son camuflaje, no sirven para nadar: se mueve con unas aletas diminutas casi transparentes. Vive en el sur y el oeste de Australia. El macho cuida los huevos bajo la cola.\n\n2. Sapo de Surinam (Pipa pipa). Vive en Sudamérica, es plano como una hoja y no tiene lengua. Los huevos quedan incrustados en la piel de la espalda de la hembra y las crías salen ya formadas.\n\n1. Pez luna (Mola mola). Es uno de los peces óseos más pesados del mundo y puede rondar las 2 toneladas. Una sola hembra puede producir hasta 300 millones de huevos, de los que nacen larvas diminutas con pinchos.\n\n¿Cuál te parece más alienígena? Guárdalo y mándaselo a quien crea que lo ha visto todo.\n\nFuentes: UICN (Lista Roja), Australian Museum, AmphibiaWeb, Freedman y Noakes (2002).",
+  "hashtags": [
+   "#animales",
+   "#fauna",
+   "#naturaleza",
+   "#animalesraros",
+   "#curiosidades"
+  ],
+  "cambios": [
+   "Portada: título con más contraste (animales de la Tierra que parecen de otro planeta) y subtítulo que mantiene el cierre obligatorio. La foto (dragón de mar foliado, 9/10) no es la del número 1.",
+   "Pez luna (n.º 1): quitado 'pesa más que un coche', que exageraba, porque un adulto típico pesa bastante menos. Ahora dice 'puede pesar como un coche' y 'puede rondar las 2 toneladas'.",
+   "Pez luna: la cifra de 300 millones de huevos pasa al pie de foto y a la diapositiva se añade el tamaño de las larvas (unos 2,5 mm). 'Crecen hasta superar las 2 toneladas' se quitó porque sugería que todos lo logran.",
+   "Pie de foto: el gancho inicial pasa a 'puede pesar más que un coche' y 'larva de unos 2,5 mm'. 'Superar las 2 toneladas' pasa a 'rondar las 2 toneladas'. 'Poner huevos' pasa a 'producir', porque la puesta es externa.",
+   "Fuentes: quitado NOAA Fisheries, que no pude comprobar que respaldara las cifras del pez luna. Añadido Freedman y Noakes (2002), el estudio al que se atribuyen los 300 millones de huevos. Los demás datos se apoyan en UICN, Australian Museum y AmphibiaWeb. No pude volver a comprobar estas dos últimas fuentes en la web, así que conviene verificarlas antes de publicar.",
+   "Sin cambios en pangolín, ajolote, dragón de mar foliado y sapo de Surinam: los datos son correctos (único mamífero con escamas, regeneración y neotenia del ajolote, hasta 35 cm, macho con huevos bajo la cola, crías que salen de la espalda). El texto de cada diapositiva cuadra con su foto. Para el ajolote se mantiene ajolote-1 (7/10), porque ajolote-2 tiene fecha impresa y menos calidad.",
+   "Longitudes y formato revisados: 7 diapositivas, títulos, ganchos, cuerpos (70-115), pregunta y CTA dentro de los máximos."
+  ]
+ }
+}

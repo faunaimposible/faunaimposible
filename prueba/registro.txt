@@ -1,47 +1,79 @@
 → top5: 5 animales que parecen de otro planeta
-  Pez duende de cabeza transparente (pez barrileye) (Macropinna microstoma)
-    sin miniatura d72514cc-0860-4710-aab5-7f357fb09a84: ninguna versión de la foto se puede abrir (cannot identify image file <_io.BytesIO object at 0x77a6c5cbaf70>)
-    sin fotos válidas, paso al siguiente
-  Gusano tubícola gigante (Riftia pachyptila)
-    sin fotos válidas, paso al siguiente
-  Sapo de Surinam (Pipa pipa)
-    la IA aprueba 2: foto 4 nota 7, foto 1 nota 6
-  Tardígrado u oso de agua (Milnesium tardigradum)
-    sin miniatura a8ae31a9-22ed-47e9-86a3-ebda8b309f84: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/a8ae31a9-22ed-47e9-86a3-ebda8b309f84/thumb/)
-    sin miniatura c83592d1-53cf-4cfa-8a1e-2fdaa327f58f: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/c83592d1-53cf-4cfa-8a1e-2fdaa327f58f/thumb/)
-    sin miniatura 17c94eae-d495-4c9d-9ee2-9d1998037957: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/17c94eae-d495-4c9d-9ee2-9d1998037957/thumb/)
-    sin miniatura af86332c-6741-4af2-a165-abf638ac9068: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/af86332c-6741-4af2-a165-abf638ac9068/thumb/)
-    sin miniatura 5a8c27e7-5850-4d85-87d7-5b869740063f: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/5a8c27e7-5850-4d85-87d7-5b869740063f/thumb/)
-    sin miniatura c079d327-0afc-461a-81f9-a0415ead9da6: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/c079d327-0afc-461a-81f9-a0415ead9da6/thumb/)
-    sin fotos válidas, paso al siguiente
-  Dragón azul (Glaucus atlanticus)
-    la IA aprueba 0: 
-    sin fotos válidas, paso al siguiente
-  Rape abisal (Melanocetus johnsonii)
-    sin miniatura e1b36130-127b-445e-a0ad-3afd430c7cb5: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/e1b36130-127b-445e-a0ad-3afd430c7cb5/thumb/)
-    sin miniatura 3ec493c2-e410-473f-a857-a683eb7d9a38: ninguna versión de la foto se puede abrir (cannot identify image file <_io.BytesIO object at 0x77a6c5a7d6c0>)
-    la IA aprueba 0: 
-    sin fotos válidas, paso al siguiente
   Topo de nariz estrellada (Condylura cristata)
     la IA aprueba 0: 
     sin fotos válidas, paso al siguiente
-  Tiburón duende (Mitsukurina owstoni)
+  Sapo de Surinam (Pipa pipa)
+    la IA aprueba 2: foto 4 nota 7, foto 1 nota 7
+  Dragón azul (Glaucus atlanticus)
     la IA aprueba 0: 
     sin fotos válidas, paso al siguiente
-  Pulpo dumbo (Grimpoteuthis)
+  Ajolote (Ambystoma mexicanum)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/PIL/Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+    la IA aprueba 2: foto 4 nota 7, foto 0 nota 6
+  Pez gota (Psychrolutes marcidus)
+    sin miniatura b7726f35-c3b4-4502-9dca-ed5354a750cd: ninguna versión de la foto se puede abrir (cannot identify image file <_io.BytesIO object at 0x746bb0ddc8b0>)
+    sin fotos válidas, paso al siguiente
+  Narval (Monodon monoceros)
+    sin miniatura 1988a4c1-42a1-45df-80f8-35583b968233: ninguna versión de la foto se puede abrir (cannot identify image file <_io.BytesIO object at 0x746bb0eeb240>)
     la IA aprueba 0: 
     sin fotos válidas, paso al siguiente
-Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "/home/runner/work/faunaimposible/faunaimposible/robot/generar.py", line 482, in <module>
-    generar_prueba(a.prueba or ["top5", "afondo", "conductas"])
-  File "/home/runner/work/faunaimposible/faunaimposible/robot/generar.py", line 467, in generar_prueba
-    post = crear(formato, tema, h, carpeta)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/faunaimposible/faunaimposible/robot/generar.py", line 331, in crear
-    disponibles, especies = fotos_top(formato, tema, h, carpeta)
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/faunaimposible/faunaimposible/robot/generar.py", line 205, in fotos_top
-    raise RuntimeError(f"Solo {len(especies)} animales con buenas fotos para «{tema}»")
-RuntimeError: Solo 1 animales con buenas fotos para «5 animales que parecen de otro planeta»
+  Pez luna (Mola mola)
+    la IA aprueba 2: foto 0 nota 8, foto 1 nota 7
+  Dragón de mar foliado (Phycodurus eques)
+    la IA aprueba 2: foto 4 nota 9, foto 3 nota 8
+  Tarsero de Filipinas (Carlito syrichta)
+    la IA aprueba 0: 
+    sin fotos válidas, paso al siguiente
+  Pangolín malayo (Manis javanica)
+    la IA aprueba 1: foto 1 nota 6
+  escribiendo textos…
+  revisando datos…
+  cambios del revisor: ['Portada: título con más contraste (animales de la Tierra que parecen de otro planeta) y subtítulo que mantiene el cierre obligatorio. La foto (dragón de mar foliado, 9/10) no es la del número 1.', "Pez luna (n.º 1): quitado 'pesa más que un coche', que exageraba, porque un adulto típico pesa bastante menos. Ahora dice 'puede pesar como un coche' y 'puede rondar las 2 toneladas'.", "Pez luna: la cifra de 300 millones de huevos pasa al pie de foto y a la diapositiva se añade el tamaño de las larvas (unos 2,5 mm). 'Crecen hasta superar las 2 toneladas' se quitó porque sugería que todos lo logran.", "Pie de foto: el gancho inicial pasa a 'puede pesar más que un coche' y 'larva de unos 2,5 mm'. 'Superar las 2 toneladas' pasa a 'rondar las 2 toneladas'. 'Poner huevos' pasa a 'producir', porque la puesta es externa.", 'Fuentes: quitado NOAA Fisheries, que no pude comprobar que respaldara las cifras del pez luna. Añadido Freedman y Noakes (2002), el estudio al que se atribuyen los 300 millones de huevos. Los demás datos se apoyan en UICN, Australian Museum y AmphibiaWeb. No pude volver a comprobar estas dos últimas fuentes en la web, así que conviene verificarlas antes de publicar.', 'Sin cambios en pangolín, ajolote, dragón de mar foliado y sapo de Surinam: los datos son correctos (único mamífero con escamas, regeneración y neotenia del ajolote, hasta 35 cm, macho con huevos bajo la cola, crías que salen de la espalda). El texto de cada diapositiva cuadra con su foto. Para el ajolote se mantiene ajolote-1 (7/10), porque ajolote-2 tiene fecha impresa y menos calidad.', 'Longitudes y formato revisados: 7 diapositivas, títulos, ganchos, cuerpos (70-115), pregunta y CTA dentro de los máximos.']
+  encuadre dragon-de-mar-foliado-1: cabeza en 32%,46% (nota 6)
+  encuadre pangolin-malayo-1: cabeza en 62%,46% (nota 6)
+  encuadre ajolote-1: cabeza en 26%,43% (nota 8)
+  encuadre dragon-de-mar-foliado-2: cabeza en 44%,63% (nota 5)
+  encuadre sapo-de-surinam-2: cabeza en 68%,50% (nota 3)
+  encuadre pez-luna-1: cabeza en 32%,38% (nota 9)
+    la IA aprueba 1: foto 9 nota 9
+  cambio la foto dragon-de-mar-foliado-2 (mala) por dragon-de-mar-foliado-extra
+  cambio la foto sapo-de-surinam-2 (mala) por sapo-de-surinam-1
+  encuadre dragon-de-mar-foliado-extra: cabeza en 44%,35% (nota 7)
+  encuadre sapo-de-surinam-1: cabeza en 69%,61% (nota 5)
+  cambio la foto sapo-de-surinam-1 (mala) por sapo-de-surinam-2
+✓ prueba lista: 20261216-2246-top5-5-animales-que-parecen-de-otro-planeta
+→ conductas: 5 cosas que hacen los animales y parecen ciencia ficción
+  Hormiga zombi (controlada por hongo) (Ophiocordyceps unilateralis)
+    la IA aprueba 0: 
+    sin fotos válidas, paso al siguiente
+  Babosa de mar solar (Elysia chlorotica)
+    la IA aprueba 2: foto 4 nota 6, foto 5 nota 5
+  Avispa joya (Ampulex compressa)
+    la IA aprueba 2: foto 2 nota 8, foto 4 nota 6
+  Rana de los bosques (Rana sylvatica)
+    la IA aprueba 1: foto 0 nota 8
+  Tiburón de Groenlandia (Somniosus microcephalus)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/PIL/Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+    la IA aprueba 0: 
+    sin fotos válidas, paso al siguiente
+  Anguila eléctrica (Electrophorus electricus)
+    sin miniatura b6df2045-a974-4c1e-afa4-b29d71971bab: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/b6df2045-a974-4c1e-afa4-b29d71971bab/thumb/)
+    sin miniatura b43bb418-6cb7-4ef8-8c27-8caebf073cf3: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/b43bb418-6cb7-4ef8-8c27-8caebf073cf3/thumb/)
+    la IA aprueba 2: foto 0 nota 8, foto 5 nota 6
+  Escarabajo bombardero (Brachinus crepitans)
+    la IA aprueba 2: foto 1 nota 8, foto 0 nota 7
+  escribiendo textos…
+  revisando datos…
+  cambios del revisor: ["Portada: título más directo ('animales que hacen cosas de ciencia ficción') y subtítulo que promete veracidad; cumple longitudes y cierra con 'El número 1 te va a sorprender.'. Foto 8/10 y no es la del número 1.", "Babosa solar: cuerpo reformulado; se evita afirmar que vive solo de fotosíntesis (es un tema debatido) y se mantiene 'puede pasar meses sin comer'.", 'Bombardero: cuerpo acortado a la longitud permitida; datos (100 °C, apuntado) respaldados por Dean et al. 1990 y Eisner y Aneshansley 1999.', "Rana: quitado 'entera' del gancho (solo se congela parte del agua corporal); 'deshielo' sustituido por 'al deshelar'; caption más prudente sobre su distribución ('de los anfibios que viven más al norte').", "Anguila: 'desde arriba' cambiado por 'sobresale del agua' (más fiel al estudio de Catania) y cuerpo reescrito con la barbilla como punto de contacto.", "Avispa joya: cuerpo con comparación visual ('como con correa'); caption con 'inyecta veneno en el cerebro', más preciso que 'pica'.", 'Cierre: resumen del número 1 reducido de 7 a 4 palabras (máximo 5).', 'Fuentes: añadidas las que faltaban (babosa, rana, avispa) y mantenidas las ya reales y pertinentes; eliminada la frase del caption sin respaldo claro.']
+  encuadre escarabajo-bombardero-1: cabeza en 30%,50% (nota 8)
+  encuadre babosa-de-mar-solar-1: cabeza en 45%,33% (nota 3)
+  encuadre escarabajo-bombardero-2: cabeza en 42%,86% (nota 8)
+  encuadre rana-de-los-bosques-1: cabeza en 73%,47% (nota 9)
+  encuadre anguila-electrica-1: cabeza en 52%,47% (nota 6)
+  encuadre avispa-joya-1: cabeza en 60%,38% (nota 6)
+  cambio la foto babosa-de-mar-solar-1 (mala) por babosa-de-mar-solar-2
+  encuadre babosa-de-mar-solar-2: cabeza en 78%,35% (nota 5)
+  cambio la foto babosa-de-mar-solar-2 (mala) por babosa-de-mar-solar-1
+✓ prueba lista: 20261216-2251-conductas-5-cosas-que-hacen-los-animales-y-parecen-ciencia-f
