@@ -42,12 +42,14 @@ REGLAS = {
     "top5": """Formato TOP 5 (exactamente 7 diapositivas):
 1. {"tipo":"portada","titulo": máx 55 caracteres, empieza por "5 ...","sub": máx 90 caracteres y TERMINA con "El número 1 te va a sorprender.","foto": clave}
    La foto de portada NO puede ser del animal número 1 (no destripes la sorpresa).
+   La portada y el número 1 son lo que más se ve: usa para ellos las fotos de más calidad (8/10 o más si las hay).
 2-6. {"tipo":"item","num":"5".."1","nombre": nombre común (máx 26),"latin": nombre científico,"cuerpo": 120-175 caracteres,"foto": clave}
    Orden del 5 al 1; el 1 es el más sorprendente.
 7. {"tipo":"cierre","titulo": pregunta que invite a comentar (máx 32),"items":[["5","nombre corto"],...,["1","..."]],"cta": invitación a guardar o compartir (máx 70)}""",
     "conductas": """Formato CONDUCTAS (exactamente 7 diapositivas):
 1. {"tipo":"portada","titulo": máx 55 caracteres, empieza por "5 ...","sub": máx 90 caracteres y TERMINA con "La número 1 te va a sorprender." o "El número 1 te va a sorprender.","foto": clave}
    La foto de portada NO puede ser del animal número 1.
+   La portada y el número 1 son lo que más se ve: usa para ellos las fotos de más calidad (8/10 o más si las hay).
 2-6. {"tipo":"item","num":"5".."1","nombre": el animal (máx 26),"latin": nombre científico,"cuerpo": 120-175 caracteres explicando la conducta,"foto": clave}
    Orden del 5 al 1; la 1 es la más sorprendente.
 7. {"tipo":"cierre","titulo": pregunta que invite a comentar (máx 32),"items":[["5","resumen de la conducta en 2-5 palabras"],...],"cta": máx 70}""",
@@ -71,7 +73,7 @@ caption: los hashtags van aparte en "hashtags" (entre 4 y 6, en minúsculas, sin
 def _fotos_para_prompt(disponibles):
     lineas = []
     for clave, f in disponibles.items():
-        lineas.append(f'- "{clave}": {f["especie"]} — {f["describe"]}')
+        lineas.append(f'- "{clave}": {f["especie"]} — {f["describe"]} (calidad {f.get("nota", "?")}/10)')
     return "\n".join(lineas)
 
 
@@ -189,9 +191,9 @@ def fotos_top(formato, tema, h, carpeta):
             print("    sin fotos válidas, paso al siguiente")
             continue
         especies.append(c)
-        for j, (cand, describe, foco) in enumerate(elegidas):
+        for j, (cand, describe, foco, nota) in enumerate(elegidas):
             clave = f"{slug(c['nombre'])}-{j + 1}"
-            disponibles[clave] = {"cand": cand, "describe": describe, "foco": foco,
+            disponibles[clave] = {"cand": cand, "describe": describe, "foco": foco, "nota": nota,
                                   "especie": f"{c['nombre']} ({c['latin']})", "latin": c["latin"]}
     if len(especies) < 5:
         raise RuntimeError(f"Solo {len(especies)} animales con buenas fotos para «{tema}»")
@@ -211,8 +213,8 @@ def fotos_afondo(tema, h):
     if len(elegidas) < 3:
         raise RuntimeError(f"Solo {len(elegidas)} fotos buenas de {tema}")
     disponibles = {}
-    for j, (cand, describe, foco) in enumerate(elegidas):
-        disponibles[f"foto-{j + 1}"] = {"cand": cand, "describe": describe, "foco": foco,
+    for j, (cand, describe, foco, nota) in enumerate(elegidas):
+        disponibles[f"foto-{j + 1}"] = {"cand": cand, "describe": describe, "foco": foco, "nota": nota,
                                         "especie": f"{nombre} ({latin})", "latin": latin}
     return disponibles, [{"nombre": nombre, "latin": latin}]
 
@@ -233,6 +235,11 @@ def validar(c, formato, claves):
             uno = sl[5].get("foto")
             if uno and sl[0].get("foto") and uno.rsplit("-", 1)[0] == sl[0]["foto"].rsplit("-", 1)[0]:
                 err.append("La portada usa una foto del animal número 1")
+            mejor = max((f.get("nota", 0) for f in claves.values()), default=0)
+            for pos, k in (("número 1", uno), ("portada", sl[0].get("foto"))):
+                if k in claves and claves[k].get("nota", 0) < min(7, mejor):
+                    err.append(f"La foto de la {pos} ({k}) tiene poca calidad; usa una de nota 7 o más "
+                               "(si hace falta, cambia el orden de los animales)")
     else:
         if not (6 <= len(sl) <= 8) or tipos[0] != "portada" or tipos[-1] != "cierre":
             err.append(f"Debe tener 6-8 diapositivas, empezar en portada y acabar en cierre; hay {tipos}")

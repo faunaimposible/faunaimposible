@@ -119,7 +119,7 @@ Respondes solo con JSON."""
 
 
 def elegir(especie, candidatos, cuantas=1, ideal=""):
-    """Devuelve [(candidato, descripcion, foco)] con las mejores fotos aprobadas."""
+    """Devuelve [(candidato, descripcion, foco, nota)] con las mejores fotos aprobadas."""
     if not candidatos:
         return []
     contenido = [{"type": "text", "text": f"Animal: {especie}.\n"
@@ -147,10 +147,10 @@ def elegir(especie, candidatos, cuantas=1, ideal=""):
     datos = ia.pedir_json(SISTEMA_FOTOS, contenido, modelo=ia.VISTA, max_tokens=4000)
     salida = []
     for e in datos.get("elegidas", [])[:cuantas]:
-        i = e.get("foto")
-        if isinstance(i, int) and i in usados:
+        i, nota = e.get("foto"), int(e.get("nota") or 0)
+        if isinstance(i, int) and i in usados and nota >= 6:
             foco = e.get("foco") or [50, 45]
-            salida.append((candidatos[i], e.get("describe", ""), [int(foco[0]), int(foco[1])]))
+            salida.append((candidatos[i], e.get("describe", ""), [int(foco[0]), int(foco[1])], nota))
     return salida
 
 
