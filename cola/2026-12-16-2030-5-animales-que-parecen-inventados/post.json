@@ -1,0 +1,184 @@
+{
+ "formato": "top5",
+ "tema": "5 animales que parecen inventados",
+ "slug": "5-animales-que-parecen-inventados",
+ "caption": "5 animales tan raros que parecen inventados. Pero son reales.\n\n5. Saiga (Saiga tatarica). Su nariz enorme y flexible filtra el polvo de la estepa en verano y calienta el aire helado en invierno. Vive en Asia central y solo los machos tienen cuernos.\n\n4. Dragón azul (Glaucus atlanticus). Es una babosa de mar de hasta unos 3 cm que flota boca abajo en la superficie. Su cara azul mira al cielo y la plateada, al agua, así que pasa desapercibido por arriba y por abajo. Se alimenta de carabelas portuguesas.\n\n3. Aye-aye (Daubentonia madagascariensis). Es el primate nocturno más grande del mundo y vive en Madagascar. Golpea la madera con su dedo medio, larguísimo y finísimo, localiza larvas y las saca con ese mismo dedo. Sus incisivos no dejan de crecer.\n\n2. Mantis camarón pavo real (Odontodactylus scyllarus). Lanza su garra hasta unos 80 km/h bajo el agua. Al golpear se forman burbujas que, al estallar, producen un segundo impacto. Puede romper conchas de moluscos y de cangrejos.\n\n1. Sapo de Surinam (Pipa pipa). Tiene el cuerpo plano y la hembra incrusta los huevos en la piel de su espalda. Allí se desarrollan las crías y salen ya convertidas en pequeños sapos. Vive en ríos y pantanos de Sudamérica y pasa la vida en el agua.\n\n¿Cuál te parece más inventado? Guárdalo y compártelo con quien crea que lo ha visto todo.\n\nFuentes: Lista Roja de la UICN; Animal Diversity Web (Universidad de Míchigan); Patek, Korff y Caldwell (2004), Nature.\n\nFotos: lostandcold (Flickr, CC BY 2.0); Лариса Артемьева (iNaturalist, CC0); Frank.Vassen (Flickr, CC BY 2.0); prilfish (Flickr, CC BY 2.0); Vincent A. Vos (iNaturalist, CC BY 4.0)\n\n#animales #faunaimposible #curiosidades #naturaleza #animalesraros",
+ "imagenes": [
+  "01.jpg",
+  "02.jpg",
+  "03.jpg",
+  "04.jpg",
+  "05.jpg",
+  "06.jpg",
+  "07.jpg"
+ ],
+ "especies": [
+  {
+   "nombre": "Dragón azul",
+   "latin": "Glaucus atlanticus"
+  },
+  {
+   "nombre": "Aye-aye",
+   "latin": "Daubentonia madagascariensis"
+  },
+  {
+   "nombre": "Mantis camarón pavo real",
+   "latin": "Odontodactylus scyllarus"
+  },
+  {
+   "nombre": "Saiga",
+   "latin": "Saiga tatarica"
+  },
+  {
+   "nombre": "Sapo de Surinam",
+   "latin": "Pipa pipa"
+  }
+ ],
+ "fotos": [
+  {
+   "autor": "lostandcold",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/65875897@N00/5481005528",
+   "titulo": "Glaucus atlanticus",
+   "openverse": "8d452cda-dcde-4d22-834a-d487e8f2a0ea"
+  },
+  {
+   "autor": "Лариса Артемьева",
+   "licencia": "CC0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/108963028",
+   "titulo": "Saiga tatarica tatarica",
+   "openverse": "ad8520d9-8f92-4e63-979f-f6e001db2827"
+  },
+  {
+   "autor": "lostandcold",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/65875897@N00/5480405423",
+   "titulo": "Glaucus atlanticus",
+   "openverse": "5d76d61a-3dec-435e-997b-5ac64769a24d"
+  },
+  {
+   "autor": "Frank.Vassen",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/42244964@N03/3897947810",
+   "titulo": "Aye-aye (Daubentonia madagascariensis), Tsimbazaza Zoo, Madagascar",
+   "openverse": "ba856e26-fa48-4b06-bd68-9986713b0993"
+  },
+  {
+   "autor": "prilfish",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/37707866@N00/923974479",
+   "titulo": "Mantis Shrimp - Odontodactylus scyllarus",
+   "openverse": "0780a5ce-ae3e-4db6-bcce-5419b3a1d040"
+  },
+  {
+   "autor": "Vincent A. Vos",
+   "licencia": "CC BY 4.0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/108239740",
+   "titulo": "Pipa pipa",
+   "openverse": "7db40f93-5cb8-4269-b8c9-ad3a9b40603e"
+  }
+ ],
+ "carrusel": {
+  "slides": [
+   {
+    "tipo": "portada",
+    "titulo": "5 animales tan raros que parecen inventados",
+    "sub": "Todos son reales, y no te creerás lo que hacen. El número 1 te va a sorprender.",
+    "foto": "dragon-azul-1"
+   },
+   {
+    "tipo": "item",
+    "num": "5",
+    "nombre": "Saiga",
+    "latin": "Saiga tatarica",
+    "cuerpo": "Su nariz enorme y flexible filtra el polvo de la estepa en verano y calienta el aire helado en invierno. Vive en Asia central, y solo los machos tienen cuernos.",
+    "foto": "saiga-1"
+   },
+   {
+    "tipo": "item",
+    "num": "4",
+    "nombre": "Dragón azul",
+    "latin": "Glaucus atlanticus",
+    "cuerpo": "Mide hasta unos 3 cm y flota boca abajo en la superficie. Su cara azul mira al cielo y la plateada al agua: va camuflado por los dos lados. Come carabelas portuguesas.",
+    "foto": "dragon-azul-2"
+   },
+   {
+    "tipo": "item",
+    "num": "3",
+    "nombre": "Aye-aye",
+    "latin": "Daubentonia madagascariensis",
+    "cuerpo": "Es el primate nocturno más grande del mundo. Con su dedo medio, larguísimo y finísimo, golpea la madera, localiza larvas y las pesca. Sus incisivos no paran de crecer.",
+    "foto": "aye-aye-1"
+   },
+   {
+    "tipo": "item",
+    "num": "2",
+    "nombre": "Mantis camarón pavo real",
+    "latin": "Odontodactylus scyllarus",
+    "cuerpo": "Lanza su garra hasta unos 80 km/h bajo el agua. Al golpear crea burbujas que, al estallar, dan un segundo impacto. Puede romper conchas de moluscos y de cangrejos.",
+    "foto": "mantis-camaron-pavo-real-1"
+   },
+   {
+    "tipo": "item",
+    "num": "1",
+    "nombre": "Sapo de Surinam",
+    "latin": "Pipa pipa",
+    "cuerpo": "Tiene el cuerpo plano y la hembra incrusta los huevos en la piel de su espalda. Allí crecen las crías y salen ya convertidas en sapitos. Vive en ríos de Sudamérica.",
+    "foto": "sapo-de-surinam-1"
+   },
+   {
+    "tipo": "cierre",
+    "titulo": "¿Cuál te parece más inventado?",
+    "items": [
+     [
+      "5",
+      "Saiga"
+     ],
+     [
+      "4",
+      "Dragón azul"
+     ],
+     [
+      "3",
+      "Aye-aye"
+     ],
+     [
+      "2",
+      "Mantis camarón"
+     ],
+     [
+      "1",
+      "Sapo de Surinam"
+     ]
+    ],
+    "cta": "Guárdalo y compártelo con quien crea que lo ha visto todo"
+   }
+  ],
+  "caption": "5 animales tan raros que parecen inventados. Pero son reales.\n\n5. Saiga (Saiga tatarica). Su nariz enorme y flexible filtra el polvo de la estepa en verano y calienta el aire helado en invierno. Vive en Asia central y solo los machos tienen cuernos.\n\n4. Dragón azul (Glaucus atlanticus). Es una babosa de mar de hasta unos 3 cm que flota boca abajo en la superficie. Su cara azul mira al cielo y la plateada, al agua, así que pasa desapercibido por arriba y por abajo. Se alimenta de carabelas portuguesas.\n\n3. Aye-aye (Daubentonia madagascariensis). Es el primate nocturno más grande del mundo y vive en Madagascar. Golpea la madera con su dedo medio, larguísimo y finísimo, localiza larvas y las saca con ese mismo dedo. Sus incisivos no dejan de crecer.\n\n2. Mantis camarón pavo real (Odontodactylus scyllarus). Lanza su garra hasta unos 80 km/h bajo el agua. Al golpear se forman burbujas que, al estallar, producen un segundo impacto. Puede romper conchas de moluscos y de cangrejos.\n\n1. Sapo de Surinam (Pipa pipa). Tiene el cuerpo plano y la hembra incrusta los huevos en la piel de su espalda. Allí se desarrollan las crías y salen ya convertidas en pequeños sapos. Vive en ríos y pantanos de Sudamérica y pasa la vida en el agua.\n\n¿Cuál te parece más inventado? Guárdalo y compártelo con quien crea que lo ha visto todo.\n\nFuentes: Lista Roja de la UICN; Animal Diversity Web (Universidad de Míchigan); Patek, Korff y Caldwell (2004), Nature.",
+  "hashtags": [
+   "#animales",
+   "#faunaimposible",
+   "#curiosidades",
+   "#naturaleza",
+   "#animalesraros"
+  ],
+  "cambios": [
+   "Dragón azul (diapositiva 4): el texto decía que flota boca abajo, pero la foto dragon-azul-1 lo muestra sobre una roca. La cambio por dragon-azul-2, donde flota en el agua.",
+   "Portada: ahora usa dragon-azul-1, que es otra foto del mismo animal y no destripa el número 1. Antes repetía dragon-azul-2, que pasa a la diapositiva 4.",
+   "Portada: subtítulo con más gancho (\"Todos son reales, y no te creerás lo que hacen\"). Mide 79 caracteres y termina con la frase obligatoria.",
+   "Dragón azul: \"unos 3 cm\" pasa a \"hasta unos 3 cm\", porque el tamaño varía. También cambio el caption.",
+   "Mantis camarón: quito \"Su garra se lanza\" y pongo \"Lanza su garra hasta unos 80 km/h\". Queda más natural y con la cifra prudente. El caption tenía \"hasta a unos\" y también está corregido.",
+   "Sapo de Surinam: añado \"cuerpo plano\" para que el texto cuadre con la foto (animal plano visto desde arriba). Cambio \"ríos y pantanos\" por \"ríos\" en la diapositiva para ajustar la longitud (164 caracteres). El caption mantiene \"ríos y pantanos\".",
+   "Caption: \"Pero existen\" pasa a \"Pero son reales\", en línea con la portada. \"Lanza su garra\" y \"hasta unos 80 km/h\" se igualan con la diapositiva.",
+   "Fuentes: Patek, Korff y Caldwell (2004, Nature 428, 819-820) existe y trata del golpe de Odontodactylus scyllarus, con la rotura de conchas bajo el agua. Lo he comprobado en la web. Lista Roja de la UICN y Animal Diversity Web son instituciones reales. Se me agotaron las búsquedas y no pude comprobar página por página qué ficha respalda cada dato de la nariz del saiga, el dragón azul, el aye-aye y el sapo. Conviene revisarlo antes de publicar.",
+   "Longitudes revisadas: todos los cuerpos miden entre 160 y 167 caracteres, el título de portada 43, el título de cierre 30 y el cta 57. Quedan dentro de los límites."
+  ]
+ },
+ "hora": "2026-12-16T20:30:00+01:00"
+}

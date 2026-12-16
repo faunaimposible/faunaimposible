@@ -1,0 +1,40 @@
+{
+ "temas": [
+  {
+   "tema": "5 animales que parecen inventados",
+   "formato": "top5",
+   "fecha": "2026-12-16"
+  }
+ ],
+ "especies": [
+  {
+   "latin": "Glaucus atlanticus",
+   "fecha": "2026-12-16"
+  },
+  {
+   "latin": "Daubentonia madagascariensis",
+   "fecha": "2026-12-16"
+  },
+  {
+   "latin": "Odontodactylus scyllarus",
+   "fecha": "2026-12-16"
+  },
+  {
+   "latin": "Saiga tatarica",
+   "fecha": "2026-12-16"
+  },
+  {
+   "latin": "Pipa pipa",
+   "fecha": "2026-12-16"
+  }
+ ],
+ "publicadas": [],
+ "fotos": [
+  "8d452cda-dcde-4d22-834a-d487e8f2a0ea",
+  "ad8520d9-8f92-4e63-979f-f6e001db2827",
+  "5d76d61a-3dec-435e-997b-5ac64769a24d",
+  "ba856e26-fa48-4b06-bd68-9986713b0993",
+  "0780a5ce-ae3e-4db6-bcce-5419b3a1d040",
+  "7db40f93-5cb8-4269-b8c9-ad3a9b40603e"
+ ]
+}
