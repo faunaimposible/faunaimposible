@@ -1,51 +1,47 @@
-→ top5: 5 animales que parecen inventados
-  Pez de cabeza transparente (Macropinna microstoma)
-    sin miniatura d72514cc-0860-4710-aab5-7f357fb09a84: ninguna versión de la foto se puede abrir (cannot identify image file <_io.BytesIO object at 0x70c4aaaa79c0>)
+→ top5: 5 animales que parecen de otro planeta
+  Pez duende de cabeza transparente (pez barrileye) (Macropinna microstoma)
+    sin miniatura d72514cc-0860-4710-aab5-7f357fb09a84: ninguna versión de la foto se puede abrir (cannot identify image file <_io.BytesIO object at 0x77a6c5cbaf70>)
     sin fotos válidas, paso al siguiente
-  Ornitorrinco (Ornithorhynchus anatinus)
+  Gusano tubícola gigante (Riftia pachyptila)
+    sin fotos válidas, paso al siguiente
+  Sapo de Surinam (Pipa pipa)
+    la IA aprueba 2: foto 4 nota 7, foto 1 nota 6
+  Tardígrado u oso de agua (Milnesium tardigradum)
+    sin miniatura a8ae31a9-22ed-47e9-86a3-ebda8b309f84: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/a8ae31a9-22ed-47e9-86a3-ebda8b309f84/thumb/)
+    sin miniatura c83592d1-53cf-4cfa-8a1e-2fdaa327f58f: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/c83592d1-53cf-4cfa-8a1e-2fdaa327f58f/thumb/)
+    sin miniatura 17c94eae-d495-4c9d-9ee2-9d1998037957: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/17c94eae-d495-4c9d-9ee2-9d1998037957/thumb/)
+    sin miniatura af86332c-6741-4af2-a165-abf638ac9068: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/af86332c-6741-4af2-a165-abf638ac9068/thumb/)
+    sin miniatura 5a8c27e7-5850-4d85-87d7-5b869740063f: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/5a8c27e7-5850-4d85-87d7-5b869740063f/thumb/)
+    sin miniatura c079d327-0afc-461a-81f9-a0415ead9da6: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/c079d327-0afc-461a-81f9-a0415ead9da6/thumb/)
+    sin fotos válidas, paso al siguiente
+  Dragón azul (Glaucus atlanticus)
+    la IA aprueba 0: 
+    sin fotos válidas, paso al siguiente
+  Rape abisal (Melanocetus johnsonii)
+    sin miniatura e1b36130-127b-445e-a0ad-3afd430c7cb5: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/e1b36130-127b-445e-a0ad-3afd430c7cb5/thumb/)
+    sin miniatura 3ec493c2-e410-473f-a857-a683eb7d9a38: ninguna versión de la foto se puede abrir (cannot identify image file <_io.BytesIO object at 0x77a6c5a7d6c0>)
+    la IA aprueba 0: 
     sin fotos válidas, paso al siguiente
   Topo de nariz estrellada (Condylura cristata)
+    la IA aprueba 0: 
     sin fotos válidas, paso al siguiente
-  Aye-aye (Daubentonia madagascariensis)
-  Dragón azul (Glaucus atlanticus)
-  Camarón mantis pavo real (Odontodactylus scyllarus)
-  Narval (Monodon monoceros)
-    sin miniatura 1988a4c1-42a1-45df-80f8-35583b968233: ninguna versión de la foto se puede abrir (cannot identify image file <_io.BytesIO object at 0x70c4aa8ae7a0>)
+  Tiburón duende (Mitsukurina owstoni)
+    la IA aprueba 0: 
     sin fotos válidas, paso al siguiente
-  Antílope saiga (Saiga tatarica)
-  Okapi (Okapia johnstoni)
-  escribiendo textos…
-  revisando datos…
-  cambios del revisor: ['Portada: título con más gancho ("..., pero existen", 47 caracteres) y subtítulo nuevo que anticipa narices, dedos y babosas sin revelar el número 1 (81 caracteres, termina con la frase obligatoria). La foto sigue siendo la saiga (número 4), que no destripa nada y encaja con "narices raras".', 'Okapi: quitado "cuerpo de caballo", que es impreciso. Ahora dice solo que lleva rayas de cebra en las patas. Redacción más natural: "le sirve hasta para limpiarse las orejas" en lugar de "le llega para".', 'Aye-aye: corregido el método. Golpea la madera y escucha dónde suena hueco. Después roe un agujero y saca las larvas con el dedo. Antes parecía que solo usaba el dedo, y lo del "eco" era una simplificación discutible.', 'Dragón azul: "unos 3 cm" pasa a "hasta 3 cm", porque esa es la talla máxima habitual.', 'Camarón mantis: "Su garra sale disparada" pasa a "Dispara su garra", que es más directo. Se mantienen las cifras de Patek et al. (2004): unos 23 m/s y más de 10.000 g.', 'Caption: ajustados el aye-aye y el dragón azul para que coincidan con las diapositivas. Añadida la fuente Erickson et al., International Journal of Primatology (1998), que respalda lo del aye-aye.', 'Sin cambios: el caso de la saiga en 2015 (Kock et al., Science Advances, 2018), la lengua del okapi (14 a 18 pulgadas, unos 35 a 46 cm) y el aye-aye como mayor primate nocturno. Todos están contrastados.', 'Fotos y cierre: cada foto cuadra con su texto. El cierre cumple los límites y no se ha tocado.', 'Búsqueda web: solo pude hacer unas pocas consultas, porque se agotó el límite de búsquedas. Eso basta para aye-aye, okapi y dragón azul. Las cifras del camarón mantis y de la saiga las he contrastado de memoria con los artículos que citan.']
-✓ prueba lista: 20261216-1319-top5-5-animales-que-parecen-inventados
-→ conductas: 5 cosas que hacen los animales y parecen ciencia ficción
-  Medusa inmortal (Turritopsis dohrnii)
-    sin miniatura c499e2f6-7487-4d09-b71b-a845049af522: ninguna versión de la foto se puede abrir (cannot identify image file <_io.BytesIO object at 0x70c4aa8ada80>)
-  Tardígrado (Milnesium tardigradum)
-    sin miniatura a1d8e7ff-3c92-4a52-9fa9-7866f749627d: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/a1d8e7ff-3c92-4a52-9fa9-7866f749627d/thumb/)
-    sin miniatura b58c285c-1ba9-46a9-a90f-c854950a3003: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/b58c285c-1ba9-46a9-a90f-c854950a3003/thumb/)
-    sin miniatura 12e3c73f-a35a-4b4f-8e35-e265f87c72fc: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/12e3c73f-a35a-4b4f-8e35-e265f87c72fc/thumb/)
-    sin miniatura bb18b095-d513-440a-ab3f-52c2e0ffd16a: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/bb18b095-d513-440a-ab3f-52c2e0ffd16a/thumb/)
-    sin miniatura 1f9c7ccb-c19b-44f5-8bc9-3b3de052489a: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/1f9c7ccb-c19b-44f5-8bc9-3b3de052489a/thumb/)
-    sin miniatura 1e6ab2c6-3fb7-4b21-bcc0-7a08dca778c0: ninguna versión de la foto se puede abrir (424 Client Error: Failed Dependency for url: https://api.openverse.org/v1/images/1e6ab2c6-3fb7-4b21-bcc0-7a08dca778c0/thumb/)
+  Pulpo dumbo (Grimpoteuthis)
+    la IA aprueba 0: 
     sin fotos válidas, paso al siguiente
-  Rana de los bosques (Rana sylvatica)
-  Babosa marina solar (Elysia chlorotica)
-  Anguila eléctrica (Electrophorus voltai)
-    sin fotos válidas, paso al siguiente
-  Rana de cristal (Hyalinobatrachium fleischmanni)
-    sin miniatura a4611180-ea96-43dd-9d29-2a9122d90a20: ninguna versión de la foto se puede abrir (cannot identify image file <_io.BytesIO object at 0x70c4aa13f650>)
-  Ajolote (Ambystoma mexicanum)
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/PIL/Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
-  warnings.warn(
-  escribiendo textos…
-  revisando datos…
-  cambios del revisor: ['No pude hacer búsquedas web (la herramienta falló), así que revisé los datos y las fuentes con mi conocimiento previo. Conviene comprobar las fuentes antes de publicar.', "Portada: título y subtítulo nuevos. El subtítulo anterior decía 'ranas transparentes' en plural, pero solo hay una. Ahora anticipa dos conductas concretas sin destripar el número 1 (53 y 85 caracteres).", "Rana de los bosques: nombre científico cambiado a Rana sylvatica, el que usa la descripción de la foto. Cambié 'Al llegar el calor' por 'Al subir la temperatura', más exacto.", "Rana de cristal: 'mientras duerme' pasa a 'de día, mientras descansa', como describe el estudio. Quité 'los depredadores la ven peor', que era una inferencia, y puse 'se camufla mejor'. Corregí el pie de foto con la misma idea.", "Babosa solar: 'guarda' pasa a 'conserva' y quité 'azúcares', que era un detalle de más. El texto queda en 'siguen haciendo fotosíntesis'. El pie ya mencionaba el debate científico y se mantiene.", "Medusa inmortal: aclaré que la que vuelve a ser pólipo es la medusa adulta. Quité 'en teoría puede repetirlo' y puse que en el laboratorio se ha visto repetir el ciclo, que es lo que describe Piraino et al. (1996). En el pie corregí 'su fase de pólipo' por 'la fase de pólipo'.", "Ajolote: en el pie, 'casi sin dejar cicatriz' pasa a 'casi sin cicatriz', igual que en la diapositiva.", 'Pie de foto: título de apertura más atractivo. Añadí la Lista Roja de la UICN como fuente del estado de conservación del ajolote.', 'Comprobado y sin cambios: longitudes del cuerpo (149-165 caracteres), cierre (31 caracteres), resúmenes de 2-5 palabras, orden 5 a 1, y que la foto de portada no sea del número 1. Cada texto cuadra con su foto.']
-✓ prueba lista: 20261216-1323-conductas-5-cosas-que-hacen-los-animales-y-parecen-ciencia-f
-→ afondo: Tardígrado u oso de agua (Tardigrada)
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/PIL/Image.py:1134: UserWarning: Palette images with Transparency expressed in bytes should be converted to RGBA images
-  warnings.warn(
-  escribiendo textos…
-  revisando datos…
-  cambios del revisor: ["Portada: el subtítulo pasa de 'medio milímetro' a 'menos de medio milímetro' (la mayoría mide menos de 0,5 mm) y quita el 'hasta' ('al vacío del espacio').", "Diapositiva 3: el texto ahora cuadra con la foto del primer plano de la cabeza (boca y garras). Se evita afirmar que todos se alimentan igual: dice 'muchos'.", "Dato del 95 %: se cambia a 'puede perder' y a 'hasta un 95 %' en el caption, porque la cifra varía según la especie y el estudio. La etiqueta y el cuerpo ya no repiten la cifra.", "Dato del espacio: el cuerpo es más corto (el original pasaba de 170 caracteres con la nueva redacción) y precisa 'radiación ultravioleta solar'. Es lo que midió el experimento FOTON-M3 de Jönsson y cols., 2008: la supervivencia al vacío fue alta y con radiación UV bajó, pero algunos sobrevivieron.", "Cierre: el item de '30 años' no aparecía en ninguna diapositiva y no se puede añadir otro 'dato'. Se sustituye por '95 %', que sí se explica en el carrusel. Se reformula el de '0,5 mm' ('o menos mide la mayoría').", "Caption: 'unas 1.300 especies' pasa a 'más de 1.300'. 'Más de 1 mm' pasa a 'pasan de 1 mm' (naturalidad).", "Caption, tardígrados antárticos: comprobado en PubMed y ScienceDirect. El musgo se recogió en 1983 y estuvo a -20 °C durante 30,5 años. Revivieron dos individuos y uno se reprodujo. Se corrige el año, porque el artículo se publicó en línea en diciembre de 2015 y en la revista en febrero de 2016. Ahora dice 'publicó' en 2015 y añade la temperatura.", "Fuentes: se elimina 'National Geographic', una referencia genérica que no se ha comprobado. Se mantienen Jönsson 2008 (Current Biology), Tsujimoto 2016 (Cryobiology) y Hashimoto 2016 (Nature Communications). Esta última se basa en mi conocimiento previo, no en una búsqueda: Dsup, Ramazzottius varieornatus y cerca de un 40 % menos de daño por rayos X en células humanas."]
-✓ prueba lista: 20261216-1327-afondo-tardigrado-u-oso-de-agua-tardigrada
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/faunaimposible/faunaimposible/robot/generar.py", line 482, in <module>
+    generar_prueba(a.prueba or ["top5", "afondo", "conductas"])
+  File "/home/runner/work/faunaimposible/faunaimposible/robot/generar.py", line 467, in generar_prueba
+    post = crear(formato, tema, h, carpeta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/faunaimposible/faunaimposible/robot/generar.py", line 331, in crear
+    disponibles, especies = fotos_top(formato, tema, h, carpeta)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/faunaimposible/faunaimposible/robot/generar.py", line 205, in fotos_top
+    raise RuntimeError(f"Solo {len(especies)} animales con buenas fotos para «{tema}»")
+RuntimeError: Solo 1 animales con buenas fotos para «5 animales que parecen de otro planeta»
