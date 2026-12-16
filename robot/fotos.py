@@ -199,12 +199,14 @@ def encuadrar(rutas, disponibles):
     contenido.append({"type": "text", "text":
         'Responde solo con JSON: {"fotos": [{"foto": 0, "cabeza": [x, y], "nota": 8}]}, donde "cabeza" es la '
         'posición de la cabeza u ojos del animal en % del ancho y del alto de la foto (0,0 = arriba a la '
-        'izquierda), y "nota" su calidad de 1 a 10 como foto de Instagram.'})
+        'izquierda), y "nota" su calidad de 1 a 10 como foto de Instagram: menos de 6 si no se reconoce bien al '
+        'animal (solo se ve pelo, una parte suelta, está lejos, borroso u oscuro).'})
+    notas = {}
     try:
-        datos = ia.pedir_json("Eres editor gráfico. Respondes solo con JSON.", contenido, max_tokens=3000)
+        datos = ia.pedir_json("Eres editor gráfico exigente. Respondes solo con JSON.", contenido, max_tokens=3000)
     except Exception as e:
         print(f"  no se pudo revisar el encuadre: {e}")
-        return
+        return notas
     for f in datos.get("fotos", []):
         try:
             k = claves[int(f["foto"])]
@@ -212,4 +214,9 @@ def encuadrar(rutas, disponibles):
         except (KeyError, IndexError, TypeError, ValueError):
             continue
         disponibles[k]["foco"] = [x, y]
+        try:
+            notas[k] = float(f.get("nota"))
+        except (TypeError, ValueError):
+            pass
         print(f"  encuadre {k}: cabeza en {x}%,{y}% (nota {f.get('nota')})")
+    return notas

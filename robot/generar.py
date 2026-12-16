@@ -175,7 +175,7 @@ Responde {{"candidatos": [...]}}""", max_tokens=6000)
 
 
 def fotos_top(formato, tema, h, carpeta):
-    excluir = set(h.get("fotos", []))
+    excluir = set(h.get("fotos", [])) | set(h.get("fotos_malas", []))
     disponibles, especies = {}, []
     for i, c in enumerate(plan_top(formato, tema, h)):
         if len(especies) == 5:
@@ -203,7 +203,7 @@ def fotos_top(formato, tema, h, carpeta):
 def fotos_afondo(tema, h):
     latin = latin_de(tema)
     nombre = tema.split("(")[0].strip()
-    excluir = set(h.get("fotos", []))
+    excluir = set(h.get("fotos", [])) | set(h.get("fotos_malas", []))
     cands = fotos.buscar(latin, n=18, excluir=excluir, paginas=2)
     if len(cands) < 12:
         vistos = excluir | {c["id"] for c in cands}
@@ -323,19 +323,39 @@ def crear(formato, tema, h, carpeta):
         raise RuntimeError(f"El carrusel no cumple las reglas: {errores}")
     regla_portada(c, formato)
 
-    # bajar solo las fotos que se usan
-    usadas = []
-    for s in c["slides"]:
-        for k in (s.get("foto"), s.get("miniatura")):
-            if k and k not in usadas:
-                usadas.append(k)
-    rutas = {}
+    # bajar solo las fotos que se usan y revisar su calidad con el modelo bueno
     fotos_dir = carpeta / "_fotos"
     fotos_dir.mkdir(exist_ok=True)
-    for k in usadas:
-        rutas[k] = fotos_dir / f"{k}.jpg"
-        fotos.descargar(disponibles[k]["cand"], rutas[k])
-    fotos.encuadrar(rutas, disponibles)
+    rutas = {}
+    for ronda in range(3):
+        usadas = []
+        for s in c["slides"]:
+            for k in (s.get("foto"), s.get("miniatura")):
+                if k and k not in usadas:
+                    usadas.append(k)
+        nuevas = {k: fotos_dir / f"{k}.jpg" for k in usadas if k not in rutas}
+        for k, ruta in nuevas.items():
+            fotos.descargar(disponibles[k]["cand"], ruta)
+        rutas.update(nuevas)
+        notas = fotos.encuadrar(nuevas, disponibles) if nuevas else {}
+        malas = [k for k, n in notas.items() if n < 6]
+        if not malas:
+            break
+        for k in malas:
+            h.setdefault("fotos_malas", []).append(disponibles[k]["cand"]["id"])
+            libres = [a for a in disponibles if a not in usadas and a not in malas
+                      and disponibles[a]["latin"] == disponibles[k]["latin"]]
+            if not libres:
+                raise RuntimeError(f"La foto {k} es mala y no hay otra del mismo animal")
+            print(f"  cambio la foto {k} (mala) por {libres[0]}")
+            for s in c["slides"]:
+                for campo in ("foto", "miniatura"):
+                    if s.get(campo) == k:
+                        s[campo] = libres[0]
+            disponibles[libres[0]]["describe"] += " (sustituye a otra foto)"
+    else:
+        raise RuntimeError("No consigo fotos buenas para todas las diapositivas")
+    rutas = {k: v for k, v in rutas.items() if k in usadas}
 
     for intento in range(3):
         jpgs, no_caben = render(resolver(c, disponibles, rutas), carpeta)

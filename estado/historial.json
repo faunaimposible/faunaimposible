@@ -1,33 +1,6 @@
 {
- "temas": [
-  {
-   "tema": "5 animales que parecen inventados",
-   "formato": "top5",
-   "fecha": "2026-12-16"
-  }
- ],
- "especies": [
-  {
-   "latin": "Odontodactylus scyllarus",
-   "fecha": "2026-12-16"
-  },
-  {
-   "latin": "Daubentonia madagascariensis",
-   "fecha": "2026-12-16"
-  },
-  {
-   "latin": "Hyalinobatrachium fleischmanni",
-   "fecha": "2026-12-16"
-  },
-  {
-   "latin": "Saiga tatarica",
-   "fecha": "2026-12-16"
-  },
-  {
-   "latin": "Okapia johnstoni",
-   "fecha": "2026-12-16"
-  }
- ],
+ "temas": [],
+ "especies": [],
  "publicadas": [],
  "fotos": [
   "8d452cda-dcde-4d22-834a-d487e8f2a0ea",
@@ -36,11 +9,9 @@
   "ba856e26-fa48-4b06-bd68-9986713b0993",
   "0780a5ce-ae3e-4db6-bcce-5419b3a1d040",
   "7db40f93-5cb8-4269-b8c9-ad3a9b40603e",
-  "f634c15f-b80e-47b9-a216-485f5e2ef0dc",
-  "427a2122-7f60-4f1c-82a0-6b975a437f07",
-  "ed759919-ba44-44c2-b1a9-f46210a01025",
-  "cf9909f4-73f4-4649-921e-bb34bddbd0e8",
-  "46052e01-1dbc-47a2-9a5c-871211d189dd",
-  "89a27e47-9d53-4f8e-891d-bd68e9f72e41"
+  "46052e01-1dbc-47a2-9a5c-871211d189dd"
+ ],
+ "fotos_malas": [
+  "46052e01-1dbc-47a2-9a5c-871211d189dd"
  ]
 }
