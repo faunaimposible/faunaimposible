@@ -89,7 +89,7 @@ Ejemplo de un carrusel aprobado de este formato (estilo y extensión a imitar; l
 
 Comprueba en la web los datos de los que no estés seguro. Devuelve SOLO el JSON:
 {{"slides": [...], "caption": "...", "hashtags": ["#animales", ...]}}"""
-    return ia.pedir_json(ESTILO, contenido, max_tokens=8000, buscar=4)
+    return ia.pedir_json(ESTILO, contenido, max_tokens=16000, buscar=4)
 
 
 def revisar(formato, tema, carrusel, disponibles):
@@ -110,7 +110,7 @@ Carrusel:
 {json.dumps(carrusel, ensure_ascii=False, indent=1)}
 
 Devuelve SOLO el JSON completo corregido, con la misma estructura, y añade "cambios": [lista breve de lo que has cambiado]."""
-    return ia.pedir_json(sistema, contenido, max_tokens=8000, buscar=3)
+    return ia.pedir_json(sistema, contenido, max_tokens=16000, buscar=3)
 
 
 def acortar(carrusel, numeros, formato):
@@ -120,7 +120,7 @@ Acorta sus textos un 25 % sin perder lo esencial ni la gracia. No toques el rest
 Carrusel:
 {json.dumps(carrusel, ensure_ascii=False, indent=1)}
 Devuelve SOLO el JSON completo."""
-    return ia.pedir_json(ESTILO, contenido, max_tokens=8000)
+    return ia.pedir_json(ESTILO, contenido, max_tokens=16000)
 
 
 # ---------------------------------------------------------------- elegir tema y fotos
@@ -149,7 +149,7 @@ def elegir_tema(formato, h, descartados):
 Ejemplos de temas de este formato: {json.dumps(TEMAS[formato][:8], ensure_ascii=False)}
 Ya usados (no repitas ni hagas uno casi igual): {json.dumps(vistos[-120:], ensure_ascii=False)}
 {"Para este formato el tema es una sola especie con su nombre científico entre paréntesis." if formato == "afondo" else ""}
-Responde {{"tema": "..."}}""", max_tokens=300)
+Responde {{"tema": "..."}}""", max_tokens=2000)
     return datos["tema"]
 
 
@@ -168,7 +168,7 @@ Para cada uno:
 - "latin": nombre científico (binomio; o el género si el dato es de todo el género)
 - "busqueda": término para buscar fotos en un banco de imágenes (normalmente el nombre científico)
 - "foto_ideal": qué debería verse en la foto para ilustrar el tema (breve, en español)
-Responde {{"candidatos": [...]}}""", max_tokens=2000)
+Responde {{"candidatos": [...]}}""", max_tokens=6000)
     return datos["candidatos"]
 
 
@@ -304,7 +304,7 @@ def crear(formato, tema, h, carpeta):
         print("  corrigiendo:", errores)
         c = ia.pedir_json(ESTILO, f"Corrige estos problemas del carrusel y devuelve SOLO el JSON completo:\n{errores}\n"
                           f"{REGLAS[formato]}\nClaves de foto válidas: {list(disponibles)}\n"
-                          f"{json.dumps(c, ensure_ascii=False, indent=1)}", max_tokens=8000)
+                          f"{json.dumps(c, ensure_ascii=False, indent=1)}", max_tokens=16000)
     print("  revisando datos…")
     revisado = revisar(formato, tema, c, disponibles)
     if not validar(revisado, formato, disponibles):

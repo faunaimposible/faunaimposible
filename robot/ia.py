@@ -46,7 +46,10 @@ def llamar(sistema, contenido, modelo=ESCRITOR, max_tokens=6000, buscar=0):
                         msgs = msgs + [{"role": "assistant", "content": resp.content}]
                     if version:
                         _busqueda_ok = version
-                    return _texto(resp)
+                    texto = _texto(resp)
+                    if not texto.strip():
+                        print(f"  respuesta vacía (stop_reason={resp.stop_reason}, uso={resp.usage})")
+                    return texto
                 except anthropic.BadRequestError as e:
                     if version and version != versiones[-1]:
                         print(f"  búsqueda {version} no disponible ({e}); pruebo otra versión")

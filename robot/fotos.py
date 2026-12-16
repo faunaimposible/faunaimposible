@@ -56,16 +56,30 @@ def _pequena(url):
     return None
 
 
+def _imagen(url):
+    r = _sesion.get(url, timeout=60)
+    r.raise_for_status()
+    im = Image.open(io.BytesIO(r.content))
+    im.load()
+    return im
+
+
 def miniatura(c):
-    pequena = _pequena(c.get("url"))
-    if pequena:
+    """JPEG pequeño (máx. 640 px) para que la IA vea la foto."""
+    intentos = [_pequena(c.get("url")), c.get("url"), f"{API}{c['id']}/thumb/"]
+    ultimo = None
+    for url in intentos:
+        if not url:
+            continue
         try:
-            r = _sesion.get(pequena, timeout=60)
-            if r.ok and r.headers.get("content-type", "").startswith("image/"):
-                return r.content
-        except requests.RequestException:
-            pass
-    return _get(f"{API}{c['id']}/thumb/").content
+            im = _imagen(url).convert("RGB")
+            im.thumbnail((640, 640))
+            buf = io.BytesIO()
+            im.save(buf, "JPEG", quality=85)
+            return buf.getvalue()
+        except Exception as e:
+            ultimo = e
+    raise RuntimeError(f"ninguna versión de la foto se puede abrir ({ultimo})")
 
 
 def licencia(c):
@@ -110,7 +124,6 @@ def elegir(especie, candidatos, cuantas=1, ideal=""):
     for i, c in enumerate(candidatos):
         try:
             img = miniatura(c)
-            Image.open(io.BytesIO(img)).verify()
         except Exception as e:
             print(f"    sin miniatura {c['id']}: {e}")
             continue
@@ -124,7 +137,7 @@ def elegir(especie, candidatos, cuantas=1, ideal=""):
         'Responde con JSON así: {"elegidas": [{"foto": 3, "describe": "qué se ve, en una frase en español", '
         '"foco": [50, 40]}]}. "foco" es el punto de interés (normalmente la cabeza u ojos) en % de ancho y alto '
         'de la foto, para encuadrarla.'})
-    datos = ia.pedir_json(SISTEMA_FOTOS, contenido, modelo=ia.VISTA, max_tokens=800)
+    datos = ia.pedir_json(SISTEMA_FOTOS, contenido, modelo=ia.VISTA, max_tokens=4000)
     salida = []
     for e in datos.get("elegidas", [])[:cuantas]:
         i = e.get("foto")
