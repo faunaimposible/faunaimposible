@@ -84,8 +84,9 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 const chevron = `<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M9 4 L18 13 L9 22" fill="none" stroke="#fff" stroke-width="4"/></svg>`;
 const marcador = `<svg width="46" height="58" viewBox="0 0 46 58" aria-hidden="true"><path d="M4 4 H42 V54 L23 40 L4 54 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/></svg>`;
 
+function foco(sl) { return sl.foco ? ` data-foco="${esc(sl.foco.join(","))}"` : ""; }
 function foto(sl) {
-  return sl.foto ? `<img class="foto" src="${esc(sl.foto)}" style="object-position:${esc(sl.pos || "50% 50%")}" alt="">` : "";
+  return sl.foto ? `<img class="foto" src="${esc(sl.foto)}"${foco(sl)} style="object-position:${esc(sl.pos || "50% 50%")}" alt="">` : "";
 }
 function credito(sl) { return sl.credito ? `<div class="pie">${esc(sl.credito)}</div>` : `<div class="pie"></div>`; }
 
@@ -101,7 +102,7 @@ function slideHTML(sl, i, n) {
     case "foto":
       return `${foto(sl)}${top}<div class="main"><h2>${esc(sl.titulo)}</h2><p class="cuerpo">${esc(sl.cuerpo)}</p></div>${credito(sl)}`;
     case "dato":
-      return `${sl.miniatura ? `<img class="miniatura" src="${esc(sl.miniatura)}" style="object-position:${esc(sl.pos || "50% 50%")}" alt="">` : ""}${top}
+      return `${sl.miniatura ? `<img class="miniatura" src="${esc(sl.miniatura)}"${sl.foco_mini ? ` data-foco="${esc(sl.foco_mini.join(","))}"` : ""} style="object-position:${esc(sl.pos || "50% 50%")}" alt="">` : ""}${top}
         <div class="main"><div class="cifra">${esc(sl.cifra)}</div><div class="etiqueta">${esc(sl.etiqueta)}</div><p class="cuerpo">${esc(sl.cuerpo)}</p></div>${credito(sl)}`;
     case "cierre":
       return `${top}<div class="main"><h2>${esc(sl.titulo)}</h2>${sl.items ? `<ul>${sl.items.map(t => `<li><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join("")}</ul>` : ""}
@@ -147,6 +148,18 @@ async function render() {
       el.classList.add("ventana"); el.style.setProperty("--vh", vh + "px"); el.dataset.vh = vh;
     }
     el.dataset.escala = escala.toFixed(2);
+  });
+  // Encuadre: coloca el punto de interés (cabeza del animal) en la zona visible, por encima del texto
+  document.querySelectorAll("img[data-foco]").forEach(im => {
+    const [fx, fy] = im.dataset.foco.split(",").map(Number);
+    const W = im.clientWidth, H = im.clientHeight;
+    const esc = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+    const sw = im.naturalWidth * esc, sh = im.naturalHeight * esc;
+    const ventana = im.closest(".slide").classList.contains("ventana");
+    const objetivoY = im.classList.contains("miniatura") ? 0.5 : (ventana ? 0.45 : 0.3);
+    const ox = Math.min(Math.max(fx / 100 * sw - 0.5 * W, 0), sw - W);
+    const oy = Math.min(Math.max(fy / 100 * sh - objetivoY * H, 0), sh - H);
+    im.style.objectPosition = `${-ox}px ${-oy}px`;
   });
   document.querySelectorAll(".slide").forEach(el => {
     let k = 1;

@@ -1,33 +1,6 @@
 {
- "temas": [
-  {
-   "tema": "5 animales que parecen hechos con piezas de otros",
-   "formato": "top5",
-   "fecha": "2026-12-16"
-  }
- ],
- "especies": [
-  {
-   "latin": "Daubentonia madagascariensis",
-   "fecha": "2026-12-16"
-  },
-  {
-   "latin": "Chimaera monstosa",
-   "fecha": "2026-12-16"
-  },
-  {
-   "latin": "Tachyglossus aculeatus",
-   "fecha": "2026-12-16"
-  },
-  {
-   "latin": "Orycteropus afer",
-   "fecha": "2026-12-16"
-  },
-  {
-   "latin": "Sagittarius serpentarius",
-   "fecha": "2026-12-16"
-  }
- ],
+ "temas": [],
+ "especies": [],
  "publicadas": [],
  "fotos": [
   "8d452cda-dcde-4d22-834a-d487e8f2a0ea",
@@ -35,12 +8,6 @@
   "5d76d61a-3dec-435e-997b-5ac64769a24d",
   "ba856e26-fa48-4b06-bd68-9986713b0993",
   "0780a5ce-ae3e-4db6-bcce-5419b3a1d040",
-  "7db40f93-5cb8-4269-b8c9-ad3a9b40603e",
-  "869e3c83-04ce-4d13-a0c0-ac0d78d8f36c",
-  "46052e01-1dbc-47a2-9a5c-871211d189dd",
-  "03bfe111-b88b-4ff6-9a96-1f6cbeeef1f2",
-  "75601dce-83c4-45d6-9c16-3956e0e86aec",
-  "9abfa849-4f79-48d9-9025-eea5a651506a",
-  "3c647436-e324-4d75-9749-837f656f4954"
+  "7db40f93-5cb8-4269-b8c9-ad3a9b40603e"
  ]
 }

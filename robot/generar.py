@@ -271,13 +271,13 @@ def resolver(c, disponibles, rutas):
     for s in datos["slides"]:
         if s.get("foto"):
             f = disponibles[s["foto"]]
-            s["pos"] = f"{f['foco'][0]}% {f['foco'][1]}%"
+            s["foco"] = f["foco"]
             cr = fotos.credito(f["cand"])
             s["credito"] = f"Foto: {cr['autor']} / {cr['fuente']}, {cr['licencia']}"
             s["foto"] = str(rutas[s["foto"]])
         if s.get("miniatura"):
             f = disponibles[s["miniatura"]]
-            s.setdefault("pos", f"{f['foco'][0]}% {f['foco'][1]}%")
+            s["foco_mini"] = f["foco"]
             s["miniatura"] = str(rutas[s["miniatura"]])
     return datos
 
@@ -335,6 +335,7 @@ def crear(formato, tema, h, carpeta):
     for k in usadas:
         rutas[k] = fotos_dir / f"{k}.jpg"
         fotos.descargar(disponibles[k]["cand"], rutas[k])
+    fotos.encuadrar(rutas, disponibles)
 
     for intento in range(3):
         jpgs, no_caben = render(resolver(c, disponibles, rutas), carpeta)

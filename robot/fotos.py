@@ -182,3 +182,34 @@ def descargar(c, destino):
         except Exception as e:
             print(f"    no se pudo bajar {url}: {e}")
     raise RuntimeError(f"No se pudo descargar la foto {c['id']}")
+
+
+def encuadrar(rutas, disponibles):
+    """Revisión final con el modelo bueno: dónde está la cabeza del animal en cada foto elegida."""
+    contenido = [{"type": "text", "text": "Para cada foto, localiza al animal y su cabeza (u ojos)."}]
+    claves = list(rutas)
+    for i, k in enumerate(claves):
+        im = Image.open(rutas[k]).convert("RGB")
+        im.thumbnail((900, 900))
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=85)
+        contenido.append({"type": "text", "text": f"Foto {i} ({disponibles[k]['especie']}):"})
+        contenido.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                                       "data": base64.b64encode(buf.getvalue()).decode()}})
+    contenido.append({"type": "text", "text":
+        'Responde solo con JSON: {"fotos": [{"foto": 0, "cabeza": [x, y], "nota": 8}]}, donde "cabeza" es la '
+        'posición de la cabeza u ojos del animal en % del ancho y del alto de la foto (0,0 = arriba a la '
+        'izquierda), y "nota" su calidad de 1 a 10 como foto de Instagram.'})
+    try:
+        datos = ia.pedir_json("Eres editor gráfico. Respondes solo con JSON.", contenido, max_tokens=3000)
+    except Exception as e:
+        print(f"  no se pudo revisar el encuadre: {e}")
+        return
+    for f in datos.get("fotos", []):
+        try:
+            k = claves[int(f["foto"])]
+            x, y = (max(0, min(100, int(round(float(v))))) for v in f["cabeza"])
+        except (KeyError, IndexError, TypeError, ValueError):
+            continue
+        disponibles[k]["foco"] = [x, y]
+        print(f"  encuadre {k}: cabeza en {x}%,{y}% (nota {f.get('nota')})")
