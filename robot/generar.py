@@ -364,7 +364,7 @@ def generar_dia(fecha, forzar=False):
             print(f"{fecha} {hora}: ya está preparado")
             continue
         momento = dt.datetime.combine(fecha, dt.time.fromisoformat(hora), MADRID)
-        if momento < ahora() - dt.timedelta(hours=2) and not forzar:
+        if momento < ahora() and not forzar:
             print(f"{fecha} {hora}: ya ha pasado la hora, no lo preparo")
             continue
         formato = formato_de(fecha, slot)
