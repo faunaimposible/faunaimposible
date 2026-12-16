@@ -30,10 +30,15 @@ def _get(url, **kw):
     raise RuntimeError(f"No responde: {url}")
 
 
-def buscar(consulta, n=6, excluir=()):
+def buscar(consulta, n=6, excluir=(), paginas=1):
     """Fotos candidatas, de más a menos relevantes, con tamaño decente."""
-    params = {"q": consulta, "license": "by,cc0,pdm", "page_size": "20", "mature": "false"}
-    res = _get(API + "?" + urllib.parse.urlencode(params)).json().get("results", [])
+    res = []
+    for pagina in range(1, paginas + 1):
+        params = {"q": consulta, "license": "by,cc0,pdm", "page_size": "20", "mature": "false", "page": str(pagina)}
+        datos = _get(API + "?" + urllib.parse.urlencode(params)).json()
+        res += datos.get("results", [])
+        if pagina >= (datos.get("page_count") or 1):
+            break
     buenas = []
     for r in res:
         w, h = r.get("width") or 0, r.get("height") or 0

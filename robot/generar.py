@@ -51,13 +51,13 @@ REGLAS = {
 2-6. {"tipo":"item","num":"5".."1","nombre": el animal (máx 26),"latin": nombre científico,"cuerpo": 120-175 caracteres explicando la conducta,"foto": clave}
    Orden del 5 al 1; la 1 es la más sorprendente.
 7. {"tipo":"cierre","titulo": pregunta que invite a comentar (máx 32),"items":[["5","resumen de la conducta en 2-5 palabras"],...],"cta": máx 70}""",
-    "afondo": """Formato UN ANIMAL A FONDO (7 u 8 diapositivas):
+    "afondo": """Formato UN ANIMAL A FONDO (de 6 a 8 diapositivas, según las fotos que haya):
 1. {"tipo":"portada","titulo": gancho intrigante de máx 40 caracteres,"sub": máx 90 caracteres,"foto": clave}
 2. {"tipo":"foto","titulo":"¿Qué es?","cuerpo": 100-170 caracteres presentando al animal,"foto": clave}
 3-6. Mezcla de:
    {"tipo":"foto","titulo": máx 22 caracteres,"cuerpo": 110-180 caracteres,"foto": clave}
    {"tipo":"dato","cifra": número corto (máx 6 caracteres, p. ej. "8", "120", "1,40"),"etiqueta": máx 32,"cuerpo": máx 170,"miniatura": clave opcional}
-   (1 o 2 diapositivas "dato" como mucho; las "dato" no llevan foto de fondo.)
+   (1 o 2 diapositivas "dato"; las "dato" no llevan foto de fondo. Con pocas fotos, usa 2 "dato".)
 Última. {"tipo":"cierre","titulo":"En resumen","items":[["dato corto","explicación breve"]] (3 items, el primer elemento máx 12 caracteres),"cta": máx 70}
 Cada diapositiva con foto usa una foto distinta, y su texto debe cuadrar con lo que se ve en ella.""",
 }
@@ -202,12 +202,13 @@ def fotos_afondo(tema, h):
     latin = latin_de(tema)
     nombre = tema.split("(")[0].strip()
     excluir = set(h.get("fotos", []))
-    cands = fotos.buscar(latin, n=12, excluir=excluir)
-    if len(cands) < 6:
-        cands += fotos.buscar(nombre, n=8, excluir=excluir | {c["id"] for c in cands})
-    elegidas = fotos.elegir(f"{nombre} ({latin})", cands[:14], cuantas=6,
+    cands = fotos.buscar(latin, n=18, excluir=excluir, paginas=2)
+    if len(cands) < 12:
+        vistos = excluir | {c["id"] for c in cands}
+        cands += fotos.buscar(nombre, n=18 - len(cands), excluir=vistos)
+    elegidas = fotos.elegir(f"{nombre} ({latin})", cands[:18], cuantas=6,
                             ideal="variedad: retrato de cerca, cuerpo entero, en su hábitat o haciendo algo característico")
-    if len(elegidas) < 4:
+    if len(elegidas) < 3:
         raise RuntimeError(f"Solo {len(elegidas)} fotos buenas de {tema}")
     disponibles = {}
     for j, (cand, describe, foco) in enumerate(elegidas):
@@ -233,8 +234,8 @@ def validar(c, formato, claves):
             if uno and sl[0].get("foto") and uno.rsplit("-", 1)[0] == sl[0]["foto"].rsplit("-", 1)[0]:
                 err.append("La portada usa una foto del animal número 1")
     else:
-        if not (7 <= len(sl) <= 8) or tipos[0] != "portada" or tipos[-1] != "cierre":
-            err.append(f"Debe tener 7-8 diapositivas, empezar en portada y acabar en cierre; hay {tipos}")
+        if not (6 <= len(sl) <= 8) or tipos[0] != "portada" or tipos[-1] != "cierre":
+            err.append(f"Debe tener 6-8 diapositivas, empezar en portada y acabar en cierre; hay {tipos}")
     fondos = [s.get("foto") for s in sl if s.get("foto")]
     for k in fondos + [s.get("miniatura") for s in sl if s.get("miniatura")]:
         if k not in claves:
