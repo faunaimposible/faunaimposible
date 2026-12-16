@@ -353,6 +353,7 @@ def crear(formato, tema, h, carpeta):
     fotos_dir = carpeta / "_fotos"
     fotos_dir.mkdir(exist_ok=True)
     rutas = {}
+    malas_total = set()
     for ronda in range(3):
         usadas = []
         for s in c["slides"]:
@@ -365,12 +366,13 @@ def crear(formato, tema, h, carpeta):
         rutas.update(nuevas)
         notas = fotos.encuadrar(nuevas, disponibles) if nuevas else {}
         malas = [k for k, n in notas.items() if n < 6]
+        malas_total.update(malas)
         if not malas:
             break
         cambiadas = 0
         for k in malas:
             h.setdefault("fotos_malas", []).append(disponibles[k]["cand"]["id"])
-            libres = [a for a in disponibles if a not in usadas and a not in malas
+            libres = [a for a in disponibles if a not in usadas and a not in malas_total
                       and disponibles[a]["latin"] == disponibles[k]["latin"]]
             if not libres:
                 libres = buscar_otra(k, disponibles, h)
