@@ -12,9 +12,9 @@ PUBLICADAS = RAIZ / "publicadas"
 PRUEBA = RAIZ / "prueba"
 
 MADRID = ZoneInfo("Europe/Madrid")
-HORAS = ["13:30", "20:30"]          # horas de publicación de los carruseles (hora de Madrid)
+HORAS = ["13:30"]                   # 1 carrusel al día (hora de Madrid)
 REEL_DIAS = [0, 2, 4]               # reels: lunes, miércoles y viernes
-REEL_HORA = "18:00"
+REEL_HORA = "20:30"                 # reels: a las 20:30
 FORMATOS = ["top5", "afondo", "conductas"]
 REPO = "faunaimposible/faunaimposible"
 CUENTA = "@faunaimposible"

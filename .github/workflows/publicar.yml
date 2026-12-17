@@ -1,13 +1,13 @@
 name: Publicar en Instagram
 # GitHub no lanza las tareas programadas a la hora exacta (a veces se retrasan o se saltan),
-# así que se lanza varias veces antes de las 13:30, las 18:00 (reels) y las 20:30 (hora de Madrid, invierno y verano):
+# así que se lanza varias veces antes de las 13:30 (carrusel) y las 20:30 (reels: lunes, miércoles y viernes), hora de Madrid:
 # si falta poco para la hora, espera y publica a su hora; si ya pasó, publica en cuanto puede.
 on:
   schedule:
-    - cron: "47 10,11,15,16,17,18 * * *"
-    - cron: "9 11,12,16,17,18,19 * * *"
-    - cron: "37 11,12,16,17,18,19 * * *"
-    - cron: "58 11,12,16,17,18,19 * * *"
+    - cron: "47 10,11,17,18 * * *"
+    - cron: "9 11,12,18,19 * * *"
+    - cron: "37 11,12,18,19 * * *"
+    - cron: "58 11,12,18,19 * * *"
   push:
     paths: [".github/workflows/publicar.yml"]
   workflow_dispatch:
