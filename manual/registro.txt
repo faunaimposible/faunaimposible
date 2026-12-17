@@ -1,5 +1,3 @@
-carrusel ejemplo-1-disparan: 7 diapositivas; no caben: []
-carrusel ejemplo-2-dormir: 7 diapositivas; no caben: []
 carrusel ejemplo-3-cuervo: 8 diapositivas; no caben: []
 reel ejemplo-reel-1-pulpo listo
 reel ejemplo-reel-2-camaleon listo
