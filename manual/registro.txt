@@ -1,4 +1,1 @@
-carrusel ejemplo-3-cuervo: 8 diapositivas; no caben: []
-reel ejemplo-reel-1-pulpo listo
 reel ejemplo-reel-2-camaleon listo
-reel ejemplo-reel-3-colibri listo
