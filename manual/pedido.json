@@ -1,0 +1,23 @@
+{
+  "paso": "candidatos",
+  "fotos": [
+    {"clave": "mantis", "busquedas": ["Odontodactylus scyllarus", "peacock mantis shrimp"]},
+    {"clave": "cornudo", "busquedas": ["Phrynosoma cornutum", "horned lizard"]},
+    {"clave": "bombardero", "busquedas": ["bombardier beetle", "Brachinus"]},
+    {"clave": "cobra", "busquedas": ["Naja nigricollis", "Naja pallida", "spitting cobra"]},
+    {"clave": "arquero", "busquedas": ["Toxotes jaculatrix", "archerfish"]},
+    {"clave": "elefante", "busquedas": ["Mirounga angustirostris", "elephant seal sleeping"]},
+    {"clave": "vencejo", "busquedas": ["Apus apus flight", "common swift"]},
+    {"clave": "delfin", "busquedas": ["Tursiops truncatus", "bottlenose dolphin"]},
+    {"clave": "murcielago", "busquedas": ["flying fox hanging", "bat hanging upside down"]},
+    {"clave": "flamenco", "busquedas": ["flamingo one leg", "Phoenicopterus roseus"]},
+    {"clave": "cuervo", "busquedas": ["Corvus brachyrhynchos", "crow portrait", "Corvus corone"]},
+    {"clave": "cuervos", "busquedas": ["crows flock", "crow walnut", "Corvus corax"]}
+  ],
+  "videos": [
+    {"clave": "pulpo", "busquedas": ["octopus", "octopus underwater"]},
+    {"clave": "camaleon", "busquedas": ["chameleon", "chameleon eyes"]},
+    {"clave": "colibri", "busquedas": ["hummingbird", "hummingbird slow motion"]},
+    {"clave": "flamenco", "busquedas": ["flamingo", "flamingos"]}
+  ]
+}

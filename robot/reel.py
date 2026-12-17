@@ -17,7 +17,7 @@ from .comun import ROBOT, leer
 
 PEXELS = "https://api.pexels.com/v1/videos/search"
 MUSICA = leer(ROBOT / "musica.json")
-DURACIONES = {"gancho": 3.2, "paso": 4.0, "cierre": 3.6}
+DURACIONES = {"gancho": 2.4, "paso": 2.9, "cierre": 2.6}   # ritmo rápido: reels de 12-15 s retienen más
 _sesion = requests.Session()
 _sesion.headers["User-Agent"] = "FaunaImposible/1.0 (+https://github.com/faunaimposible/faunaimposible)"
 
@@ -93,9 +93,10 @@ def pixabay(consulta, orientacion=None, n=20):
             or (f"https://i.vimeocdn.com/video/{v['picture_id']}_640x360.jpg" if v.get("picture_id") else None)
         if not imagen:
             continue
+        previa = min(tamanos, key=lambda t: t["width"] * t["height"])["url"]
         salida.append({"id": f"pixabay-{v['id']}", "width": f["width"], "height": f["height"], "duration": v.get("duration", 0),
                        "image": imagen, "autor": v.get("user", "Pixabay"), "fuente": "Pixabay", "url": v.get("pageURL"),
-                       "archivo": f["url"]})
+                       "archivo": f["url"], "previa": previa})
     return salida
 
 
@@ -206,21 +207,22 @@ def montar(capas, clips, carpeta, musica=None):
     pngs = capas_png(capas, carpeta)
     tramos = []
     for i, (capa, clip, png) in enumerate(zip(capas, clips, pngs)):
-        dur = DURACIONES[capa["tipo"]]
+        dur = capa.get("dur") or DURACIONES[capa["tipo"]]
         total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(clip)],
                                      capture_output=True, text=True).stdout.strip() or 0)
-        inicio = 0.4 if total > dur + 1 else 0
+        inicio = capa.get("inicio", 0.4 if total > dur + 1 else 0)
         tramo = carpeta / f"_tramo{i + 1}.mp4"
         ffmpeg("-ss", inicio, "-t", dur, "-i", clip, "-loop", "1", "-t", dur, "-i", png, "-filter_complex",
                "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1,format=yuv420p[v];"
-               "[1:v]format=rgba,fade=in:st=0:d=0.35:alpha=1[o];[v][o]overlay=0:0:shortest=1,format=yuv420p[s]",
+               ("[1:v]format=rgba[o];" if i == 0 else "[1:v]format=rgba,fade=in:st=0:d=0.3:alpha=1[o];") +   # el gancho se ve desde el primer fotograma
+               "[v][o]overlay=0:0:shortest=1,format=yuv420p[s]",
                "-map", "[s]", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30", tramo)
         tramos.append(tramo)
     lista = carpeta / "_lista.txt"
     lista.write_text("".join(f"file '{t.name}'\n" for t in tramos))
     mudo = carpeta / "_mudo.mp4"
     ffmpeg("-f", "concat", "-safe", "0", "-i", lista, "-c", "copy", mudo)
-    total = sum(DURACIONES[c["tipo"]] for c in capas)
+    total = sum(c.get("dur") or DURACIONES[c["tipo"]] for c in capas)
     salida = carpeta / "reel.mp4"
     video = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-maxrate", "7M", "-bufsize", "14M",
              "-pix_fmt", "yuv420p", "-profile:v", "high"]

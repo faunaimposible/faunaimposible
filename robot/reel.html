@@ -20,8 +20,12 @@ body { font-family: "Figtree"; color: #fff; }
 /* zona segura: Instagram tapa la parte de abajo y la derecha con botones */
 .texto { margin-top: auto; padding: 0 160px 330px 72px; }
 .barra { width: 84px; height: 8px; background: var(--coral); margin-bottom: 30px; }
-.gancho h1 { font-family: "Fraunces"; font-weight: 900; font-size: 104px; line-height: .98; letter-spacing: -.01em; text-shadow: 0 4px 30px rgba(0,0,0,.35); }
-.paso p { font-family: "Fraunces"; font-weight: 800; font-size: 70px; line-height: 1.06; text-shadow: 0 3px 24px rgba(0,0,0,.4); }
+.texto.gancho { margin: auto 0; padding: 0 90px 140px 72px; }
+.gancho h1 { font-family: "Fraunces"; font-weight: 900; font-size: 108px; line-height: 1.16; letter-spacing: -.01em; }
+.gancho h1 span { background: var(--coral); color: #fff; padding: 0 18px; -webkit-box-decoration-break: clone; box-decoration-break: clone; border-radius: 8px; }
+.gancho .barra { display: none; }
+.texto.paso { margin-top: auto; padding-bottom: 420px; }
+.paso p { font-family: "Fraunces"; font-weight: 900; font-size: 80px; line-height: 1.04; text-shadow: 0 4px 28px rgba(0,0,0,.55); }
 .paso .num { font-family: "Figtree"; font-weight: 800; font-size: 34px; color: var(--coral); margin-bottom: 18px; letter-spacing: .02em; }
 .cierre h2 { font-family: "Fraunces"; font-weight: 900; font-size: 84px; line-height: 1.02; }
 .cierre .cta { display: inline-block; margin-top: 40px; background: var(--coral); color: #fff; font-weight: 800; font-size: 40px; padding: 22px 32px; border-radius: 10px; }
@@ -34,7 +38,7 @@ const DATA = {{DATA}};
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 document.getElementById("capas").innerHTML = DATA.capas.map((c, i) => {
   let cuerpo = "";
-  if (c.tipo === "gancho") cuerpo = `<div class="texto gancho"><div class="barra"></div><h1>${esc(c.texto)}</h1></div>`;
+  if (c.tipo === "gancho") cuerpo = `<div class="texto gancho"><h1><span>${esc(c.texto)}</span></h1></div>`;
   if (c.tipo === "paso") cuerpo = `<div class="texto paso">${c.num ? `<div class="num">${esc(c.num)}</div>` : ""}<p>${esc(c.texto)}</p></div>`;
   if (c.tipo === "cierre") cuerpo = `<div class="texto cierre"><h2>${esc(c.texto)}</h2><div class="cta">${esc(c.cta || "Síguenos para más")}</div></div>`;
   return `<div class="capa" id="c${i + 1}"><div class="marca">Fauna Imposible</div>${cuerpo}
@@ -44,7 +48,7 @@ document.getElementById("capas").innerHTML = DATA.capas.map((c, i) => {
 document.fonts.ready.then(() => {
   document.querySelectorAll(".texto").forEach(t => {
     const el = t.querySelector("h1,h2,p"); let tam = parseFloat(getComputedStyle(el).fontSize);
-    while (t.getBoundingClientRect().top < 760 && tam > 44) { tam -= 4; el.style.fontSize = tam + "px"; }
+    while (t.getBoundingClientRect().top < 420 && tam > 44) { tam -= 4; el.style.fontSize = tam + "px"; }
   });
   document.body.dataset.listo = "1";
 });

@@ -3,7 +3,7 @@
 set -e
 git config user.name "Fauna Imposible (robot)"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git add -A cola publicadas estado prueba
+git add -A cola publicadas estado prueba manual
 if git diff --cached --quiet; then echo "Nada que guardar"; exit 0; fi
 git commit -q -m "$1"
 for i in 1 2 3 4; do

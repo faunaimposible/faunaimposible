@@ -1,0 +1,35 @@
+name: Manual (sin IA)
+# Carruseles y reels escritos y elegidos a mano: no gasta saldo de la API de Claude.
+# Se lanza al cambiar manual/pedido.json ("paso": "candidatos" o "montar").
+on:
+  workflow_dispatch:
+  push:
+    paths: ["manual/pedido.json"]
+permissions:
+  contents: write
+concurrency:
+  group: robot
+  cancel-in-progress: false
+jobs:
+  manual:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUNBUFFERED: "1"
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Ejecutar
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: python -m robot.manual 2>&1 | tee manual/registro.txt; exit ${PIPESTATUS[0]}
+      - name: Guardar
+        if: always()
+        run: bash robot/guardar.sh "Modo manual"

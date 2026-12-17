@@ -30,7 +30,7 @@ body { background: #666; font-family: "Figtree", sans-serif; }
     linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.72) 22%, rgba(0,0,0,.25) 40%, rgba(0,0,0,0) 50%); }
 .slide.portada.con-foto::before { background:
     linear-gradient(to bottom, rgba(0,0,0,.38) 0%, rgba(0,0,0,0) 11%),
-    linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.75) 28%, rgba(0,0,0,.3) 48%, rgba(0,0,0,0) 60%); }
+    linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.6) 22%, rgba(0,0,0,.15) 40%, rgba(0,0,0,0) 50%); }
 .top, .main, .pie { position: relative; z-index: 2; }
 .top { display: flex; justify-content: space-between; align-items: baseline; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
 .marca { font-family: "Fraunces"; font-weight: 900; font-size: 32px; letter-spacing: -.01em; }
@@ -53,17 +53,22 @@ h1, h2, .comun { font-family: "Fraunces"; font-weight: 900; line-height: .98; le
 .slide.ventana > .foto { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent); }
 
 /* Portada */
-.portada h1 { font-size: calc(118px * var(--k)); max-width: 920px; }
-.portada .sub { font-weight: 700; font-size: calc(38px * var(--k)); line-height: 1.22; margin-top: calc(24px * var(--k)); max-width: 860px; }
+.portada h1 { font-size: calc(100px * var(--k)); line-height: 1.17; max-width: 940px; margin-left: -16px; }
+.portada h1 span { background: var(--coral); padding: 0 16px; border-radius: 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.portada .sub { font-weight: 700; font-size: calc(38px * var(--k)); line-height: 1.22; margin-top: calc(28px * var(--k)); max-width: 860px; text-shadow: 0 2px 18px rgba(0,0,0,.5); }
 .portada .pie { display: flex; justify-content: space-between; align-items: center; opacity: 1; font-weight: 700; font-size: 28px; padding-top: 40px; }
 .desliza { display: flex; align-items: center; gap: 12px; }
 .desliza b { display: inline-grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--coral); }
 
 /* Elemento numerado del top */
 .cabecera { display: flex; align-items: flex-end; gap: calc(26px * var(--k)); }
-.num { font-family: "Fraunces"; font-weight: 900; font-size: calc(132px * var(--k)); line-height: .74; color: var(--coral); }
-.item .comun { font-size: calc(72px * var(--k)); }
-.foto-texto h2 { font-family: "Fraunces"; font-size: calc(62px * var(--k)); line-height: 1.04; }
+.num { font-family: "Fraunces"; font-weight: 900; font-size: calc(120px * var(--k)); line-height: .74; color: var(--coral); }
+.item .comun { font-size: calc(52px * var(--k)); }
+.item .latin { font-size: calc(26px * var(--k)); }
+.item .gancho { font-family: "Fraunces"; font-weight: 900; font-size: calc(68px * var(--k)); line-height: 1.02; letter-spacing: -.015em; margin-top: calc(30px * var(--k)); text-shadow: 0 2px 20px rgba(0,0,0,.35); }
+.item .gancho::before { display: none; }
+.item .cuerpo { font-size: calc(34px * var(--k)); margin-top: calc(18px * var(--k)); }
+.foto-texto h2 { font-family: "Fraunces"; font-size: calc(70px * var(--k)); line-height: 1.02; text-shadow: 0 2px 20px rgba(0,0,0,.35); }
 .foto-texto h2::before { content: ""; display: block; width: 72px; height: 6px; background: var(--coral); margin-bottom: calc(22px * var(--k)); }
 
 /* Dato grande sobre fondo liso */
@@ -103,7 +108,7 @@ function slideHTML(sl, i, n) {
   const top = `<div class="top"><div class="marca">${MARCA}</div><div class="cuenta">${i ? `${i + 1}/${n}` : ""}</div></div>`;
   switch (sl.tipo) {
     case "portada":
-      return `${foto(sl)}${top}<div class="main"><h1>${esc(sl.titulo)}</h1><p class="sub">${esc(sl.sub)}</p></div>
+      return `${foto(sl)}${top}<div class="main"><h1><span>${esc(sl.titulo)}</span></h1><p class="sub">${esc(sl.sub)}</p></div>
         <div class="pie"><span>${esc(sl.credito || "")}</span><span class="desliza">Desliza <b>${chevron}</b></span></div>`;
     case "item":
       return `${foto(sl)}${top}<div class="main"><div class="cabecera"><div class="num">${esc(sl.num)}</div>
