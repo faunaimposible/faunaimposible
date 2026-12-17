@@ -26,7 +26,7 @@
      58
     ],
     "texto_arriba": true,
-    "titulo": "Este pájaro puede guardarte rencor 17 años.",
+    "titulo": "Este pájaro puede guardarte rencor *17 años*.",
     "sub": "Y lo peor: se lo cuenta a los demás."
    },
    {
@@ -36,7 +36,7 @@
      55,
      45
     ],
-    "titulo": "En 2006, un científico se puso una máscara de ogro.",
+    "titulo": "En *2006*, un científico se puso una máscara de ogro.",
     "cuerpo": "John Marzluff capturó 7 cuervos en la Universidad de Washington, les puso una anilla y los soltó sin hacerles daño."
    },
    {
@@ -46,7 +46,7 @@
      70,
      32
     ],
-    "titulo": "Los cuervos no lo olvidaron.",
+    "titulo": "Los cuervos *no lo olvidaron*.",
     "cuerpo": "Desde entonces, quien paseara con esa máscara era perseguido a gritos. Daba igual quién la llevara."
    },
    {
@@ -58,7 +58,7 @@
     ],
     "cifra": "47",
     "etiqueta": "de 53 cuervos le gritaron en un solo paseo",
-    "cuerpo": "Y casi ninguno había sido capturado. Lo aprendieron mirando a otros cuervos. Las crías, de sus padres."
+    "cuerpo": "Y casi ninguno había sido capturado. *Lo aprendieron de otros cuervos*, y las crías, de sus padres."
    },
    {
     "tipo": "foto",
@@ -67,8 +67,8 @@
      40,
      25
     ],
-    "titulo": "Se avisan de quién es peligroso.",
-    "cuerpo": "El rencor llegó a cuervos que nunca vieron la captura, incluso a más de un kilómetro del campus."
+    "titulo": "Se avisan entre ellos *a más de 1 km*.",
+    "cuerpo": "El rencor llegó a cuervos que nunca vieron la captura, lejos del campus."
    },
    {
     "tipo": "dato",
@@ -79,7 +79,7 @@
     ],
     "cifra": "17",
     "etiqueta": "años gritándole a la máscara",
-    "cuerpo": "En septiembre de 2023, por primera vez, ningún cuervo le gritó. Muchos de los primeros ya habrían muerto de viejos."
+    "cuerpo": "En septiembre de 2023, por fin, ningún cuervo le gritó. Muchos de los primeros ya habrían muerto de viejos."
    },
    {
     "tipo": "foto",
@@ -88,7 +88,7 @@
      50,
      40
     ],
-    "titulo": "Y hacen algo parecido a un funeral.",
+    "titulo": "Y hacen algo parecido a *un funeral*.",
     "cuerpo": "Cuando uno encuentra un cuervo muerto, llama a otros y se reúnen a su alrededor. Así aprenden qué deben evitar."
    },
    {

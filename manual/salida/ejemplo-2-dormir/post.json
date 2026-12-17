@@ -25,7 +25,7 @@
      90
     ],
     "texto_arriba": true,
-    "titulo": "Tú necesitas una cama. Ellos, no.",
+    "titulo": "Tú necesitas una cama. *Ellos, no.*",
     "sub": "5 formas de dormir que parecen imposibles. El número 1 te va a sorprender."
    },
    {
@@ -38,8 +38,8 @@
      65,
      30
     ],
-    "gancho": "Para dormir, una pata le sobra.",
-    "cuerpo": "Sobre una sola pata se queda fijo casi sin usar músculos. En un estudio, hasta un flamenco muerto se sostenía así."
+    "gancho": "Duerme sobre una pata *casi sin usar músculos*.",
+    "cuerpo": "Su cuerpo se bloquea solo. En un estudio, hasta un flamenco muerto se sostenía así."
    },
    {
     "tipo": "item",
@@ -51,8 +51,8 @@
      65,
      58
     ],
-    "gancho": "Duerme colgado sin hacer fuerza.",
-    "cuerpo": "Sus garras se cierran solas con el peso del cuerpo, gracias a un cierre en los tendones. Para soltarse, sí tiene que hacer fuerza."
+    "gancho": "Duerme colgado *casi sin gastar energía*.",
+    "cuerpo": "Sus tendones se cierran solos con el peso del cuerpo. Para soltarse, sí tiene que hacer fuerza."
    },
    {
     "tipo": "item",
@@ -64,8 +64,8 @@
      72,
      30
     ],
-    "gancho": "Duerme con medio cerebro.",
-    "cuerpo": "Una mitad descansa y la otra vigila y le recuerda subir a respirar. Por eso duerme con un ojo abierto."
+    "gancho": "Duerme con *medio cerebro* despierto.",
+    "cuerpo": "Una mitad descansa; la otra vigila y le recuerda subir a respirar. Por eso duerme con un ojo abierto."
    },
    {
     "tipo": "item",
@@ -77,8 +77,8 @@
      50,
      52
     ],
-    "gancho": "Pasa 10 meses volando sin posarse.",
-    "cuerpo": "Come y bebe en el aire, y los científicos creen que también duerme planeando a gran altura."
+    "gancho": "Pasa *10 meses* volando sin posarse.",
+    "cuerpo": "Come y bebe en el aire, y los científicos creen que también duerme planeando."
    },
    {
     "tipo": "item",
@@ -90,8 +90,8 @@
      50,
      55
     ],
-    "gancho": "Se duerme y cae en espiral al fondo del mar.",
-    "cuerpo": "En plena inmersión se queda dormido, se pone bocabajo y baja girando como una hoja. En el mar solo duerme 2 horas al día."
+    "gancho": "Duerme *cayendo en espiral* al fondo del mar.",
+    "cuerpo": "Se queda dormido bocabajo en plena inmersión y baja girando como una hoja. En el mar duerme solo *2 horas* al día."
    },
    {
     "tipo": "cierre",
@@ -107,11 +107,11 @@
      ],
      [
       "3",
-      "Delfín: con medio cerebro"
+      "Delfín: medio cerebro"
      ],
      [
       "2",
-      "Vencejo: volando"
+      "Vencejo: 10 meses volando"
      ],
      [
       "1",

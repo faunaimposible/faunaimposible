@@ -24,7 +24,7 @@
      58,
      40
     ],
-    "titulo": "Ninguno tiene pistola. Todos disparan.",
+    "titulo": "Ninguno tiene pistola. *Todos disparan.*",
     "sub": "5 animales con armas de verdad. El número 1 te va a sorprender."
    },
    {
@@ -37,8 +37,8 @@
      22,
      45
     ],
-    "gancho": "Derriba insectos de un escupitajo.",
-    "cuerpo": "Dispara agua desde el río y tumba bichos de las ramas. Y corrige cómo el agua engaña a sus ojos al apuntar."
+    "gancho": "Tumba insectos a *2 metros* de un escupitajo.",
+    "cuerpo": "Dispara agua desde el río y corrige cómo el agua le desvía la vista al apuntar."
    },
    {
     "tipo": "item",
@@ -50,8 +50,8 @@
      79,
      22
     ],
-    "gancho": "Escupe veneno directo a los ojos.",
-    "cuerpo": "Lo lanza a más de 2 metros y se adelanta a cómo mueves la cabeza. En los ojos puede causar ceguera."
+    "gancho": "Te escupe veneno a los ojos desde *2 metros*.",
+    "cuerpo": "Y se adelanta a cómo vas a mover la cabeza para no fallar. Puede dejar ciego."
    },
    {
     "tipo": "item",
@@ -63,8 +63,8 @@
      75,
      48
     ],
-    "gancho": "Dispara un chorro hirviendo por el trasero.",
-    "cuerpo": "Mezcla dos sustancias dentro de su cuerpo y explotan a 100 °C. Puede girar la punta y apuntar casi a cualquier lado."
+    "gancho": "Dispara un chorro a *100 °C* por el trasero.",
+    "cuerpo": "Dos sustancias explotan dentro de su cuerpo, en ráfagas de *500 por segundo*."
    },
    {
     "tipo": "item",
@@ -76,8 +76,8 @@
      40,
      32
     ],
-    "gancho": "Dispara sangre por los ojos.",
-    "cuerpo": "Si un coyote lo ataca, le lanza un chorro de sangre a más de un metro. Sabe tan mal que el coyote lo suelta."
+    "gancho": "Lanza sangre por los ojos a *1,5 metros*.",
+    "cuerpo": "Sabe tan mal que coyotes y perros lo sueltan al momento."
    },
    {
     "tipo": "item",
@@ -89,8 +89,8 @@
      45,
      22
     ],
-    "gancho": "Su puñetazo acelera como una bala.",
-    "cuerpo": "Golpea a 80 km/h en menos de 3 milésimas. Crea burbujas que estallan como un segundo golpe. Ha roto cristales de acuario."
+    "gancho": "Su puñetazo acelera a *10.000 veces la gravedad*.",
+    "cuerpo": "Golpea a *80 km/h* en 3 milésimas de segundo. Ha llegado a romper el cristal de un acuario."
    },
    {
     "tipo": "cierre",
@@ -98,23 +98,23 @@
     "items": [
      [
       "5",
-      "Pez arquero: agua"
+      "Pez arquero: agua a 2 m"
      ],
      [
       "4",
-      "Cobra: veneno"
+      "Cobra: veneno a los ojos"
      ],
      [
       "3",
-      "Escarabajo: química a 100 °C"
+      "Escarabajo: chorro a 100 °C"
      ],
      [
       "2",
-      "Lagarto: sangre"
+      "Lagarto: sangre a 1,5 m"
      ],
      [
       "1",
-      "Gamba mantis: puñetazo"
+      "Gamba mantis: 10.000 g"
      ]
     ],
     "cta": "Mándaselo a quien dice que los bichos no dan miedo"
