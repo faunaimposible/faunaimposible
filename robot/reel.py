@@ -31,6 +31,8 @@ palabra a palabra, con cortes rápidos.
 Reglas:
 - El GANCHO (primeros 2 segundos) decide si la gente se queda: una frase corta que choca, intriga o reta
   ("Es un animal muy curioso" NO; "Su corazón late 1.200 veces por minuto" SÍ). Máx 45 caracteres.
+- UNA SOLA IDEA por reel: los 3 pasos y el cierre desarrollan lo que promete el gancho y van a más, como una historia.
+  Nada de datos sueltos sobre otros temas del animal (si el gancho habla del color, todo va del color).
 - 3 PASOS, cada uno un dato sorprendente y verificado, contado con chispa. Máx 50 caracteres cada uno: se leen en
   menos de 3 segundos. Guarda el más fuerte para el último.
 - CIERRE: un último dato que remate o dé la vuelta a todo ("Y aun así vive solo 1 o 2 años.", máx 55 caracteres)
