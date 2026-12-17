@@ -213,7 +213,8 @@ def montar(capas, clips, carpeta, musica=None):
         inicio = capa.get("inicio", 0.4 if total > dur + 1 else 0)
         tramo = carpeta / f"_tramo{i + 1}.mp4"
         ffmpeg("-ss", inicio, "-t", dur, "-i", clip, "-loop", "1", "-t", dur, "-i", png, "-filter_complex",
-               "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1,format=yuv420p[v];"
+               f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*{capa.get('x', 0.5)}:(ih-1920)/2,"
+               "fps=30,setsar=1,format=yuv420p[v];" +   # x: dónde cortar en horizontal (0 izquierda, 1 derecha)
                ("[1:v]format=rgba[o];" if i == 0 else "[1:v]format=rgba,fade=in:st=0:d=0.3:alpha=1[o];") +   # el gancho se ve desde el primer fotograma
                "[v][o]overlay=0:0:shortest=1,format=yuv420p[s]",
                "-map", "[s]", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30", tramo)

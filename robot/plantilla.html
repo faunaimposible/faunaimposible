@@ -56,6 +56,11 @@ h1, h2, .comun { font-family: "Fraunces"; font-weight: 900; line-height: .98; le
 .portada h1 { font-size: calc(100px * var(--k)); line-height: 1.17; max-width: 940px; margin-left: -16px; }
 .portada h1 span { background: var(--coral); padding: 0 16px; border-radius: 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .portada .sub { font-weight: 700; font-size: calc(38px * var(--k)); line-height: 1.22; margin-top: calc(28px * var(--k)); max-width: 860px; text-shadow: 0 2px 18px rgba(0,0,0,.5); }
+/* Portada con el texto arriba (cuando el animal está abajo, p. ej. un murciélago colgado) */
+.slide.portada.arriba .main { justify-content: flex-start; padding-top: 34px; }
+.slide.portada.arriba.con-foto::before { background:
+    linear-gradient(to bottom, rgba(0,0,0,.62) 0%, rgba(0,0,0,.35) 30%, rgba(0,0,0,0) 48%),
+    linear-gradient(to top, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 14%); }
 .portada .pie { display: flex; justify-content: space-between; align-items: center; opacity: 1; font-weight: 700; font-size: 28px; padding-top: 40px; }
 .desliza { display: flex; align-items: center; gap: 12px; }
 .desliza b { display: inline-grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--coral); }
@@ -145,6 +150,7 @@ async function render() {
     el.className = `slide ${sl.tipo === "foto" ? "foto-texto" : sl.tipo}${sl.foto ? " con-foto" : ""}`;
     if (sl.layout === "ventana") el.dataset.forzar = "1";
     if (sl.texto_abajo) el.classList.add("texto-abajo");
+    if (sl.texto_arriba) el.classList.add("arriba");
     el.id = `s${i + 1}`;
     el.innerHTML = slideHTML(sl, i, DATA.slides.length);
     root.appendChild(el);

@@ -136,7 +136,7 @@ def montar(pedido):
                     fotos.descargar(c, ruta)
                 s[campo] = str(ruta)
                 cr = fotos.credito(c)
-                if campo == "foto":
+                if campo == "foto" or not s.get("foto"):
                     s["credito"] = f"Foto: {cr['autor']} / {cr['fuente']}, {cr['licencia']}"
                 texto = f"{cr['autor']} ({cr['fuente']}, {cr['licencia']})"
                 if texto not in creditos:
@@ -173,6 +173,10 @@ def montar(pedido):
         except Exception as e:
             print(f"  sin música: {e}")
             mp3, pista = None, None
+        if mp3 and r.get("musica_desde"):
+            recorte = carpeta / "_musica2.mp3"
+            reel.ffmpeg("-ss", r["musica_desde"], "-i", mp3, "-c", "copy", recorte)
+            mp3 = recorte
         reel.montar(r["capas"], clips, carpeta, mp3)
         caption = r["caption"].strip() + f"\n\nVídeos: {', '.join(autores)}"
         if pista:
