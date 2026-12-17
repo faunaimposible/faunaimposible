@@ -1,0 +1,126 @@
+{
+ "tipo": "carrusel",
+ "formato": "conductas",
+ "tema": "5 formas de dormir imposibles",
+ "caption": "Tú necesitas cama, almohada y 8 horas. Ellos no. 😴\n\n5 · Flamenco: cuando se duerme sobre una pata, se balancea todavía menos que despierto.\n4 · Zorro volador: colgar boca abajo le permite despegar con solo dejarse caer.\n3 · Delfín: va cambiando de mitad, así descansa todo el cerebro sin dejar de nadar.\n2 · Vencejo: un estudio sueco les puso registradores y algunos pasaron 10 meses sin tocar tierra.\n1 · Elefante marino: en la playa duerme más de 10 horas al día. En el mar, unas 2, casi el récord entre mamíferos.\n\n¿Cuál te parece más raro? 👇\n\nFuentes: Kendall-Bar et al. (2023), Science; Hedenström et al. (2016), Current Biology; Chang y Ting (2017), Biology Letters.\n\nFotos: wwarby (Flickr, CC BY 2.0); James St. John (Flickr, CC BY 2.0); James Niland (Flickr, CC BY 2.0); Sloalan (Flickr, CC0); Billy Lindblom (Flickr, CC BY 2.0); Dave Hamster (Flickr, CC BY 2.0)",
+ "imagenes": [
+  "01.jpg",
+  "02.jpg",
+  "03.jpg",
+  "04.jpg",
+  "05.jpg",
+  "06.jpg",
+  "07.jpg"
+ ],
+ "carrusel": {
+  "id": "ejemplo-2-dormir",
+  "formato": "conductas",
+  "tema": "5 formas de dormir imposibles",
+  "slides": [
+   {
+    "tipo": "portada",
+    "foto": "murcielago:8",
+    "foco": [
+     50,
+     90
+    ],
+    "texto_arriba": true,
+    "titulo": "Tú necesitas una cama. Ellos, no.",
+    "sub": "5 formas de dormir que parecen imposibles. El número 1 te va a sorprender."
+   },
+   {
+    "tipo": "item",
+    "num": "5",
+    "nombre": "Flamenco",
+    "latin": "Phoenicopterus ruber",
+    "foto": "flamenco:4",
+    "foco": [
+     65,
+     30
+    ],
+    "gancho": "Para dormir, una pata le sobra.",
+    "cuerpo": "Sobre una sola pata se queda fijo casi sin usar músculos. En un estudio, hasta un flamenco muerto se sostenía así."
+   },
+   {
+    "tipo": "item",
+    "num": "4",
+    "nombre": "Zorro volador",
+    "latin": "Pteropus lylei",
+    "foto": "murcielago:2",
+    "foco": [
+     65,
+     58
+    ],
+    "gancho": "Duerme colgado sin hacer fuerza.",
+    "cuerpo": "Sus garras se cierran solas con el peso del cuerpo, gracias a un cierre en los tendones. Para soltarse, sí tiene que hacer fuerza."
+   },
+   {
+    "tipo": "item",
+    "num": "3",
+    "nombre": "Delfín mular",
+    "latin": "Tursiops truncatus",
+    "foto": "delfin:9",
+    "foco": [
+     72,
+     30
+    ],
+    "gancho": "Duerme con medio cerebro.",
+    "cuerpo": "Una mitad descansa y la otra vigila y le recuerda subir a respirar. Por eso duerme con un ojo abierto."
+   },
+   {
+    "tipo": "item",
+    "num": "2",
+    "nombre": "Vencejo común",
+    "latin": "Apus apus",
+    "foto": "vencejo:0",
+    "foco": [
+     50,
+     52
+    ],
+    "gancho": "Pasa 10 meses volando sin posarse.",
+    "cuerpo": "Come y bebe en el aire, y los científicos creen que también duerme planeando a gran altura."
+   },
+   {
+    "tipo": "item",
+    "num": "1",
+    "nombre": "Elefante marino del norte",
+    "latin": "Mirounga angustirostris",
+    "foto": "elefante:4",
+    "foco": [
+     50,
+     55
+    ],
+    "gancho": "Se duerme y cae en espiral al fondo del mar.",
+    "cuerpo": "En plena inmersión se queda dormido, se pone bocabajo y baja girando como una hoja. En el mar solo duerme 2 horas al día."
+   },
+   {
+    "tipo": "cierre",
+    "titulo": "¿Cuál te cambiarías por una noche?",
+    "items": [
+     [
+      "5",
+      "Flamenco: a la pata coja"
+     ],
+     [
+      "4",
+      "Zorro volador: colgado"
+     ],
+     [
+      "3",
+      "Delfín: con medio cerebro"
+     ],
+     [
+      "2",
+      "Vencejo: volando"
+     ],
+     [
+      "1",
+      "Elefante marino: cayendo al fondo"
+     ]
+    ],
+    "cta": "Mándaselo a quien no puede dormir sin su almohada"
+   }
+  ],
+  "caption": "Tú necesitas cama, almohada y 8 horas. Ellos no. 😴\n\n5 · Flamenco: cuando se duerme sobre una pata, se balancea todavía menos que despierto.\n4 · Zorro volador: colgar boca abajo le permite despegar con solo dejarse caer.\n3 · Delfín: va cambiando de mitad, así descansa todo el cerebro sin dejar de nadar.\n2 · Vencejo: un estudio sueco les puso registradores y algunos pasaron 10 meses sin tocar tierra.\n1 · Elefante marino: en la playa duerme más de 10 horas al día. En el mar, unas 2, casi el récord entre mamíferos.\n\n¿Cuál te parece más raro? 👇\n\nFuentes: Kendall-Bar et al. (2023), Science; Hedenström et al. (2016), Current Biology; Chang y Ting (2017), Biology Letters."
+ }
+}

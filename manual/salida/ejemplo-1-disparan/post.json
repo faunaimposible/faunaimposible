@@ -1,0 +1,125 @@
+{
+ "tipo": "carrusel",
+ "formato": "top5",
+ "tema": "5 animales que disparan",
+ "caption": "Ninguno tiene pistola, pero todos disparan. 🎯\n\n5 · Pez arquero: los jóvenes aprenden a apuntar mirando a otros peces del grupo.\n4 · Cobra escupidora: no escupe al azar. Investigadores alemanes vieron que sigue y se adelanta al movimiento de la cabeza de su objetivo.\n3 · Escarabajo bombardero: la reacción es tan violenta que sale en ráfagas de cientos de pulsos por segundo.\n2 · Lagarto cornudo: su sangre lleva compuestos de las hormigas que come. A perros y coyotes les sabe fatal.\n1 · Gamba mantis: en 1998, una gamba mantis apodada Tyson rompió el cristal de su acuario en Inglaterra.\n\n¿Cuál te parece más bestia? Te leemos 👇\n\nFuentes: National Geographic; Patek et al. (2004), Nature; Sherbrooke y Mason (2005), The Southwestern Naturalist.\n\nFotos: prilfish (Flickr, CC BY 2.0); Makuahine Pa'i Ki'i (Flickr, CC BY 2.0); Marius Burger (iNaturalist, CC0); treegrow (Flickr, CC BY 2.0); aspidoscelis (Flickr, CC0)",
+ "imagenes": [
+  "01.jpg",
+  "02.jpg",
+  "03.jpg",
+  "04.jpg",
+  "05.jpg",
+  "06.jpg",
+  "07.jpg"
+ ],
+ "carrusel": {
+  "id": "ejemplo-1-disparan",
+  "formato": "top5",
+  "tema": "5 animales que disparan",
+  "slides": [
+   {
+    "tipo": "portada",
+    "foto": "mantis:2",
+    "foco": [
+     58,
+     40
+    ],
+    "titulo": "Ninguno tiene pistola. Todos disparan.",
+    "sub": "5 animales con armas de verdad. El número 1 te va a sorprender."
+   },
+   {
+    "tipo": "item",
+    "num": "5",
+    "nombre": "Pez arquero",
+    "latin": "Toxotes jaculatrix",
+    "foto": "arquero:12",
+    "foco": [
+     22,
+     45
+    ],
+    "gancho": "Derriba insectos de un escupitajo.",
+    "cuerpo": "Dispara agua desde el río y tumba bichos de las ramas. Y corrige cómo el agua engaña a sus ojos al apuntar."
+   },
+   {
+    "tipo": "item",
+    "num": "4",
+    "nombre": "Cobra escupidora",
+    "latin": "Naja nigricollis",
+    "foto": "cobra:0",
+    "foco": [
+     79,
+     22
+    ],
+    "gancho": "Escupe veneno directo a los ojos.",
+    "cuerpo": "Lo lanza a más de 2 metros y se adelanta a cómo mueves la cabeza. En los ojos puede causar ceguera."
+   },
+   {
+    "tipo": "item",
+    "num": "3",
+    "nombre": "Escarabajo bombardero",
+    "latin": "Brachinus",
+    "foto": "bombardero:8",
+    "foco": [
+     75,
+     48
+    ],
+    "gancho": "Dispara un chorro hirviendo por el trasero.",
+    "cuerpo": "Mezcla dos sustancias dentro de su cuerpo y explotan a 100 °C. Puede girar la punta y apuntar casi a cualquier lado."
+   },
+   {
+    "tipo": "item",
+    "num": "2",
+    "nombre": "Lagarto cornudo",
+    "latin": "Phrynosoma cornutum",
+    "foto": "cornudo:7",
+    "foco": [
+     40,
+     32
+    ],
+    "gancho": "Dispara sangre por los ojos.",
+    "cuerpo": "Si un coyote lo ataca, le lanza un chorro de sangre a más de un metro. Sabe tan mal que el coyote lo suelta."
+   },
+   {
+    "tipo": "item",
+    "num": "1",
+    "nombre": "Gamba mantis",
+    "latin": "Odontodactylus scyllarus",
+    "foto": "mantis:0",
+    "foco": [
+     45,
+     22
+    ],
+    "gancho": "Su puñetazo acelera como una bala.",
+    "cuerpo": "Golpea a 80 km/h en menos de 3 milésimas. Crea burbujas que estallan como un segundo golpe. Ha roto cristales de acuario."
+   },
+   {
+    "tipo": "cierre",
+    "titulo": "¿Con cuál no te cruzarías?",
+    "items": [
+     [
+      "5",
+      "Pez arquero: agua"
+     ],
+     [
+      "4",
+      "Cobra: veneno"
+     ],
+     [
+      "3",
+      "Escarabajo: química a 100 °C"
+     ],
+     [
+      "2",
+      "Lagarto: sangre"
+     ],
+     [
+      "1",
+      "Gamba mantis: puñetazo"
+     ]
+    ],
+    "cta": "Mándaselo a quien dice que los bichos no dan miedo"
+   }
+  ],
+  "caption": "Ninguno tiene pistola, pero todos disparan. 🎯\n\n5 · Pez arquero: los jóvenes aprenden a apuntar mirando a otros peces del grupo.\n4 · Cobra escupidora: no escupe al azar. Investigadores alemanes vieron que sigue y se adelanta al movimiento de la cabeza de su objetivo.\n3 · Escarabajo bombardero: la reacción es tan violenta que sale en ráfagas de cientos de pulsos por segundo.\n2 · Lagarto cornudo: su sangre lleva compuestos de las hormigas que come. A perros y coyotes les sabe fatal.\n1 · Gamba mantis: en 1998, una gamba mantis apodada Tyson rompió el cristal de su acuario en Inglaterra.\n\n¿Cuál te parece más bestia? Te leemos 👇\n\nFuentes: National Geographic; Patek et al. (2004), Nature; Sherbrooke y Mason (2005), The Southwestern Naturalist."
+ }
+}
