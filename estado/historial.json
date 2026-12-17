@@ -4,6 +4,16 @@
    "tema": "5 animales que parecen inventados",
    "formato": "top5",
    "fecha": "2026-12-16"
+  },
+  {
+   "tema": "Ajolote (Ambystoma mexicanum)",
+   "formato": "afondo",
+   "fecha": "2026-12-17"
+  },
+  {
+   "tema": "5 animales que usan herramientas",
+   "formato": "conductas",
+   "fecha": "2026-12-17"
   }
  ],
  "especies": [
@@ -26,6 +36,30 @@
   {
    "latin": "Saiga tatarica",
    "fecha": "2026-12-16"
+  },
+  {
+   "latin": "Ambystoma mexicanum",
+   "fecha": "2026-12-17"
+  },
+  {
+   "latin": "Amphioctopus marginatus",
+   "fecha": "2026-12-17"
+  },
+  {
+   "latin": "Choerodon anchorago",
+   "fecha": "2026-12-17"
+  },
+  {
+   "latin": "Neophron percnopterus",
+   "fecha": "2026-12-17"
+  },
+  {
+   "latin": "Butorides virescens",
+   "fecha": "2026-12-17"
+  },
+  {
+   "latin": "Enhydra lutris",
+   "fecha": "2026-12-17"
   }
  ],
  "publicadas": [
@@ -48,10 +82,27 @@
   "3c12cfdb-f936-40e0-8475-38f1cb905884",
   "cc464009-c900-479a-8ce2-3f4a66d9f90d",
   "ee92be87-31cd-402c-98b1-6d40afc78fde",
-  "89a27e47-9d53-4f8e-891d-bd68e9f72e41"
+  "89a27e47-9d53-4f8e-891d-bd68e9f72e41",
+  "04f1b078-b8dd-4d79-8dad-8f90730b3c4d",
+  "476198cf-29dc-4bd4-aa34-935710db9f6f",
+  "90c6dc01-0fbf-46bf-b5e8-f4a4bc62bcbb",
+  "dc0a70bc-4d1e-4052-a67b-01138cfeb11d",
+  "680037c7-7f76-41af-8039-7527431f8b29",
+  "8d387935-f1f0-482f-9300-ce7fa50c35f9",
+  "3857d987-f254-4a4c-b954-11e333be524a",
+  "f26a9887-fdab-494b-8f89-f17cf26853a4",
+  "b8025b01-adaa-4c8b-8789-ca85c41a9d01",
+  "19b15b7c-fe7f-41ec-8e0e-17ff88610ac2",
+  "8a45da8f-4588-4ea7-b2e1-11b4305e9aba"
  ],
  "fotos_malas": [
   "46052e01-1dbc-47a2-9a5c-871211d189dd",
-  "271d373d-d9ac-4ea9-a521-5e1117c94fe4"
+  "271d373d-d9ac-4ea9-a521-5e1117c94fe4",
+  "b45d4323-1727-4890-bc02-d6d7238ea744",
+  "41bd3cba-b430-4b1e-b613-9d7abbee59ab",
+  "5c6b1317-2322-4455-9787-12c24ebaf92f",
+  "dbdb0045-e1b2-497d-8e4d-3720a468d525",
+  "6abe83ec-575b-4fa1-bd9d-e32d515c71cd",
+  "c19d3ca4-f1df-400c-80ac-b09f8db8f469"
  ]
 }

@@ -1,0 +1,141 @@
+{
+ "formato": "afondo",
+ "tema": "Ajolote (Ambystoma mexicanum)",
+ "slug": "ajolote-ambystoma-mexicanum",
+ "caption": "¿Cómo puede un animal volver a hacerse una pata entera? Pregúntale al ajolote (Ambystoma mexicanum).\n\n• Es un anfibio mexicano que pasa toda su vida en el agua. Las ramas que ves en su cabeza son branquias externas: tiene tres a cada lado.\n• Es un caso de neotenia: llega a adulto y se reproduce sin perder rasgos de larva. Con hormonas tiroideas se le puede forzar a transformarse, pero en la naturaleza casi nunca lo hace.\n• Si pierde una pata, le crece otra completa. También regenera la cola, la médula espinal y partes del corazón y del cerebro. Por eso lo estudian tantos laboratorios.\n• Su genoma tiene unos 32.000 millones de pares de bases, unas 10 veces el humano.\n• Solo vive de forma natural en Xochimilco. Está catalogado como en peligro crítico por la UICN. Según los estudios, pasó de unos 6.000 ejemplares por km² en 1998 a menos de 40 en 2014, por la contaminación, la pérdida de hábitat y las especies introducidas.\n• Su color natural es pardo oscuro verdoso. Los rosados y blancos son variedades de cautividad.\n• Su nombre viene del náhuatl y suele relacionarse con Xólotl, un dios de la mitología mexica.\n\n¿Lo conocías? Guárdalo y compártelo con quien aún no conoce al ajolote.\n\nFuentes: Lista Roja de la UICN; Nowoshilow y cols., 2018 (Nature); Laboratorio de Restauración Ecológica de la UNAM (Luis Zambrano) y estudios de la UAM sobre la población de Xochimilco.\n\nFotos: Austin R. Kelly (iNaturalist, CC BY 4.0); Nicholas Thweatt (iNaturalist, CC BY 4.0); Tim Sheerman-Chase (Flickr, CC BY 2.0); Attila Oláh (iNaturalist, CC BY 4.0); Bruno Peixoto (iNaturalist, CC BY 4.0)\n\n#ajolote #axolotl #animalesraros #faunaimposible #anfibios #mexico",
+ "imagenes": [
+  "01.jpg",
+  "02.jpg",
+  "03.jpg",
+  "04.jpg",
+  "05.jpg",
+  "06.jpg",
+  "07.jpg"
+ ],
+ "especies": [
+  {
+   "nombre": "Ajolote",
+   "latin": "Ambystoma mexicanum"
+  }
+ ],
+ "fotos": [
+  {
+   "autor": "Austin R. Kelly",
+   "licencia": "CC BY 4.0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/243039813",
+   "titulo": "axolotl, salamandra ajolote",
+   "openverse": "04f1b078-b8dd-4d79-8dad-8f90730b3c4d"
+  },
+  {
+   "autor": "Nicholas Thweatt",
+   "licencia": "CC BY 4.0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/359157289",
+   "titulo": "axolotl, salamandra ajolote",
+   "openverse": "476198cf-29dc-4bd4-aa34-935710db9f6f"
+  },
+  {
+   "autor": "Tim Sheerman-Chase",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/68932647@N00/28375618019",
+   "titulo": "IMG_4829",
+   "openverse": "90c6dc01-0fbf-46bf-b5e8-f4a4bc62bcbb"
+  },
+  {
+   "autor": "Attila Oláh",
+   "licencia": "CC BY 4.0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/45495818",
+   "titulo": "axolotl, salamandra ajolote",
+   "openverse": "dc0a70bc-4d1e-4052-a67b-01138cfeb11d"
+  },
+  {
+   "autor": "Bruno Peixoto",
+   "licencia": "CC BY 4.0",
+   "fuente": "iNaturalist",
+   "pagina": "https://www.inaturalist.org/photos/360410180",
+   "titulo": "axolotl, salamandra ajolote",
+   "openverse": "680037c7-7f76-41af-8039-7527431f8b29"
+  }
+ ],
+ "carrusel": {
+  "slides": [
+   {
+    "tipo": "portada",
+    "titulo": "Pierde una pata. Le crece otra.",
+    "sub": "Y no es lo más raro del ajolote: es un adulto que nunca dejó de parecer una larva.",
+    "foto": "foto-1"
+   },
+   {
+    "tipo": "foto",
+    "titulo": "Esas plumas son branquias",
+    "cuerpo": "Es el ajolote, un anfibio de México. Respira en parte por esas ramas: branquias externas que conserva toda la vida.",
+    "foto": "foto-2"
+   },
+   {
+    "tipo": "foto",
+    "titulo": "Es adulto y parece una cría",
+    "cuerpo": "Mantiene rasgos de larva: branquias, aleta en la cola y vida bajo el agua. Aun así, se reproduce.",
+    "foto": "foto-extra"
+   },
+   {
+    "tipo": "foto",
+    "titulo": "Si pierde una pata, saca otra",
+    "cuerpo": "Le vuelve a crecer entera, con hueso y músculo. También regenera la cola y partes del corazón y del cerebro.",
+    "foto": "foto-3"
+   },
+   {
+    "tipo": "dato",
+    "cifra": "10",
+    "etiqueta": "veces más ADN que tú",
+    "cuerpo": "Su genoma tiene unos 32.000 millones de pares de bases, unas 10 veces el humano. Es de los mayores que se han secuenciado.",
+    "miniatura": "foto-extra"
+   },
+   {
+    "tipo": "foto",
+    "titulo": "Es famoso, pero casi no queda",
+    "cuerpo": "Solo vive de forma natural en Xochimilco. En 1998 había unos 6.000 por km²; en 2014, menos de 40.",
+    "foto": "foto-4"
+   },
+   {
+    "tipo": "cierre",
+    "titulo": "En resumen",
+    "items": [
+     [
+      "Regenera",
+      "patas, cola y partes del corazón"
+     ],
+     [
+      "10 veces",
+      "más genoma que el humano"
+     ],
+     [
+      "Xochimilco",
+      "el único lugar donde vive en libertad"
+     ]
+    ],
+    "cta": "Guárdalo y compártelo con quien aún no conoce al ajolote"
+   }
+  ],
+  "caption": "¿Cómo puede un animal volver a hacerse una pata entera? Pregúntale al ajolote (Ambystoma mexicanum).\n\n• Es un anfibio mexicano que pasa toda su vida en el agua. Las ramas que ves en su cabeza son branquias externas: tiene tres a cada lado.\n• Es un caso de neotenia: llega a adulto y se reproduce sin perder rasgos de larva. Con hormonas tiroideas se le puede forzar a transformarse, pero en la naturaleza casi nunca lo hace.\n• Si pierde una pata, le crece otra completa. También regenera la cola, la médula espinal y partes del corazón y del cerebro. Por eso lo estudian tantos laboratorios.\n• Su genoma tiene unos 32.000 millones de pares de bases, unas 10 veces el humano.\n• Solo vive de forma natural en Xochimilco. Está catalogado como en peligro crítico por la UICN. Según los estudios, pasó de unos 6.000 ejemplares por km² en 1998 a menos de 40 en 2014, por la contaminación, la pérdida de hábitat y las especies introducidas.\n• Su color natural es pardo oscuro verdoso. Los rosados y blancos son variedades de cautividad.\n• Su nombre viene del náhuatl y suele relacionarse con Xólotl, un dios de la mitología mexica.\n\n¿Lo conocías? Guárdalo y compártelo con quien aún no conoce al ajolote.\n\nFuentes: Lista Roja de la UICN; Nowoshilow y cols., 2018 (Nature); Laboratorio de Restauración Ecológica de la UNAM (Luis Zambrano) y estudios de la UAM sobre la población de Xochimilco.",
+  "hashtags": [
+   "#ajolote",
+   "#axolotl",
+   "#animalesraros",
+   "#faunaimposible",
+   "#anfibios",
+   "#mexico"
+  ],
+  "cambios": [
+   "Diapositiva 2: el cuerpo decía que las branquias eran lo que le permitía respirar de forma implícita. Ahora dice 'respira en parte por esas ramas', porque el ajolote también respira por la piel y tiene pulmones rudimentarios.",
+   "Diapositiva 6: cambié 'más de un 90% en unos 15 años' por cifras concretas y comprobadas. Eran unos 6.000 ejemplares por km² en 1998 y menos de 40 en 2014. La caída real supera el 99 %, así que la cifra anterior se quedaba corta y era poco impactante.",
+   "Caption: actualicé la frase sobre el declive con esas mismas cifras, para que cuadre con la diapositiva.",
+   "Fuentes: ajusté la cita a lo que se puede respaldar. Ahora son el Laboratorio de Restauración Ecológica de la UNAM (Zambrano) y estudios de la UAM, en lugar de 'censos de la UNAM' en general. Mantengo la UICN (en peligro crítico) y Nowoshilow y cols., 2018 (Nature), que da un genoma de unos 32.000 millones de pares de bases, unas 10 veces el humano.",
+   "Comprobé y mantengo sin cambios: tres branquias a cada lado, neotenia y transformación con hormonas tiroideas, regeneración de extremidades, cola, médula, corazón y cerebro, color natural pardo oscuro, variedades rosa y blanca de cautividad, y etimología náhuatl con la relación prudente con Xólotl.",
+   "Formato y fotos: longitudes revisadas y dentro de los límites. Cada foto se usa una sola vez y los textos cuadran con lo que se ve en ellas. Portada y orden sin cambios."
+  ]
+ },
+ "hora": "2026-12-17T13:30:00+01:00"
+}

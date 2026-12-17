@@ -1,0 +1,191 @@
+{
+ "formato": "conductas",
+ "tema": "5 animales que usan herramientas",
+ "slug": "5-animales-que-usan-herramientas",
+ "caption": "¿Un ave que pesca con cebo? Pues existe. Y no es la única que usa herramientas sin tener manos.\n\n5. Alimoche común (Neophron percnopterus). Los huevos de avestruz tienen una cáscara muy dura, y algunos alimoches la rompen con una piedra: la cogen con el pico y la lanzan contra el huevo hasta abrirlo. Es un caso clásico de uso de herramientas en aves, estudiado en África. La misma especie anida en España, aunque aquí no hay avestruces.\n\n4. Nutria marina (Enhydra lutris). Flota boca arriba, apoya una piedra en el pecho y rompe contra ella almejas, erizos y mejillones. Bajo cada axila tiene un pliegue de piel que usa como bolsillo para guardar comida y, a veces, la piedra.\n\n3. Pez de colmillos naranjas (Choerodon anchorago). Es un lábrido, una familia de peces con varios casos documentados de uso de rocas o corales como yunque. Se ha observado llevando una almeja hasta una roca para golpearla y abrirla. Para un pez, es un comportamiento muy raro.\n\n2. Pulpo de coco (Amphioctopus marginatus). En 2009 se describió su uso de cáscaras de coco como uno de los casos más conocidos de herramientas en un invertebrado. Transporta las cáscaras aunque cargar con ellas le hace ir más lento, y las junta para esconderse dentro.\n\n1. Garcita verdosa (Butorides virescens). Esta pequeña garza deja caer en el agua pan, insectos o plumas. Los peces se acercan a investigar y ella los caza. Su pariente cercana, la garcita estriada, hace algo parecido en otras partes del mundo.\n\n¿Con cuál te quedas? Mándaselo a quien crea que solo los monos usan herramientas.\n\nFuentes: Finn, Tregenza y Norman (2009), Current Biology; Thouless, Fanshawe y Bertram (1989), Ibis; Bernardi (2012), Coral Reefs; Cornell Lab of Ornithology, Birds of the World.\n\nFotos: krokodiver (Flickr, CC BY 2.0); mananmahadev94 (Flickr, CC BY 2.0); ChuckThePhotographer (Flickr, CC BY 2.0); prilfish (Flickr, CC BY 2.0); Judy Gallagher (Flickr, CC BY 2.0)\n\n#animales #fauna #naturaleza #curiosidades #herramientas #animalesraros",
+ "imagenes": [
+  "01.jpg",
+  "02.jpg",
+  "03.jpg",
+  "04.jpg",
+  "05.jpg",
+  "06.jpg",
+  "07.jpg"
+ ],
+ "especies": [
+  {
+   "nombre": "Pulpo de coco",
+   "latin": "Amphioctopus marginatus"
+  },
+  {
+   "nombre": "Pez verde de colmillos naranjas (pez de colmillos de puntos naranjas)",
+   "latin": "Choerodon anchorago"
+  },
+  {
+   "nombre": "Alimoche común",
+   "latin": "Neophron percnopterus"
+  },
+  {
+   "nombre": "Garcita verdosa",
+   "latin": "Butorides virescens"
+  },
+  {
+   "nombre": "Nutria marina",
+   "latin": "Enhydra lutris"
+  }
+ ],
+ "fotos": [
+  {
+   "autor": "krokodiver",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/125265709@N08/45031078485",
+   "titulo": "Coconut octopus (Amphioctopus marginatus)",
+   "openverse": "8d387935-f1f0-482f-9300-ce7fa50c35f9"
+  },
+  {
+   "autor": "mananmahadev94",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/150628001@N04/43568226445",
+   "titulo": "Egyptian Vulture (Resident race: Neophron percnopterus ginginianus",
+   "openverse": "3857d987-f254-4a4c-b954-11e333be524a"
+  },
+  {
+   "autor": "ChuckThePhotographer",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/93406569@N00/3989373620",
+   "titulo": "Sea Otter (Enhydra lutris) Morro Bay",
+   "openverse": "f26a9887-fdab-494b-8f89-f17cf26853a4"
+  },
+  {
+   "autor": "krokodiver",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/125265709@N08/46387010114",
+   "titulo": "Anchor tuskfish (Choerodon anchorago)",
+   "openverse": "b8025b01-adaa-4c8b-8789-ca85c41a9d01"
+  },
+  {
+   "autor": "prilfish",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/37707866@N00/3776718831",
+   "titulo": "Veined Octopus - Amphioctopus Marginatus",
+   "openverse": "19b15b7c-fe7f-41ec-8e0e-17ff88610ac2"
+  },
+  {
+   "autor": "Judy Gallagher",
+   "licencia": "CC BY 2.0",
+   "fuente": "Flickr",
+   "pagina": "https://www.flickr.com/photos/52450054@N04/32970997538",
+   "titulo": "Green Heron - Butorides virescens, Babcock-Webb Wildlife Management Area, Punta Gorda, Florida",
+   "openverse": "8a45da8f-4588-4ea7-b2e1-11b4305e9aba"
+  }
+ ],
+ "carrusel": {
+  "slides": [
+   {
+    "tipo": "portada",
+    "titulo": "5 animales que usan herramientas sin tener manos",
+    "sub": "Piedras, yunques y cocos. La número 1 te va a sorprender.",
+    "foto": "pulpo-de-coco-1"
+   },
+   {
+    "tipo": "item",
+    "num": "5",
+    "nombre": "Alimoche común",
+    "latin": "Neophron percnopterus",
+    "gancho": "Lanza piedras a los huevos de avestruz.",
+    "cuerpo": "Coge una piedra con el pico y la tira contra el huevo una y otra vez hasta romper la cáscara.",
+    "foto": "alimoche-comun-1"
+   },
+   {
+    "tipo": "item",
+    "num": "4",
+    "nombre": "Nutria marina",
+    "latin": "Enhydra lutris",
+    "gancho": "Tiene un bolsillo en el sobaco para su piedra.",
+    "cuerpo": "Flota boca arriba, se apoya la piedra en el pecho y golpea contra ella almejas y erizos.",
+    "foto": "nutria-marina-1"
+   },
+   {
+    "tipo": "item",
+    "num": "3",
+    "nombre": "Pez de colmillos naranjas",
+    "latin": "Choerodon anchorago",
+    "gancho": "Un pez que rompe almejas con un yunque.",
+    "cuerpo": "Lleva la almeja en la boca hasta una roca o un coral y la golpea sacudiendo la cabeza hasta abrirla.",
+    "foto": "pez-verde-de-colmillos-naranjas-pez-de-colmillos-d-1"
+   },
+   {
+    "tipo": "item",
+    "num": "2",
+    "nombre": "Pulpo de coco",
+    "latin": "Amphioctopus marginatus",
+    "gancho": "Un pulpo que va con su casa a cuestas.",
+    "cuerpo": "Carga cáscaras de coco o conchas, anda como sobre zancos y, si hay peligro, se esconde dentro.",
+    "foto": "pulpo-de-coco-2"
+   },
+   {
+    "tipo": "item",
+    "num": "1",
+    "nombre": "Garcita verdosa",
+    "latin": "Butorides virescens",
+    "gancho": "Pesca con cebo, igual que un pescador.",
+    "cuerpo": "Deja caer migas de pan, insectos o plumas al agua y ataca al pez que se acerca a investigar.",
+    "foto": "garcita-verdosa-1"
+   },
+   {
+    "tipo": "cierre",
+    "titulo": "¿Con cuál te quedas?",
+    "items": [
+     [
+      "5",
+      "Piedras contra huevos"
+     ],
+     [
+      "4",
+      "La piedra de la nutria"
+     ],
+     [
+      "3",
+      "El pez y su yunque"
+     ],
+     [
+      "2",
+      "Pulpo con casa portátil"
+     ],
+     [
+      "1",
+      "Pesca con cebo"
+     ]
+    ],
+    "cta": "Mándaselo a quien crea que solo los monos usan herramientas"
+   }
+  ],
+  "caption": "¿Un ave que pesca con cebo? Pues existe. Y no es la única que usa herramientas sin tener manos.\n\n5. Alimoche común (Neophron percnopterus). Los huevos de avestruz tienen una cáscara muy dura, y algunos alimoches la rompen con una piedra: la cogen con el pico y la lanzan contra el huevo hasta abrirlo. Es un caso clásico de uso de herramientas en aves, estudiado en África. La misma especie anida en España, aunque aquí no hay avestruces.\n\n4. Nutria marina (Enhydra lutris). Flota boca arriba, apoya una piedra en el pecho y rompe contra ella almejas, erizos y mejillones. Bajo cada axila tiene un pliegue de piel que usa como bolsillo para guardar comida y, a veces, la piedra.\n\n3. Pez de colmillos naranjas (Choerodon anchorago). Es un lábrido, una familia de peces con varios casos documentados de uso de rocas o corales como yunque. Se ha observado llevando una almeja hasta una roca para golpearla y abrirla. Para un pez, es un comportamiento muy raro.\n\n2. Pulpo de coco (Amphioctopus marginatus). En 2009 se describió su uso de cáscaras de coco como uno de los casos más conocidos de herramientas en un invertebrado. Transporta las cáscaras aunque cargar con ellas le hace ir más lento, y las junta para esconderse dentro.\n\n1. Garcita verdosa (Butorides virescens). Esta pequeña garza deja caer en el agua pan, insectos o plumas. Los peces se acercan a investigar y ella los caza. Su pariente cercana, la garcita estriada, hace algo parecido en otras partes del mundo.\n\n¿Con cuál te quedas? Mándaselo a quien crea que solo los monos usan herramientas.\n\nFuentes: Finn, Tregenza y Norman (2009), Current Biology; Thouless, Fanshawe y Bertram (1989), Ibis; Bernardi (2012), Coral Reefs; Cornell Lab of Ornithology, Birds of the World.",
+  "hashtags": [
+   "#animales",
+   "#fauna",
+   "#naturaleza",
+   "#curiosidades",
+   "#herramientas",
+   "#animalesraros"
+  ],
+  "cambios": [
+   "Portada: título más gancho (\"sin tener manos\") y subtítulo sin desvelar el cebo del número 1 (\"yunques\" en lugar de \"cebos\"). Sigue con la foto del pulpo (9/10), que no es el animal número 1.",
+   "Nutria: el gancho de la piedra \"favorita\" no estaba bien sustentado. Ahora habla del pliegue de piel bajo la axila que usan como bolsillo, un dato comprobado.",
+   "Pulpo de coco: la foto muestra una concha, no un coco. Gancho y cuerpo hablan de \"cáscaras de coco o conchas\" y de \"casa a cuestas\", para que cuadren con la imagen.",
+   "Pulpo de coco, caption: quitado \"primer invertebrado con herramientas\", una afirmación discutida. Ahora dice que es uno de los casos más conocidos.",
+   "Alimoche, caption: la conducta no la tienen todos los individuos, así que ahora pone \"algunos alimoches\". También se quita \"ese mismo alimoche\" y se deja \"la misma especie\".",
+   "Pez de colmillos naranjas, caption: \"varios casos de uso de rocas\" pasa a \"rocas o corales\" y \"se ha grabado\" pasa a \"se ha observado\". Son formulaciones más prudentes.",
+   "Garcita verdosa: gancho y cuerpo reescritos para ser más naturales y exactos. El pez se acerca a investigar y la garza lo ataca. En el caption, \"lo mismo\" pasa a \"algo parecido\" para la garcita estriada.",
+   "Fuente de Bernardi: la he puesto como 2012 (Coral Reefs, vol. 31), el año del volumen. Verifícala antes de publicar: no pude consultar la web durante la revisión.",
+   "Cierre: el resumen del pulpo pasa a \"Pulpo con casa portátil\" para que coincida con el nuevo texto.",
+   "Sin cambios en el resto: longitudes y formato correctos, y el número 1 mantiene su foto de 8/10 sin mostrar el señuelo, lo que no contradice el texto."
+  ]
+ },
+ "hora": "2026-12-17T20:30:00+01:00"
+}
