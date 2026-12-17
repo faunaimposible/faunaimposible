@@ -1,0 +1,18 @@
+fotos mantis: 16
+fotos cornudo: 16
+fotos bombardero: 16
+fotos cobra: 16
+fotos arquero: 16
+fotos elefante: 16
+fotos vencejo: 16
+fotos delfin: 16
+fotos murcielago: 16
+fotos flamenco: 16
+fotos cuervo: 16
+fotos cuervos: 16
+/home/runner/work/faunaimposible/faunaimposible/robot/reel.py:216: SyntaxWarning: 'str' object is not callable; perhaps you missed a comma?
+  "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1,format=yuv420p[v];"
+vídeos pulpo: 20
+vídeos camaleon: 20
+vídeos colibri: 20
+vídeos flamenco: 20
