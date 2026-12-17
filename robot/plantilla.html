@@ -46,7 +46,7 @@ h1, h2, .comun { font-family: "Fraunces"; font-weight: 900; line-height: .98; le
 
 /* Ventana: foto arriba, texto debajo sobre fondo liso */
 .slide.ventana > .foto { height: var(--vh); }
-.slide.ventana .main { justify-content: flex-start; padding-top: calc(var(--vh) - 200px); }
+.slide.ventana .main { justify-content: flex-end; padding-top: calc(var(--vh) - 200px); }   /* texto abajo, en el mismo sitio que en las fotos a sangre */
 .slide > .fondo { position: absolute; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; z-index: 0; filter: blur(38px) brightness(.42) saturate(1.2); }
 .slide.ventana.texto-abajo .main { padding-top: calc(var(--vh) - 95px); }
 .slide.ventana.con-foto::before { background: linear-gradient(to bottom, rgba(0,0,0,.38) 0, rgba(0,0,0,0) 150px, rgba(0,0,0,0) calc(var(--vh) - 220px), rgba(0,0,0,.55) var(--vh), rgba(0,0,0,.35) 100%); }
@@ -59,7 +59,7 @@ h1, h2, .comun { font-family: "Fraunces"; font-weight: 900; line-height: .98; le
 /* Portada con el texto arriba (cuando el animal está abajo, p. ej. un murciélago colgado) */
 .slide.portada.arriba .main { justify-content: flex-start; padding-top: 34px; }
 .slide.portada.arriba.con-foto::before { background:
-    linear-gradient(to bottom, rgba(0,0,0,.62) 0%, rgba(0,0,0,.35) 30%, rgba(0,0,0,0) 48%),
+    linear-gradient(to bottom, rgba(0,0,0,.72) 0%, rgba(0,0,0,.5) 34%, rgba(0,0,0,0) 54%),
     linear-gradient(to top, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 14%); }
 .portada .pie { display: flex; justify-content: space-between; align-items: center; opacity: 1; font-weight: 700; font-size: 28px; padding-top: 40px; }
 .desliza { display: flex; align-items: center; gap: 12px; }

@@ -458,7 +458,8 @@
      "num": "2/3",
      "texto": "Y es el único pájaro que vuela marcha atrás.",
      "video": "colibri:0",
-     "x": 0.3
+     "x": 0.2,
+     "inicio": 3.0
     },
     {
      "tipo": "paso",
