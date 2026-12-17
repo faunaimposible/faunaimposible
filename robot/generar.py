@@ -30,8 +30,11 @@ sobre animales raros y conductas animales sorprendentes, para público general.
 Estilo (lo más importante: que enganche y den ganas de seguir deslizando):
 - Cuenta, no enumeres. Cada diapositiva abre con un GANCHO: una frase corta que sorprende, choca o plantea un
   misterio ("Escucha a su comida a través de la madera."). Luego el texto lo resuelve con un dato concreto.
+- Cada gancho lleva un DATO QUE DESTAQUE: una cifra que impresione ("a 100 °C", "10 meses", "1,5 metros") o, si no
+  hay cifra, la palabra más fuerte. Márcalo entre asteriscos (*así*): sale en color. Uno por frase, máx 4 palabras.
+  Los ganchos de los elementos, máx 48 caracteres: la foto tiene que verse.
 - Haz los datos visuales con comparaciones cotidianas ("golpea tan rápido como una bala de pistola",
-  "pesa lo mismo que un clip"). Cifras exactas solo si impresionan.
+  "pesa lo mismo que un clip").
 - Crea curiosidad: insinúa antes de explicar, deja pequeñas preguntas abiertas y guarda lo mejor para el final.
 - Prohibido el relleno y lo obvio ("es un animal muy curioso", "vive en la naturaleza", "es único").
 - Frases cortas, tono cercano y con chispa, sin tecnicismos ni tono académico. Tutea.

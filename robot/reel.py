@@ -24,15 +24,19 @@ _sesion.headers["User-Agent"] = "FaunaImposible/1.0 (+https://github.com/faunaim
 
 # ---------------------------------------------------------------- guion
 
-GUION = """Escribes reels de 20-25 segundos para @faunaimposible (Fauna Imposible), cuenta de Instagram en español de
-España sobre animales sorprendentes, para público general. El vídeo enseña al animal y los textos aparecen encima.
+GUION = """Escribes reels de 13-15 segundos para @faunaimposible (Fauna Imposible), cuenta de Instagram en español de
+España sobre animales sorprendentes, para público general. El vídeo enseña al animal y los textos aparecen encima,
+palabra a palabra, con cortes rápidos.
 
 Reglas:
-- El GANCHO (primeros 3 segundos) decide si la gente se queda: una frase corta que choca, intriga o reta
-  ("Es un animal muy curioso" NO; "Ve colores que tú ni imaginas" SÍ). Máx 45 caracteres.
-- 4 PASOS, cada uno un dato sorprendente y verificado, contado con chispa y comparaciones cotidianas.
-  Máx 75 caracteres cada uno: se leen en 4 segundos. Guarda el más fuerte para el último.
-- CIERRE: una pregunta que invite a comentar (máx 45 caracteres) y un "cta" corto (máx 32), p. ej. "Síguenos para más rarezas".
+- El GANCHO (primeros 2 segundos) decide si la gente se queda: una frase corta que choca, intriga o reta
+  ("Es un animal muy curioso" NO; "Su corazón late 1.200 veces por minuto" SÍ). Máx 45 caracteres.
+- 3 PASOS, cada uno un dato sorprendente y verificado, contado con chispa. Máx 50 caracteres cada uno: se leen en
+  menos de 3 segundos. Guarda el más fuerte para el último.
+- CIERRE: un último dato que remate o dé la vuelta a todo ("Y aun así vive solo 1 o 2 años.", máx 55 caracteres)
+  y un "cta" corto (máx 32), p. ej. "Síguenos para más rarezas".
+- En el gancho, cada paso y el cierre, marca entre asteriscos (*así*) el dato que más destaca: una cifra o la palabra
+  más fuerte, máx 4 palabras. Sale en color.
 - Solo datos aceptados por la ciencia; si una cifra varía, la prudente. Nada de relleno.
 - Para cada paso, "busqueda": 2-4 palabras en INGLÉS para buscar un vídeo de stock que lo ilustre
   (p. ej. "octopus camouflage", "octopus close up"). El animal siempre en la búsqueda.
@@ -45,7 +49,7 @@ Respondes solo con JSON válido."""
 def guion(tema):
     return ia.pedir_json(GUION, f"""Animal del reel: {tema}
 Devuelve SOLO este JSON:
-{{"gancho": "...", "pasos": [{{"texto": "...", "busqueda": "..."}}, x4], "cierre": "...", "cta": "...",
+{{"gancho": "...", "pasos": [{{"texto": "...", "busqueda": "..."}}, x3], "cierre": "...", "cta": "...",
  "busquedas": ["...", "...", "..."], "caption": "...", "hashtags": ["#..."]}}""", max_tokens=8000, buscar=1)
 
 
@@ -135,7 +139,8 @@ def miniatura(v):
 
 
 def elegir_clips(tema, g, cands):
-    """La IA asigna un vídeo distinto a cada momento del reel."""
+    """La IA elige 2 planos por momento (cortes rápidos) y dónde está el animal en cada vídeo.
+    Devuelve, por momento, una lista de (vídeo, x) donde x es la posición horizontal del animal (0-1)."""
     momentos = [("gancho", g["gancho"])] + [(f"paso {i + 1}", p["texto"]) for i, p in enumerate(g["pasos"])] + [("cierre", g["cierre"])]
     contenido = [{"type": "text", "text": f"Reel sobre: {tema}. Estos son vídeos candidatos (fotograma de cada uno)."}]
     usados = []
@@ -148,20 +153,27 @@ def elegir_clips(tema, g, cands):
         contenido.append({"type": "text", "text": f"Vídeo {i} ({v['width']}x{v['height']}, {v['duration']} s):"})
         contenido.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(img).decode()}})
     lineas = "\n".join(f"- {m}: «{t}»" for m, t in momentos)
-    contenido.append({"type": "text", "text": f"""Asigna a cada momento el vídeo que mejor lo ilustre:
+    contenido.append({"type": "text", "text": f"""Elige 2 planos para cada momento (el reel corta cada segundo y medio):
 {lineas}
 Reglas: el animal correcto tiene que verse claro y bonito; nada de personas en primer plano, textos ni marcas de
-agua; cada vídeo solo una vez; el del gancho, el más espectacular. Si un vídeo no es del animal pedido, no lo uses.
-Responde solo con JSON: {{"asignacion": [índice para gancho, paso 1, paso 2, paso 3, paso 4, cierre]}}"""})
+agua; si un vídeo no es del animal pedido, no lo uses. Usa vídeos distintos siempre que puedas; los dos del gancho, los
+más espectaculares. El vídeo se recorta en vertical: indica en "x" dónde está el animal en horizontal
+(0 = borde izquierdo, 0.5 = centro, 1 = borde derecho).
+Responde solo con JSON: {{"planos": [[{{"video": i, "x": 0.5}}, {{"video": j, "x": 0.4}}], ... un par por momento, en orden]}}"""})
     datos = ia.pedir_json("Eres editor de vídeo de una cuenta de naturaleza. Respondes solo con JSON.", contenido,
-                          modelo=ia.ESCRITOR, max_tokens=2000)
-    asign = [i for i in datos.get("asignacion", []) if isinstance(i, int) and i in usados]
-    if len(set(asign)) < 4:
+                          modelo=ia.ESCRITOR, max_tokens=3000)
+    salida, todos = [], set()
+    for par in (datos.get("planos") or [])[:len(momentos)]:
+        buenos = [(cands[p["video"]], min(max(float(p.get("x", 0.5)), 0), 1)) for p in (par or [])
+                  if isinstance(p, dict) and p.get("video") in usados]
+        if buenos:
+            salida.append(buenos[:2])
+            todos.update(v["id"] for v, _ in buenos)
+    if len(todos) < 4 or not salida:
         raise RuntimeError(f"No hay vídeos buenos suficientes de {tema}")
-    # si faltan, se repiten los mejores para completar los 6 momentos
-    while len(asign) < len(momentos):
-        asign.append(asign[len(asign) % 3])
-    return [cands[i] for i in asign[:len(momentos)]]
+    while len(salida) < len(momentos):   # si faltan, se repiten los primeros
+        salida.append(salida[len(salida) % len(salida)])
+    return salida
 
 
 def bajar(url, destino):
@@ -232,6 +244,8 @@ def montar(capas, clips, carpeta, musica=None):
             inicio = pl.get("inicio")
             if inicio is None:
                 inicio = 0.4 if total > d_plano + 1 else 0
+            if total and inicio + d_plano > total - 0.1:   # que no se salga del vídeo
+                inicio = max(0, total - d_plano - 0.2)
             entradas += ["-ss", inicio, "-t", f"{d_plano + 0.2:.2f}", "-i", ruta]
             z0, z1 = (1.0, 1.12) if zoom_n % 2 == 0 else (1.12, 1.0)   # un plano se acerca, el siguiente se aleja
             zoom_n += 1
@@ -288,17 +302,28 @@ def crear_reel(tema, h, carpeta):
     cands = candidatos(g)
     print(f"  {len(cands)} vídeos candidatos")
     elegidos = elegir_clips(tema, g, cands)
-    clips = []
-    for i, v in enumerate(elegidos):
-        ruta = carpeta / f"_clip{i + 1}.mp4"
-        if not ruta.exists():
-            bajar(v["archivo"], ruta)
-        clips.append(ruta)
+    clips, bajados = [], {}
+    for planos in elegidos:
+        rutas = []
+        for v, _ in planos:
+            if v["id"] not in bajados:
+                bajados[v["id"]] = carpeta / f"_clip{len(bajados) + 1}.mp4"
+                bajar(v["archivo"], bajados[v["id"]])
+            rutas.append(bajados[v["id"]])
+        clips.append(rutas)
+    n = len(g["pasos"])
     capas = [{"tipo": "gancho", "texto": g["gancho"]}]
-    capas += [{"tipo": "paso", "texto": p["texto"], "num": f"{i + 1}/{len(g['pasos'])}"} for i, p in enumerate(g["pasos"])]
+    capas += [{"tipo": "paso", "texto": p["texto"], "num": f"{i + 1}/{n}"} for i, p in enumerate(g["pasos"])]
     capas += [{"tipo": "cierre", "texto": g["cierre"], "cta": g.get("cta") or "Síguenos para más rarezas"}]
-    for c, v in zip(capas, elegidos):
-        c["credito"] = f"Vídeo: {v['autor']} / {v['fuente']}"
+    vistos = {}
+    for c, planos in zip(capas, elegidos):
+        c["planos"] = []
+        for v, x in planos:
+            # si un vídeo se repite, el segundo plano empieza más adelante para que no se vea igual
+            vistos[v["id"]] = vistos.get(v["id"], -1) + 1
+            c["planos"].append({"x": x, "inicio": 0.4 + (vistos[v["id"]] % 3) * float(v.get("duration") or 0) / 3})
+        nombres = list(dict.fromkeys(v["autor"] for v, _ in planos))
+        c["credito"] = f"Vídeo: {', '.join(nombres)} / {planos[0][0]['fuente']}"
     pista = elegir_musica(set(h.get("musica", [])))
     musica = carpeta / "_musica.mp3"
     try:
@@ -310,9 +335,10 @@ def crear_reel(tema, h, carpeta):
         musica, pista = None, None
     montar(capas, clips, carpeta, musica)
     autores = []
-    for v in elegidos:
-        if f"{v['autor']} ({v['fuente']})" not in autores:
-            autores.append(f"{v['autor']} ({v['fuente']})")
+    for planos in elegidos:
+        for v, _ in planos:
+            if f"{v['autor']} ({v['fuente']})" not in autores:
+                autores.append(f"{v['autor']} ({v['fuente']})")
     tags = " ".join(t if t.startswith("#") else "#" + t for t in (g.get("hashtags") or [])[:6])
     caption = g["caption"].strip() + f"\n\nVídeos: {', '.join(autores)}"
     if pista:
@@ -321,4 +347,4 @@ def crear_reel(tema, h, carpeta):
     (carpeta / "pie.txt").write_text(caption, encoding="utf-8")
     return {"tipo": "reel", "formato": "reel", "tema": tema, "caption": caption, "video": "reel.mp4",
             "portada": "portada.jpg", "guion": g, "musica": pista,
-            "videos": [{"id": v["id"], "autor": v["autor"], "fuente": v["fuente"], "url": v["url"]} for v in elegidos]}
+            "videos": [{"id": v["id"], "autor": v["autor"], "fuente": v["fuente"], "url": v["url"]} for planos in elegidos for v, _ in planos]}
