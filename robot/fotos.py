@@ -82,6 +82,8 @@ def miniatura(c):
             buf = io.BytesIO()
             im.save(buf, "JPEG", quality=85)
             return buf.getvalue()
+        except ia.SinSaldo:
+            raise
         except Exception as e:
             ultimo = e
     raise RuntimeError(f"ninguna versión de la foto se puede abrir ({ultimo})")
@@ -132,6 +134,8 @@ def elegir(especie, candidatos, cuantas=1, ideal=""):
     for i, c in enumerate(candidatos):
         try:
             img = miniatura(c)
+        except ia.SinSaldo:
+            raise
         except Exception as e:
             print(f"    sin miniatura {c['id']}: {e}")
             continue
@@ -180,6 +184,8 @@ def descargar(c, destino):
                 continue
             im.save(destino, "JPEG", quality=92)
             return im.size
+        except ia.SinSaldo:
+            raise
         except Exception as e:
             print(f"    no se pudo bajar {url}: {e}")
     raise RuntimeError(f"No se pudo descargar la foto {c['id']}")
@@ -205,6 +211,8 @@ def encuadrar(rutas, disponibles):
     notas = {}
     try:
         datos = ia.pedir_json("Eres editor gráfico exigente. Respondes solo con JSON.", contenido, max_tokens=3000)
+    except ia.SinSaldo:
+        raise
     except Exception as e:
         print(f"  no se pudo revisar el encuadre: {e}")
         return notas

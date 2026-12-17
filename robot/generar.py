@@ -95,15 +95,16 @@ Fotos disponibles (usa estas claves exactas en "foto"/"miniatura"; cada foto sol
 Ejemplo de un carrusel aprobado de este formato (estilo y extensión a imitar; las claves de foto son otras):
 {EJEMPLOS[formato]}
 
-Comprueba en la web los datos de los que no estés seguro. Devuelve SOLO el JSON:
+Usa solo datos de los que estés seguro (luego un verificador los comprobará). Devuelve SOLO el JSON:
 {{"slides": [...], "caption": "...", "hashtags": ["#animales", ...]}}"""
-    return ia.pedir_json(ESTILO, contenido, max_tokens=16000, buscar=4)
+    return ia.pedir_json(ESTILO, contenido, max_tokens=16000)
 
 
 def revisar(formato, tema, carrusel, disponibles):
     sistema = ESTILO + "\nAhora actúas como verificador y corrector exigente."
     contenido = f"""Revisa este carrusel de Instagram sobre "{tema}".
-1. Datos falsos, exagerados o dudosos: corrígelos o quítalos (busca en la web si hace falta). Las fuentes del
+1. Datos falsos, exagerados o dudosos: corrígelos o quítalos. Busca en la web solo los 1-2 datos más dudosos
+   (tienes 2 búsquedas); lo que no puedas confirmar y no sea conocimiento asentado, quítalo. Las fuentes del
    caption deben ser reales y decir lo que se afirma.
 2. Que el texto de cada diapositiva cuadre con lo que se ve en su foto (descripciones abajo).
 3. Reglas de formato y longitudes:
@@ -118,7 +119,7 @@ Carrusel:
 {json.dumps(carrusel, ensure_ascii=False, indent=1)}
 
 Devuelve SOLO el JSON completo corregido, con la misma estructura, y añade "cambios": [lista breve de lo que has cambiado]."""
-    return ia.pedir_json(sistema, contenido, max_tokens=16000, buscar=3)
+    return ia.pedir_json(sistema, contenido, max_tokens=16000, buscar=2)
 
 
 def acortar(carrusel, numeros, formato):
@@ -191,6 +192,8 @@ def fotos_top(formato, tema, h, carpeta):
         try:
             cands = fotos.buscar(c.get("busqueda") or c["latin"], n=6, excluir=excluir)
             elegidas = fotos.elegir(f"{c['nombre']} ({c['latin']})", cands, cuantas=2, ideal=c.get("foto_ideal", ""))
+        except ia.SinSaldo:
+            raise
         except Exception as e:
             print(f"    error buscando fotos: {e}")
             continue
@@ -235,6 +238,8 @@ def buscar_otra(k, disponibles, h):
     try:
         cands = fotos.buscar(f["latin"], n=12, excluir=vistas, paginas=2)
         elegidas = fotos.elegir(f["especie"], cands, cuantas=1)
+    except ia.SinSaldo:
+        raise
     except Exception as e:
         print(f"    error buscando otra foto: {e}")
         return []
@@ -439,6 +444,8 @@ def generar_dia(fecha, forzar=False):
             tmp = COLA / f"_tmp-{prefijo}{slug(tema)}"
             try:
                 post = crear(formato, tema, h, tmp)
+            except ia.SinSaldo:
+                raise
             except Exception as e:
                 traceback.print_exc()
                 print(f"  descarto «{tema}»: {e}")
@@ -453,7 +460,7 @@ def generar_dia(fecha, forzar=False):
             h["especies"] += [{"latin": e["latin"], "fecha": fecha.isoformat()} for e in post["especies"]]
             h.setdefault("fotos", []).extend(f["openverse"] for f in post["fotos"])
             guardar_historial(h)
-            print(f"✓ listo: {destino.name}")
+            print(f"✓ listo: {destino.name} — gasto acumulado: {ia.gasto()}")
             hechos += 1
             break
         else:
@@ -479,6 +486,8 @@ def preparar_reel(fecha, h, forzar=False):
         tmp = COLA / f"_tmp-{prefijo}{slug(tema)}"
         try:
             post = crear_reel(tema, h, tmp)
+        except ia.SinSaldo:
+            raise
         except Exception as e:
             traceback.print_exc()
             print(f"  descarto el reel «{tema}»: {e}")
@@ -494,7 +503,7 @@ def preparar_reel(fecha, h, forzar=False):
         if post.get("musica"):
             h.setdefault("musica", []).append(post["musica"]["id"])
         guardar_historial(h)
-        print(f"✓ reel listo: {destino.name}")
+        print(f"✓ reel listo: {destino.name} — gasto acumulado: {ia.gasto()}")
         return 1
     raise RuntimeError(f"No he podido preparar el reel de las {REEL_HORA}")
 
@@ -514,6 +523,8 @@ def generar_prueba(formatos):
                 else:
                     post = crear(formato, tema, h, carpeta)
                 break
+            except ia.SinSaldo:
+                raise
             except Exception as e:
                 traceback.print_exc()
                 print(f"  descarto «{tema}»: {e}")
@@ -525,7 +536,7 @@ def generar_prueba(formatos):
         # en prueba no se gasta el tema, pero sí se evita repetir especies dentro de la misma tanda
         h["especies"] += [{"latin": e["latin"], "fecha": ahora().date().isoformat()} for e in post.get("especies", [])]
         h["temas"].append({"tema": tema, "formato": formato, "fecha": "prueba"})
-        print(f"✓ prueba lista: {carpeta.name}")
+        print(f"✓ prueba lista: {carpeta.name} — gasto acumulado: {ia.gasto()}")
 
 
 if __name__ == "__main__":

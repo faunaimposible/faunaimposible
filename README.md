@@ -20,3 +20,4 @@ Las fotos son de licencia libre (CC0, dominio público o CC BY) y cada publicaci
 
 - `ANTHROPIC_API_KEY`: clave de la API de Claude.
 - `IG_ACCESS_TOKEN`: código de acceso de Instagram (Meta for Developers).
+- `PIXABAY_API_KEY`: clave de Pixabay para los vídeos de los reels (lunes, miércoles y viernes a las 18:00).

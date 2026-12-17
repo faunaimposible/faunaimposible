@@ -13,6 +13,30 @@ BUSQUEDA = ["web_search_20260209", "web_search_20250305"]
 _cliente = None
 _busqueda_ok = None
 
+# precio aproximado en dólares por millón de tokens (entrada, salida) y por búsqueda web
+PRECIOS = {"sonnet": (2.0, 10.0), "haiku": (0.10, 0.50), "opus": (5.0, 25.0)}
+PRECIO_BUSQUEDA = 0.01
+GASTO = {"dolares": 0.0, "busquedas": 0, "llamadas": 0}
+
+
+class SinSaldo(RuntimeError):
+    """No queda saldo en la API: no tiene sentido reintentar."""
+
+
+def _apuntar(modelo, uso):
+    familia = next((f for f in PRECIOS if f in modelo), "sonnet")
+    ent, sal = PRECIOS[familia]
+    entrada = (uso.input_tokens or 0) + (getattr(uso, "cache_creation_input_tokens", 0) or 0) * 1.25 \
+        + (getattr(uso, "cache_read_input_tokens", 0) or 0) * 0.1
+    busquedas = getattr(getattr(uso, "server_tool_use", None), "web_search_requests", 0) or 0
+    GASTO["dolares"] += entrada * ent / 1e6 + (uso.output_tokens or 0) * sal / 1e6 + busquedas * PRECIO_BUSQUEDA
+    GASTO["busquedas"] += busquedas
+    GASTO["llamadas"] += 1
+
+
+def gasto():
+    return f"{GASTO['dolares']:.3f} $ ({GASTO['llamadas']} llamadas, {GASTO['busquedas']} búsquedas web)"
+
 
 def cliente():
     global _cliente
@@ -41,6 +65,7 @@ def llamar(sistema, contenido, modelo=ESCRITOR, max_tokens=6000, buscar=0):
                         if herramientas:
                             kw["tools"] = herramientas
                         resp = cliente().messages.create(**kw)
+                        _apuntar(modelo, resp.usage)
                         if resp.stop_reason != "pause_turn":
                             break
                         msgs = msgs + [{"role": "assistant", "content": resp.content}]
@@ -51,6 +76,8 @@ def llamar(sistema, contenido, modelo=ESCRITOR, max_tokens=6000, buscar=0):
                         print(f"  respuesta vacía (stop_reason={resp.stop_reason}, uso={resp.usage})")
                     return texto
                 except anthropic.BadRequestError as e:
+                    if "credit balance" in str(e).lower():
+                        raise SinSaldo("Se ha acabado el saldo de la API de Claude: hay que recargar en platform.claude.com") from e
                     if version and version != versiones[-1]:
                         print(f"  búsqueda {version} no disponible ({e}); pruebo otra versión")
                         continue

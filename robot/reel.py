@@ -1,4 +1,4 @@
-"""Crea un reel vertical (1080x1920, ~23 s) con vídeos libres de Pexels, textos con gancho y música de Mixkit."""
+"""Crea un reel vertical (1080x1920, ~23 s) con vídeos libres de Pixabay (o Pexels), textos con gancho y música de Mixkit."""
 import base64
 import io
 import json
@@ -46,10 +46,13 @@ def guion(tema):
     return ia.pedir_json(GUION, f"""Animal del reel: {tema}
 Devuelve SOLO este JSON:
 {{"gancho": "...", "pasos": [{{"texto": "...", "busqueda": "..."}}, x4], "cierre": "...", "cta": "...",
- "busquedas": ["...", "...", "..."], "caption": "...", "hashtags": ["#..."]}}""", max_tokens=8000, buscar=3)
+ "busquedas": ["...", "...", "..."], "caption": "...", "hashtags": ["#..."]}}""", max_tokens=8000, buscar=1)
 
 
 # ---------------------------------------------------------------- vídeos
+
+PIXABAY = "https://pixabay.com/api/videos/"
+
 
 def pexels(consulta, orientacion=None, n=15):
     params = {"query": consulta, "per_page": n, "size": "medium"}
@@ -57,16 +60,49 @@ def pexels(consulta, orientacion=None, n=15):
         params["orientation"] = orientacion
     r = _sesion.get(PEXELS, params=params, headers={"Authorization": os.environ["PEXELS_API_KEY"]}, timeout=60)
     r.raise_for_status()
-    return r.json().get("videos", [])
+    salida = []
+    for v in r.json().get("videos", []):
+        f = archivo_pexels(v)
+        if f:
+            salida.append({"id": f"pexels-{v['id']}", "width": f["width"], "height": f["height"], "duration": v.get("duration", 0),
+                           "image": v["image"], "autor": v["user"]["name"], "fuente": "Pexels", "url": v["url"], "archivo": f["link"]})
+    return salida
 
 
-def archivo_bueno(v):
+def archivo_pexels(v):
     """El MP4 más ligero que siga siendo nítido en vertical."""
     mp4 = [f for f in v.get("video_files", []) if f.get("file_type") == "video/mp4" and f.get("width") and f.get("height")]
     validos = [f for f in mp4 if (f["height"] >= 1700 if f["height"] > f["width"] else f["height"] >= 1080)]
-    if not validos:
-        return None
-    return min(validos, key=lambda f: f["width"] * f["height"])
+    return min(validos, key=lambda f: f["width"] * f["height"]) if validos else None
+
+
+def pixabay(consulta, orientacion=None, n=20):
+    if orientacion:  # Pixabay no filtra por orientación: una sola búsqueda basta
+        return []
+    r = _sesion.get(PIXABAY, params={"key": os.environ["PIXABAY_API_KEY"], "q": consulta, "per_page": n,
+                                    "safesearch": "true", "video_type": "film"}, timeout=60)
+    r.raise_for_status()
+    salida = []
+    for v in r.json().get("hits", []):
+        tamanos = [t for t in (v.get("videos") or {}).values() if t.get("url") and t.get("height")]
+        validos = [t for t in tamanos if (t["height"] >= 1700 if t["height"] > t["width"] else t["height"] >= 1080)]
+        if not validos:
+            continue
+        f = min(validos, key=lambda t: t["width"] * t["height"])
+        imagen = next((t.get("thumbnail") for t in tamanos if t.get("thumbnail")), None) \
+            or (f"https://i.vimeocdn.com/video/{v['picture_id']}_640x360.jpg" if v.get("picture_id") else None)
+        if not imagen:
+            continue
+        salida.append({"id": f"pixabay-{v['id']}", "width": f["width"], "height": f["height"], "duration": v.get("duration", 0),
+                       "image": imagen, "autor": v.get("user", "Pixabay"), "fuente": "Pixabay", "url": v.get("pageURL"),
+                       "archivo": f["url"]})
+    return salida
+
+
+def buscar_videos(consulta, orientacion=None):
+    if os.environ.get("PIXABAY_API_KEY"):
+        return pixabay(consulta, orientacion)
+    return pexels(consulta, orientacion, n=10)
 
 
 def candidatos(g):
@@ -75,13 +111,15 @@ def candidatos(g):
     for q in consultas:
         for orient in ("portrait", None):
             try:
-                for v in pexels(q, orient, n=10):
-                    if v["id"] in vistos or v.get("duration", 0) < 5 or not archivo_bueno(v):
+                for v in buscar_videos(q, orient):
+                    if v["id"] in vistos or v.get("duration", 0) < 5:
                         continue
                     vistos.add(v["id"])
                     lista.append(v)
+            except ia.SinSaldo:
+                raise
             except Exception as e:
-                print(f"    Pexels falló con «{q}»: {e}")
+                print(f"    la búsqueda de vídeos falló con «{q}»: {e}")
     return lista
 
 
@@ -219,31 +257,33 @@ def crear_reel(tema, h, carpeta):
     for i, v in enumerate(elegidos):
         ruta = carpeta / f"_clip{i + 1}.mp4"
         if not ruta.exists():
-            bajar(archivo_bueno(v)["link"], ruta)
+            bajar(v["archivo"], ruta)
         clips.append(ruta)
     capas = [{"tipo": "gancho", "texto": g["gancho"]}]
     capas += [{"tipo": "paso", "texto": p["texto"], "num": f"{i + 1}/{len(g['pasos'])}"} for i, p in enumerate(g["pasos"])]
     capas += [{"tipo": "cierre", "texto": g["cierre"], "cta": g.get("cta") or "Síguenos para más rarezas"}]
     for c, v in zip(capas, elegidos):
-        c["credito"] = f"Vídeo: {v['user']['name']} / Pexels"
+        c["credito"] = f"Vídeo: {v['autor']} / {v['fuente']}"
     pista = elegir_musica(set(h.get("musica", [])))
     musica = carpeta / "_musica.mp3"
     try:
         bajar(pista["mp3"], musica)
+    except ia.SinSaldo:
+        raise
     except Exception as e:
         print(f"  sin música ({e})")
         musica, pista = None, None
     montar(capas, clips, carpeta, musica)
     autores = []
     for v in elegidos:
-        if v["user"]["name"] not in autores:
-            autores.append(v["user"]["name"])
+        if f"{v['autor']} ({v['fuente']})" not in autores:
+            autores.append(f"{v['autor']} ({v['fuente']})")
     tags = " ".join(t if t.startswith("#") else "#" + t for t in (g.get("hashtags") or [])[:6])
-    caption = g["caption"].strip() + f"\n\nVídeos: {', '.join(autores)} (Pexels)"
+    caption = g["caption"].strip() + f"\n\nVídeos: {', '.join(autores)}"
     if pista:
         caption += f"\nMúsica: «{pista['titulo']}», {pista['artista']} (Mixkit)"
     caption += f"\n\n{tags}" if tags else ""
     (carpeta / "pie.txt").write_text(caption, encoding="utf-8")
     return {"tipo": "reel", "formato": "reel", "tema": tema, "caption": caption, "video": "reel.mp4",
             "portada": "portada.jpg", "guion": g, "musica": pista,
-            "videos": [{"id": v["id"], "autor": v["user"]["name"], "url": v["url"]} for v in elegidos]}
+            "videos": [{"id": v["id"], "autor": v["autor"], "fuente": v["fuente"], "url": v["url"]} for v in elegidos]}
