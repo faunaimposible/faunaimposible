@@ -27,10 +27,10 @@ body { background: #666; font-family: "Figtree", sans-serif; }
 .slide.con-foto::before { content: ""; position: absolute; inset: 0; z-index: 1;
   background:
     linear-gradient(to bottom, rgba(0,0,0,.38) 0%, rgba(0,0,0,0) 11%),
-    linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.72) 22%, rgba(0,0,0,.25) 40%, rgba(0,0,0,0) 50%); }
+    linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.62) 18%, rgba(0,0,0,.18) 34%, rgba(0,0,0,0) 42%); }
 .slide.portada.con-foto::before { background:
     linear-gradient(to bottom, rgba(0,0,0,.38) 0%, rgba(0,0,0,0) 11%),
-    linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.6) 22%, rgba(0,0,0,.15) 40%, rgba(0,0,0,0) 50%); }
+    linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.55) 20%, rgba(0,0,0,0) 40%); }
 .top, .main, .pie { position: relative; z-index: 2; }
 .top { display: flex; justify-content: space-between; align-items: baseline; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
 .marca { font-family: "Fraunces"; font-weight: 900; font-size: 32px; letter-spacing: -.01em; }
@@ -53,13 +53,13 @@ h1, h2, .comun { font-family: "Fraunces"; font-weight: 900; line-height: .98; le
 .slide.ventana > .foto { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent); }
 
 /* Portada */
-.portada h1 { font-size: calc(100px * var(--k)); line-height: 1.17; max-width: 940px; margin-left: -16px; }
-.portada h1 span { background: var(--coral); padding: 0 16px; border-radius: 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.portada .sub { font-weight: 700; font-size: calc(38px * var(--k)); line-height: 1.22; margin-top: calc(28px * var(--k)); max-width: 860px; text-shadow: 0 2px 18px rgba(0,0,0,.5); }
+.portada h1 { font-size: calc(92px * var(--k)); line-height: 1.0; max-width: 920px; text-shadow: 0 3px 28px rgba(0,0,0,.55); }
+.portada .sub { font-weight: 700; font-size: calc(34px * var(--k)); line-height: 1.22; margin-top: calc(20px * var(--k)); max-width: 860px; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+em { font-style: normal; color: var(--coral); }
 /* Portada con el texto arriba (cuando el animal está abajo, p. ej. un murciélago colgado) */
 .slide.portada.arriba .main { justify-content: flex-start; padding-top: 34px; }
 .slide.portada.arriba.con-foto::before { background:
-    linear-gradient(to bottom, rgba(0,0,0,.72) 0%, rgba(0,0,0,.5) 34%, rgba(0,0,0,0) 54%),
+    linear-gradient(to bottom, rgba(0,0,0,.7) 0%, rgba(0,0,0,.4) 26%, rgba(0,0,0,0) 42%),
     linear-gradient(to top, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 14%); }
 .portada .pie { display: flex; justify-content: space-between; align-items: center; opacity: 1; font-weight: 700; font-size: 28px; padding-top: 40px; }
 .desliza { display: flex; align-items: center; gap: 12px; }
@@ -67,14 +67,15 @@ h1, h2, .comun { font-family: "Fraunces"; font-weight: 900; line-height: .98; le
 
 /* Elemento numerado del top */
 .cabecera { display: flex; align-items: flex-end; gap: calc(26px * var(--k)); }
-.num { font-family: "Fraunces"; font-weight: 900; font-size: calc(120px * var(--k)); line-height: .74; color: var(--coral); }
-.item .comun { font-size: calc(52px * var(--k)); }
-.item .latin { font-size: calc(26px * var(--k)); }
-.item .gancho { font-family: "Fraunces"; font-weight: 900; font-size: calc(68px * var(--k)); line-height: 1.02; letter-spacing: -.015em; margin-top: calc(30px * var(--k)); text-shadow: 0 2px 20px rgba(0,0,0,.35); }
+.etq { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; text-shadow: 0 2px 14px rgba(0,0,0,.5); }
+.etq .num { font-family: "Fraunces"; font-weight: 900; font-size: calc(64px * var(--k)); line-height: .8; color: var(--coral); }
+.etq .comun { font-size: calc(38px * var(--k)); line-height: 1; }
+.etq .latin { font-size: calc(24px * var(--k)); margin: 0; }
+.item .gancho { font-family: "Fraunces"; font-weight: 900; font-size: calc(62px * var(--k)); line-height: 1.02; letter-spacing: -.015em; margin-top: calc(16px * var(--k)); text-shadow: 0 2px 22px rgba(0,0,0,.45); }
 .item .gancho::before { display: none; }
-.item .cuerpo { font-size: calc(34px * var(--k)); margin-top: calc(18px * var(--k)); }
-.foto-texto h2 { font-family: "Fraunces"; font-size: calc(70px * var(--k)); line-height: 1.02; text-shadow: 0 2px 20px rgba(0,0,0,.35); }
-.foto-texto h2::before { content: ""; display: block; width: 72px; height: 6px; background: var(--coral); margin-bottom: calc(22px * var(--k)); }
+.item .cuerpo { font-size: calc(31px * var(--k)); margin-top: calc(12px * var(--k)); text-shadow: 0 1px 12px rgba(0,0,0,.5); }
+.foto-texto h2 { font-family: "Fraunces"; font-size: calc(64px * var(--k)); line-height: 1.02; text-shadow: 0 2px 22px rgba(0,0,0,.45); }
+.foto-texto .cuerpo { font-size: calc(31px * var(--k)); margin-top: calc(12px * var(--k)); text-shadow: 0 1px 12px rgba(0,0,0,.5); }
 
 /* Dato grande sobre fondo liso */
 .dato .main { justify-content: center; }
@@ -103,6 +104,8 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 const chevron = `<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M9 4 L18 13 L9 22" fill="none" stroke="#fff" stroke-width="4"/></svg>`;
 const marcador = `<svg width="46" height="58" viewBox="0 0 46 58" aria-hidden="true"><path d="M4 4 H42 V54 L23 40 L4 54 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/></svg>`;
 
+// *texto* → dato resaltado en color (sin cajas)
+const resalta = s => esc(s).replace(/\*(.+?)\*/g, "<em>$1</em>");
 function foco(sl) { return sl.foco ? ` data-foco="${esc(sl.foco.join(","))}"` : ""; }
 function foto(sl) {
   return sl.foto ? `<img class="foto" src="${esc(sl.foto)}"${foco(sl)} style="object-position:${esc(sl.pos || "50% 50%")}" alt="">` : "";
@@ -113,17 +116,17 @@ function slideHTML(sl, i, n) {
   const top = `<div class="top"><div class="marca">${MARCA}</div><div class="cuenta">${i ? `${i + 1}/${n}` : ""}</div></div>`;
   switch (sl.tipo) {
     case "portada":
-      return `${foto(sl)}${top}<div class="main"><h1><span>${esc(sl.titulo)}</span></h1><p class="sub">${esc(sl.sub)}</p></div>
+      return `${foto(sl)}${top}<div class="main"><h1>${resalta(sl.titulo)}</h1><p class="sub">${esc(sl.sub)}</p></div>
         <div class="pie"><span>${esc(sl.credito || "")}</span><span class="desliza">Desliza <b>${chevron}</b></span></div>`;
     case "item":
-      return `${foto(sl)}${top}<div class="main"><div class="cabecera"><div class="num">${esc(sl.num)}</div>
-        <div><div class="comun">${esc(sl.nombre)}</div><div class="latin">${esc(sl.latin)}</div></div></div>
-        ${sl.gancho ? `<p class="gancho">${esc(sl.gancho)}</p>` : ""}<p class="cuerpo">${esc(sl.cuerpo)}</p></div>${credito(sl)}`;
+      return `${foto(sl)}${top}<div class="main"><div class="etq"><span class="num">${esc(sl.num)}</span>
+        <span class="comun">${esc(sl.nombre)}</span><span class="latin">${esc(sl.latin)}</span></div>
+        ${sl.gancho ? `<p class="gancho">${resalta(sl.gancho)}</p>` : ""}<p class="cuerpo">${resalta(sl.cuerpo)}</p></div>${credito(sl)}`;
     case "foto":
-      return `${foto(sl)}${top}<div class="main"><h2>${esc(sl.titulo)}</h2><p class="cuerpo">${esc(sl.cuerpo)}</p></div>${credito(sl)}`;
+      return `${foto(sl)}${top}<div class="main"><h2>${resalta(sl.titulo)}</h2><p class="cuerpo">${resalta(sl.cuerpo)}</p></div>${credito(sl)}`;
     case "dato":
       return `${sl.miniatura ? `<img class="miniatura" src="${esc(sl.miniatura)}"${sl.foco_mini ? ` data-foco="${esc(sl.foco_mini.join(","))}"` : ""} style="object-position:${esc(sl.pos || "50% 50%")}" alt="">` : ""}${top}
-        <div class="main"><div class="cifra">${esc(sl.cifra)}</div><div class="etiqueta">${esc(sl.etiqueta)}</div><p class="cuerpo">${esc(sl.cuerpo)}</p></div>${credito(sl)}`;
+        <div class="main"><div class="cifra">${esc(sl.cifra)}</div><div class="etiqueta">${resalta(sl.etiqueta)}</div><p class="cuerpo">${resalta(sl.cuerpo)}</p></div>${credito(sl)}`;
     case "cierre":
       return `${top}<div class="main"><h2>${esc(sl.titulo)}</h2>${sl.items ? `<ul>${sl.items.map(t => `<li><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join("")}</ul>` : ""}
         <div class="cta">${marcador}<span>${esc(sl.cta)}</span></div></div><div class="pie">Sigue a @faunaimposible para más animales que no parecen de este planeta</div>`;
@@ -139,7 +142,7 @@ function desborda(el) {
     const primero = m.firstElementChild.getBoundingClientRect().top - el.getBoundingClientRect().top;
     if (primero < +el.dataset.vh - 170) return true;
   }
-  for (const t of el.querySelectorAll("h1,h2,.comun,.cuerpo,.gancho,.sub,li span,.etiqueta,.cifra")) if (t.scrollWidth > t.clientWidth + 1) return true;
+  for (const t of el.querySelectorAll("h1,h2,.etq,.cuerpo,.gancho,.sub,li span,.etiqueta,.cifra")) if (t.scrollWidth > t.clientWidth + 1) return true;
   return false;
 }
 

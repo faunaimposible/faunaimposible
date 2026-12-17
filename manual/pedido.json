@@ -1,49 +1,665 @@
 {
  "paso": "montar",
- "carruseles": [],
- "reels": [
+ "carruseles": [
   {
-   "id": "ejemplo-reel-3-colibri",
-   "tema": "Colibrí",
-   "musica": 523,
-   "musica_desde": 4,
-   "capas": [
+   "id": "ejemplo-1-disparan",
+   "formato": "top5",
+   "tema": "5 animales que disparan",
+   "slides": [
     {
-     "tipo": "gancho",
-     "texto": "Su corazón late 1.200 veces por minuto.",
-     "video": "colibri:1",
-     "x": 0.45,
-     "dur": 2.7
+     "tipo": "portada",
+     "foto": "mantis:2",
+     "foco": [
+      58,
+      40
+     ],
+     "titulo": "Ninguno tiene pistola. *Todos disparan.*",
+     "sub": "5 animales con armas de verdad. El número 1 te va a sorprender."
     },
     {
-     "tipo": "paso",
-     "num": "1/3",
-     "texto": "Bate las alas hasta 80 veces por segundo.",
-     "video": "colibri:5",
-     "x": 0.5
+     "tipo": "item",
+     "num": "5",
+     "nombre": "Pez arquero",
+     "latin": "Toxotes jaculatrix",
+     "foto": "arquero:12",
+     "foco": [
+      22,
+      45
+     ],
+     "gancho": "Tumba insectos a *2 metros* de un escupitajo.",
+     "cuerpo": "Dispara agua desde el río y corrige cómo el agua le desvía la vista al apuntar."
     },
     {
-     "tipo": "paso",
-     "num": "2/3",
-     "texto": "Y es el único pájaro que vuela marcha atrás.",
-     "video": "colibri:0",
-     "x": 0.42,
-     "inicio": 3.0
+     "tipo": "item",
+     "num": "4",
+     "nombre": "Cobra escupidora",
+     "latin": "Naja nigricollis",
+     "foto": "cobra:0",
+     "foco": [
+      79,
+      22
+     ],
+     "gancho": "Te escupe veneno a los ojos desde *2 metros*.",
+     "cuerpo": "Y se adelanta a cómo vas a mover la cabeza para no fallar. Puede dejar ciego."
     },
     {
-     "tipo": "paso",
-     "num": "3/3",
-     "texto": "Tiene que comer cada 10 o 15 minutos.",
-     "video": "colibri:7",
-     "x": 0.75
+     "tipo": "item",
+     "num": "3",
+     "nombre": "Escarabajo bombardero",
+     "latin": "Brachinus",
+     "foto": "bombardero:8",
+     "foco": [
+      75,
+      48
+     ],
+     "gancho": "Dispara un chorro a *100 °C* por el trasero.",
+     "cuerpo": "Dos sustancias explotan dentro de su cuerpo, en ráfagas de *500 por segundo*."
+    },
+    {
+     "tipo": "item",
+     "num": "2",
+     "nombre": "Lagarto cornudo",
+     "latin": "Phrynosoma cornutum",
+     "foto": "cornudo:7",
+     "foco": [
+      40,
+      32
+     ],
+     "gancho": "Lanza sangre por los ojos a *1,5 metros*.",
+     "cuerpo": "Sabe tan mal que coyotes y perros lo sueltan al momento."
+    },
+    {
+     "tipo": "item",
+     "num": "1",
+     "nombre": "Gamba mantis",
+     "latin": "Odontodactylus scyllarus",
+     "foto": "mantis:0",
+     "foco": [
+      45,
+      22
+     ],
+     "gancho": "Su puñetazo acelera a *10.000 veces la gravedad*.",
+     "cuerpo": "Golpea a *80 km/h* en 3 milésimas de segundo. Ha llegado a romper el cristal de un acuario."
     },
     {
      "tipo": "cierre",
-     "texto": "De noche casi se apaga: su corazón baja a 40 latidos.",
-     "cta": "Síguenos para más rarezas",
-     "video": "colibri:8",
-     "x": 0.45,
-     "dur": 3.2
+     "titulo": "¿Con cuál no te cruzarías?",
+     "items": [
+      [
+       "5",
+       "Pez arquero: agua a 2 m"
+      ],
+      [
+       "4",
+       "Cobra: veneno a los ojos"
+      ],
+      [
+       "3",
+       "Escarabajo: chorro a 100 °C"
+      ],
+      [
+       "2",
+       "Lagarto: sangre a 1,5 m"
+      ],
+      [
+       "1",
+       "Gamba mantis: 10.000 g"
+      ]
+     ],
+     "cta": "Mándaselo a quien dice que los bichos no dan miedo"
+    }
+   ],
+   "caption": "Ninguno tiene pistola, pero todos disparan. 🎯\n\n5 · Pez arquero: los jóvenes aprenden a apuntar mirando a otros peces del grupo.\n4 · Cobra escupidora: no escupe al azar. Investigadores alemanes vieron que sigue y se adelanta al movimiento de la cabeza de su objetivo.\n3 · Escarabajo bombardero: la reacción es tan violenta que sale en ráfagas de cientos de pulsos por segundo.\n2 · Lagarto cornudo: su sangre lleva compuestos de las hormigas que come. A perros y coyotes les sabe fatal.\n1 · Gamba mantis: en 1998, una gamba mantis apodada Tyson rompió el cristal de su acuario en Inglaterra.\n\n¿Cuál te parece más bestia? Te leemos 👇\n\nFuentes: National Geographic; Patek et al. (2004), Nature; Sherbrooke y Mason (2005), The Southwestern Naturalist."
+  },
+  {
+   "id": "ejemplo-2-dormir",
+   "formato": "conductas",
+   "tema": "5 formas de dormir imposibles",
+   "slides": [
+    {
+     "tipo": "portada",
+     "foto": "murcielago:8",
+     "foco": [
+      50,
+      90
+     ],
+     "texto_arriba": true,
+     "titulo": "Tú necesitas una cama. *Ellos, no.*",
+     "sub": "5 formas de dormir que parecen imposibles. El número 1 te va a sorprender."
+    },
+    {
+     "tipo": "item",
+     "num": "5",
+     "nombre": "Flamenco",
+     "latin": "Phoenicopterus ruber",
+     "foto": "flamenco:4",
+     "foco": [
+      65,
+      30
+     ],
+     "gancho": "Duerme sobre una pata *casi sin usar músculos*.",
+     "cuerpo": "Su cuerpo se bloquea solo. En un estudio, hasta un flamenco muerto se sostenía así."
+    },
+    {
+     "tipo": "item",
+     "num": "4",
+     "nombre": "Zorro volador",
+     "latin": "Pteropus lylei",
+     "foto": "murcielago:2",
+     "foco": [
+      65,
+      58
+     ],
+     "gancho": "Duerme colgado *casi sin gastar energía*.",
+     "cuerpo": "Sus tendones se cierran solos con el peso del cuerpo. Para soltarse, sí tiene que hacer fuerza."
+    },
+    {
+     "tipo": "item",
+     "num": "3",
+     "nombre": "Delfín mular",
+     "latin": "Tursiops truncatus",
+     "foto": "delfin:9",
+     "foco": [
+      72,
+      30
+     ],
+     "gancho": "Duerme con *medio cerebro* despierto.",
+     "cuerpo": "Una mitad descansa; la otra vigila y le recuerda subir a respirar. Por eso duerme con un ojo abierto."
+    },
+    {
+     "tipo": "item",
+     "num": "2",
+     "nombre": "Vencejo común",
+     "latin": "Apus apus",
+     "foto": "vencejo:0",
+     "foco": [
+      50,
+      52
+     ],
+     "gancho": "Pasa *10 meses* volando sin posarse.",
+     "cuerpo": "Come y bebe en el aire, y los científicos creen que también duerme planeando."
+    },
+    {
+     "tipo": "item",
+     "num": "1",
+     "nombre": "Elefante marino del norte",
+     "latin": "Mirounga angustirostris",
+     "foto": "elefante:4",
+     "foco": [
+      50,
+      55
+     ],
+     "gancho": "Duerme *cayendo en espiral* al fondo del mar.",
+     "cuerpo": "Se queda dormido bocabajo en plena inmersión y baja girando como una hoja. En el mar duerme solo *2 horas* al día."
+    },
+    {
+     "tipo": "cierre",
+     "titulo": "¿Cuál te cambiarías por una noche?",
+     "items": [
+      [
+       "5",
+       "Flamenco: a la pata coja"
+      ],
+      [
+       "4",
+       "Zorro volador: colgado"
+      ],
+      [
+       "3",
+       "Delfín: medio cerebro"
+      ],
+      [
+       "2",
+       "Vencejo: 10 meses volando"
+      ],
+      [
+       "1",
+       "Elefante marino: cayendo al fondo"
+      ]
+     ],
+     "cta": "Mándaselo a quien no puede dormir sin su almohada"
+    }
+   ],
+   "caption": "Tú necesitas cama, almohada y 8 horas. Ellos no. 😴\n\n5 · Flamenco: cuando se duerme sobre una pata, se balancea todavía menos que despierto.\n4 · Zorro volador: colgar boca abajo le permite despegar con solo dejarse caer.\n3 · Delfín: va cambiando de mitad, así descansa todo el cerebro sin dejar de nadar.\n2 · Vencejo: un estudio sueco les puso registradores y algunos pasaron 10 meses sin tocar tierra.\n1 · Elefante marino: en la playa duerme más de 10 horas al día. En el mar, unas 2, casi el récord entre mamíferos.\n\n¿Cuál te parece más raro? 👇\n\nFuentes: Kendall-Bar et al. (2023), Science; Hedenström et al. (2016), Current Biology; Chang y Ting (2017), Biology Letters."
+  },
+  {
+   "id": "ejemplo-3-cuervo",
+   "formato": "afondo",
+   "tema": "Cuervo: el rencor de 17 años",
+   "slides": [
+    {
+     "tipo": "portada",
+     "foto": "cuervo:6",
+     "foco": [
+      83,
+      58
+     ],
+     "texto_arriba": true,
+     "titulo": "Este pájaro puede guardarte rencor *17 años*.",
+     "sub": "Y lo peor: se lo cuenta a los demás."
+    },
+    {
+     "tipo": "foto",
+     "foto": "cuervo:8",
+     "foco": [
+      55,
+      45
+     ],
+     "titulo": "En *2006*, un científico se puso una máscara de ogro.",
+     "cuerpo": "John Marzluff capturó 7 cuervos en la Universidad de Washington, les puso una anilla y los soltó sin hacerles daño."
+    },
+    {
+     "tipo": "foto",
+     "foto": "cuervos:2",
+     "foco": [
+      70,
+      32
+     ],
+     "titulo": "Los cuervos *no lo olvidaron*.",
+     "cuerpo": "Desde entonces, quien paseara con esa máscara era perseguido a gritos. Daba igual quién la llevara."
+    },
+    {
+     "tipo": "dato",
+     "miniatura": "cuervo:14",
+     "foco_mini": [
+      45,
+      40
+     ],
+     "cifra": "47",
+     "etiqueta": "de 53 cuervos le gritaron en un solo paseo",
+     "cuerpo": "Y casi ninguno había sido capturado. *Lo aprendieron de otros cuervos*, y las crías, de sus padres."
+    },
+    {
+     "tipo": "foto",
+     "foto": "cuervo:3",
+     "foco": [
+      40,
+      25
+     ],
+     "titulo": "Se avisan entre ellos *a más de 1 km*.",
+     "cuerpo": "El rencor llegó a cuervos que nunca vieron la captura, lejos del campus."
+    },
+    {
+     "tipo": "dato",
+     "miniatura": "cuervo:0",
+     "foco_mini": [
+      30,
+      30
+     ],
+     "cifra": "17",
+     "etiqueta": "años gritándole a la máscara",
+     "cuerpo": "En septiembre de 2023, por fin, ningún cuervo le gritó. Muchos de los primeros ya habrían muerto de viejos."
+    },
+    {
+     "tipo": "foto",
+     "foto": "cuervos:4",
+     "foco": [
+      50,
+      40
+     ],
+     "titulo": "Y hacen algo parecido a *un funeral*.",
+     "cuerpo": "Cuando uno encuentra un cuervo muerto, llama a otros y se reúnen a su alrededor. Así aprenden qué deben evitar."
+    },
+    {
+     "tipo": "cierre",
+     "titulo": "Mejor no enfadar a un cuervo",
+     "items": [
+      [
+       "7",
+       "cuervos capturados en 2006"
+      ],
+      [
+       "47",
+       "de 53 le gritaron en un paseo"
+      ],
+      [
+       "17",
+       "años de rencor"
+      ]
+     ],
+     "cta": "Mándaselo a quien espanta a los cuervos de su barrio"
+    }
+   ],
+   "caption": "Este pájaro puede guardarte rencor 17 años. 🐦‍⬛\n\nEn 2006, el biólogo John Marzluff y su equipo capturaron 7 cuervos en el campus de la Universidad de Washington llevando una máscara de ogro. Los anillaron y los soltaron sanos.\n\nA partir de ahí, cualquiera que llevara esa máscara era recibido a gritos. Las máscaras de control apenas recibían atención, y la máscara funcionaba igual la llevara quien la llevara.\n\nLo más sorprendente: la mayoría de cuervos que gritaban nunca habían sido capturados. Lo aprendieron de otros, y las crías, de sus padres.\n\nEl rencor duró unos 17 años. En septiembre de 2023, por primera vez, ningún cuervo le gritó.\n\nDato extra: los cuervos tienen en la parte «pensante» del cerebro tantas neuronas como algunos monos con cerebros mucho más grandes.\n\nFuentes: Marzluff et al. (2010), Animal Behaviour; Cornell et al. (2012), Proceedings of the Royal Society B; Swift y Marzluff (2015), Animal Behaviour; Universidad de Washington (2024)."
+  }
+ ],
+ "reels": [
+  {
+   "id": "ejemplo-reel-1-pulpo",
+   "tema": "Pulpo",
+   "musica": 161,
+   "musica_desde": 8,
+   "capas": [
+    {
+     "tipo": "gancho",
+     "texto": "El pulpo tiene *3 corazones*.",
+     "videos": [
+      "pulpo:2",
+      "pulpo:6"
+     ],
+     "planos": [
+      {
+       "x": 0.55,
+       "inicio": 0.3
+      },
+      {
+       "x": 0.5,
+       "inicio": 1.0
+      }
+     ],
+     "dur": 2.6
+    },
+    {
+     "tipo": "paso",
+     "texto": "Uno *se para* cuando nada. Por eso prefiere caminar.",
+     "videos": [
+      "pulpo:0",
+      "pulpo:1"
+     ],
+     "planos": [
+      {
+       "x": 0.35,
+       "inicio": 2.8
+      },
+      {
+       "x": 0.4,
+       "inicio": 12
+      }
+     ],
+     "dur": 2.9,
+     "num": "1/3"
+    },
+    {
+     "tipo": "paso",
+     "texto": "Su sangre es *azul*: lleva cobre, no hierro.",
+     "videos": [
+      "pulpo:9",
+      "pulpo:9"
+     ],
+     "planos": [
+      {
+       "x": 0.45,
+       "inicio": 4.4
+      },
+      {
+       "x": 0.55,
+       "inicio": 11
+      }
+     ],
+     "dur": 2.8,
+     "num": "2/3"
+    },
+    {
+     "tipo": "paso",
+     "texto": "*2 de cada 3* neuronas están en sus brazos.",
+     "videos": [
+      "pulpo:7",
+      "pulpo:2"
+     ],
+     "planos": [
+      {
+       "x": 0.5,
+       "inicio": 2.4
+      },
+      {
+       "x": 0.55,
+       "inicio": 5.5
+      }
+     ],
+     "dur": 2.8,
+     "num": "3/3"
+    },
+    {
+     "tipo": "cierre",
+     "texto": "Y aun así vive solo *1 o 2 años*.",
+     "videos": [
+      "pulpo:1",
+      "pulpo:1"
+     ],
+     "planos": [
+      {
+       "x": 0.45,
+       "inicio": 30
+      },
+      {
+       "x": 0.55,
+       "inicio": 48
+      }
+     ],
+     "dur": 2.8,
+     "cta": "Síguenos para más rarezas"
+    }
+   ],
+   "caption": "El pulpo tiene 3 corazones, sangre azul y brazos que casi piensan solos. 🐙\n\nDos corazones bombean la sangre por las branquias y el tercero, por el resto del cuerpo. Ese tercero se detiene cuando nada, y por eso nadar le agota.\n\nSu sangre lleva hemocianina, una proteína con cobre que se vuelve azul con el oxígeno.\n\nTiene unos 500 millones de neuronas y dos tercios están repartidas por los brazos.\n\nY la mayoría de pulpos vive solo 1 o 2 años.\n\n¿Cuál de estos datos no sabías? 👇",
+   "hashtags": [
+    "#pulpo",
+    "#animales",
+    "#curiosidades",
+    "#datoscuriosos",
+    "#naturaleza",
+    "#faunaimposible"
+   ]
+  },
+  {
+   "id": "ejemplo-reel-2-camaleon",
+   "tema": "Camaleón",
+   "musica": 853,
+   "musica_desde": 2,
+   "capas": [
+    {
+     "tipo": "gancho",
+     "texto": "El camaleón *no cambia de color* para esconderse.",
+     "videos": [
+      "camaleon:1",
+      "camaleon:7"
+     ],
+     "planos": [
+      {
+       "x": 0.4,
+       "inicio": 0.3
+      },
+      {
+       "x": 0.45,
+       "inicio": 3
+      }
+     ],
+     "dur": 2.8
+    },
+    {
+     "tipo": "paso",
+     "texto": "Lo hace para *hablar* con otros camaleones.",
+     "videos": [
+      "camaleon:4",
+      "camaleon:8"
+     ],
+     "planos": [
+      {
+       "x": 0.45,
+       "inicio": 2
+      },
+      {
+       "x": 0.6,
+       "inicio": 6
+      }
+     ],
+     "dur": 2.8,
+     "num": "1/3"
+    },
+    {
+     "tipo": "paso",
+     "texto": "Y para *calentarse* o *enfriarse*.",
+     "videos": [
+      "camaleon:11",
+      "camaleon:3"
+     ],
+     "planos": [
+      {
+       "x": 0.62,
+       "inicio": 1
+      },
+      {
+       "x": 0.45,
+       "inicio": 5
+      }
+     ],
+     "dur": 2.6,
+     "num": "2/3"
+    },
+    {
+     "tipo": "paso",
+     "texto": "Mueve cada ojo por su lado y ve *casi 360°*.",
+     "videos": [
+      "camaleon:0",
+      "camaleon:0"
+     ],
+     "planos": [
+      {
+       "x": 0.45,
+       "inicio": 3
+      },
+      {
+       "x": 0.45,
+       "inicio": 15
+      }
+     ],
+     "dur": 2.8,
+     "num": "3/3"
+    },
+    {
+     "tipo": "cierre",
+     "texto": "Su lengua va de 0 a *100 km/h* en una centésima de segundo.",
+     "videos": [
+      "camaleon:12",
+      "camaleon:1"
+     ],
+     "planos": [
+      {
+       "x": 0.6,
+       "inicio": 2
+      },
+      {
+       "x": 0.4,
+       "inicio": 3.5
+      }
+     ],
+     "dur": 3.2,
+     "cta": "Síguenos para más rarezas"
+    }
+   ],
+   "caption": "El camaleón no cambia de color para camuflarse. Al menos, no sobre todo. 🦎\n\nSus colores de siempre ya le sirven para esconderse. Los cambios rápidos los usa para comunicarse: impresionar a una pareja, plantar cara a un rival o mostrar estrés. También se oscurece para absorber más calor.\n\nLo consigue moviendo diminutos cristales bajo la piel, que reflejan la luz de otra manera.\n\nY su lengua es una catapulta: en un estudio de la Universidad Brown, un camaleón diminuto la lanzó con una aceleración 264 veces mayor que la gravedad.\n\n¿Lo sabías? 👇",
+   "hashtags": [
+    "#camaleon",
+    "#animales",
+    "#curiosidades",
+    "#datoscuriosos",
+    "#naturaleza",
+    "#faunaimposible"
+   ]
+  },
+  {
+   "id": "ejemplo-reel-3-colibri",
+   "tema": "Colibrí",
+   "musica": 90,
+   "musica_desde": 6,
+   "capas": [
+    {
+     "tipo": "gancho",
+     "texto": "Su corazón late *1.200 veces* por minuto.",
+     "videos": [
+      "colibri:1",
+      "colibri:4"
+     ],
+     "planos": [
+      {
+       "x": 0.45,
+       "inicio": 0.3
+      },
+      {
+       "x": 0.5,
+       "inicio": 2
+      }
+     ],
+     "dur": 2.6
+    },
+    {
+     "tipo": "paso",
+     "texto": "Bate las alas *80 veces* por segundo.",
+     "videos": [
+      "colibri:5",
+      "colibri:12"
+     ],
+     "planos": [
+      {
+       "x": 0.5,
+       "inicio": 0.4
+      },
+      {
+       "x": 0.5,
+       "inicio": 1
+      }
+     ],
+     "dur": 2.6,
+     "num": "1/3"
+    },
+    {
+     "tipo": "paso",
+     "texto": "Es el único pájaro que vuela *marcha atrás*.",
+     "videos": [
+      "colibri:0",
+      "colibri:5"
+     ],
+     "planos": [
+      {
+       "x": 0.42,
+       "inicio": 3.0
+      },
+      {
+       "x": 0.5,
+       "inicio": 8
+      }
+     ],
+     "dur": 2.8,
+     "num": "2/3"
+    },
+    {
+     "tipo": "paso",
+     "texto": "Tiene que comer cada *10-15 minutos*.",
+     "videos": [
+      "colibri:7",
+      "colibri:14"
+     ],
+     "planos": [
+      {
+       "x": 0.75,
+       "inicio": 2
+      },
+      {
+       "x": 0.35,
+       "inicio": 10
+      }
+     ],
+     "dur": 2.6,
+     "num": "3/3"
+    },
+    {
+     "tipo": "cierre",
+     "texto": "De noche casi se apaga: su corazón baja a *40 latidos*.",
+     "videos": [
+      "colibri:8",
+      "colibri:11"
+     ],
+     "planos": [
+      {
+       "x": 0.45,
+       "inicio": 2
+      },
+      {
+       "x": 0.5,
+       "inicio": 6
+      }
+     ],
+     "dur": 3.2,
+     "cta": "Síguenos para más rarezas"
     }
    ],
    "caption": "Su corazón late 1.200 veces por minuto. Y de noche, casi se para. 🐦\n\nVolar quieto en el aire gasta tanta energía que tiene que comer cada 10 o 15 minutos, todo el día.\n\nPara no morir de hambre por la noche entra en letargo: baja la temperatura del cuerpo y el corazón cae hasta unas 40 pulsaciones. En los Andes, un colibrí llegó a enfriarse hasta 3 °C.\n\nAl amanecer tirita para calentarse y vuelve a la carga.\n\n¿Cuál te ha sorprendido más? 👇",

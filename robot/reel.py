@@ -17,7 +17,7 @@ from .comun import ROBOT, leer
 
 PEXELS = "https://api.pexels.com/v1/videos/search"
 MUSICA = leer(ROBOT / "musica.json")
-DURACIONES = {"gancho": 2.4, "paso": 2.9, "cierre": 2.6}   # ritmo rápido: reels de 12-15 s retienen más
+DURACIONES = {"gancho": 2.4, "paso": 2.8, "cierre": 2.8}   # ritmo rápido: reels de 12-15 s retienen más
 _sesion = requests.Session()
 _sesion.headers["User-Agent"] = "FaunaImposible/1.0 (+https://github.com/faunaimposible/faunaimposible)"
 
@@ -175,25 +175,27 @@ def bajar(url, destino):
 # ---------------------------------------------------------------- montaje
 
 def capas_png(capas, carpeta):
+    """Pinta los textos como PNG transparentes. Devuelve, por cada capa, la lista de estados
+    (el texto aparece palabra a palabra; el gancho, entero desde el primer fotograma)."""
     html = ((ROBOT / "reel.html").read_text(encoding="utf-8")
             .replace("{{FONTS}}", (ROBOT / "fuentes").as_uri())
             .replace("{{DATA}}", json.dumps({"capas": capas}, ensure_ascii=False)))
     tmp = carpeta / "_capas.html"
     tmp.write_text(html, encoding="utf-8")
-    rutas = []
+    por_capa = [[] for _ in capas]
     with sync_playwright() as p:
         opciones = {"executable_path": os.environ["CHROME_PATH"]} if os.environ.get("CHROME_PATH") else {}
         nav = p.chromium.launch(**opciones)
         pag = nav.new_page(viewport={"width": 1080, "height": 1920})
         pag.goto(tmp.as_uri())
         pag.wait_for_selector("body[data-listo='1']", timeout=60000)
-        for i in range(len(capas)):
-            ruta = carpeta / f"_capa{i + 1}.png"
-            pag.locator(f"#c{i + 1}").screenshot(path=str(ruta), omit_background=True)
-            rutas.append(ruta)
+        for j, e in enumerate(pag.evaluate("window.ESTADOS")):
+            ruta = carpeta / f"_capa{e['capa'] + 1}-{e['visibles']:02d}.png"
+            pag.locator(f"#e{j}").screenshot(path=str(ruta), omit_background=True)
+            por_capa[e["capa"]].append(ruta)
         nav.close()
     tmp.unlink()
-    return rutas
+    return por_capa
 
 
 def ffmpeg(*args):
@@ -202,22 +204,52 @@ def ffmpeg(*args):
         raise RuntimeError(f"ffmpeg falló: {r.stderr[-800:]}")
 
 
+def _plano(n, x, z0, z1, frames):
+    """Encuadre vertical con un zoom lento (se amplía antes para que el zoom no tiemble)."""
+    return (f"[{n}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*{x}:(ih-1920)/2,"
+            f"setsar=1,fps=30,scale=2160:3840:flags=bilinear,"
+            f"zoompan=z='{z0}+({z1 - z0:.3f})*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,"
+            f"setsar=1,format=yuv420p")
+
+
 def montar(capas, clips, carpeta, musica=None):
+    """capas: textos (gancho, pasos, cierre). clips: por cada capa, un vídeo o una lista de vídeos (planos).
+    Cada capa puede llevar "planos": [{"x": 0-1, "inicio": s}, ...] con el encuadre de cada vídeo."""
     carpeta = pathlib.Path(carpeta).resolve()
-    pngs = capas_png(capas, carpeta)
-    tramos = []
-    for i, (capa, clip, png) in enumerate(zip(capas, clips, pngs)):
+    estados = capas_png(capas, carpeta)
+    tramos, zoom_n = [], 0
+    for i, (capa, clip, pngs) in enumerate(zip(capas, clips, estados)):
         dur = capa.get("dur") or DURACIONES[capa["tipo"]]
-        total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(clip)],
-                                     capture_output=True, text=True).stdout.strip() or 0)
-        inicio = capa.get("inicio", 0.4 if total > dur + 1 else 0)
+        rutas = list(clip) if isinstance(clip, (list, tuple)) else [clip]
+        planos = capa.get("planos") or [{"x": capa.get("x", 0.5), "inicio": capa.get("inicio")}]
+        planos = (planos * len(rutas))[:len(rutas)]
+        d_plano = dur / len(rutas)
+        frames = round(d_plano * 30)
+        entradas, filtros = [], []
+        for n, (ruta, pl) in enumerate(zip(rutas, planos)):
+            total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(ruta)],
+                                         capture_output=True, text=True).stdout.strip() or 0)
+            inicio = pl.get("inicio")
+            if inicio is None:
+                inicio = 0.4 if total > d_plano + 1 else 0
+            entradas += ["-ss", inicio, "-t", f"{d_plano + 0.2:.2f}", "-i", ruta]
+            z0, z1 = (1.0, 1.12) if zoom_n % 2 == 0 else (1.12, 1.0)   # un plano se acerca, el siguiente se aleja
+            zoom_n += 1
+            filtros.append(_plano(n, pl.get("x", 0.5), z0, z1, frames) + f",trim=end_frame={frames},setpts=PTS-STARTPTS[p{n}]")
+        filtros.append("".join(f"[p{n}]" for n in range(len(rutas))) + f"concat=n={len(rutas)}:v=1:a=0[f0]")
+        # el texto: un estado por palabra que aparece
+        k = len(pngs)
+        paso = min(0.2, 0.55 * dur / max(k, 1))
+        tiempos = [0.0] if capa["tipo"] == "gancho" else [0.06 + j * paso for j in range(k)]
+        base = len(rutas)
+        for j, png in enumerate(pngs):
+            entradas += ["-loop", "1", "-t", f"{dur:.2f}", "-i", png]
+            hasta = f"*lt(t,{tiempos[j + 1]:.3f})" if j + 1 < k else ""
+            filtros.append(f"[{base + j}:v]format=rgba[o{j}];[f{j}][o{j}]overlay=0:0:enable='gte(t,{tiempos[j]:.3f}){hasta}'[f{j + 1}]")
+        filtros.append(f"[f{k}]format=yuv420p[s]")
         tramo = carpeta / f"_tramo{i + 1}.mp4"
-        ffmpeg("-ss", inicio, "-t", dur, "-i", clip, "-loop", "1", "-t", dur, "-i", png, "-filter_complex",
-               f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-1080)*{capa.get('x', 0.5)}:(ih-1920)/2,"
-               "fps=30,setsar=1,format=yuv420p[v];" +   # x: dónde cortar en horizontal (0 izquierda, 1 derecha)
-               ("[1:v]format=rgba[o];" if i == 0 else "[1:v]format=rgba,fade=in:st=0:d=0.3:alpha=1[o];") +   # el gancho se ve desde el primer fotograma
-               "[v][o]overlay=0:0:shortest=1,format=yuv420p[s]",
-               "-map", "[s]", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30", tramo)
+        ffmpeg(*entradas, "-filter_complex", ";".join(filtros), "-map", "[s]", "-an", "-t", f"{dur:.2f}",
+               "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30", tramo)
         tramos.append(tramo)
     lista = carpeta / "_lista.txt"
     lista.write_text("".join(f"file '{t.name}'\n" for t in tramos))

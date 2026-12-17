@@ -6,49 +6,73 @@
 @font-face { font-family: "Figtree"; font-weight: 600; src: url("{{FONTS}}/figtree-latin-600-normal.woff2"); }
 @font-face { font-family: "Figtree"; font-weight: 700; src: url("{{FONTS}}/figtree-latin-700-normal.woff2"); }
 @font-face { font-family: "Figtree"; font-weight: 800; src: url("{{FONTS}}/figtree-latin-800-normal.woff2"); }
-:root { --abisal: #0E2F4F; --coral: #FF6F59; }
+:root { --coral: #FF6F59; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: transparent; }
 body { font-family: "Figtree"; color: #fff; }
-/* Capa transparente que va encima del vídeo (1080x1920) */
+/* Capa transparente que va encima del vídeo (1080x1920). Sin cajas: el vídeo manda. */
 .capa { width: 1080px; height: 1920px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
 .capa::before { content: ""; position: absolute; inset: 0; z-index: 0;
-  background: linear-gradient(to bottom, rgba(0,0,0,.42) 0%, rgba(0,0,0,0) 10%),
-              linear-gradient(to top, rgba(0,0,0,.82) 0%, rgba(0,0,0,.55) 22%, rgba(0,0,0,0) 42%); }
+  background: linear-gradient(to bottom, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 9%),
+              linear-gradient(to top, rgba(0,0,0,.6) 0%, rgba(0,0,0,.3) 26%, rgba(0,0,0,0) 40%); }
 .capa > * { position: relative; z-index: 1; }
-.marca { padding: 96px 72px 0; font-family: "Fraunces"; font-weight: 900; font-size: 38px; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
+.marca { padding: 96px 72px 0; font-family: "Fraunces"; font-weight: 900; font-size: 36px; text-shadow: 0 2px 12px rgba(0,0,0,.45); }
 /* zona segura: Instagram tapa la parte de abajo y la derecha con botones */
-.texto { margin-top: auto; padding: 0 160px 330px 72px; }
-.barra { width: 84px; height: 8px; background: var(--coral); margin-bottom: 30px; }
-.texto.gancho { margin: auto 0; padding: 0 90px 140px 72px; }
-.gancho h1 { font-family: "Fraunces"; font-weight: 900; font-size: 108px; line-height: 1.16; letter-spacing: -.01em; }
-.gancho h1 span { background: var(--coral); color: #fff; padding: 0 18px; -webkit-box-decoration-break: clone; box-decoration-break: clone; border-radius: 8px; }
-.gancho .barra { display: none; }
-.texto.paso { margin-top: auto; padding-bottom: 420px; }
-.paso p { font-family: "Fraunces"; font-weight: 900; font-size: 80px; line-height: 1.04; text-shadow: 0 4px 28px rgba(0,0,0,.55); }
-.paso .num { font-family: "Figtree"; font-weight: 800; font-size: 34px; color: var(--coral); margin-bottom: 18px; letter-spacing: .02em; }
-.cierre h2 { font-family: "Fraunces"; font-weight: 900; font-size: 84px; line-height: 1.02; }
-.cierre .cta { display: inline-block; margin-top: 40px; background: var(--coral); color: #fff; font-weight: 800; font-size: 40px; padding: 22px 32px; border-radius: 10px; }
-.credito { position: absolute; left: 72px; bottom: 250px; font-size: 24px; font-weight: 600; opacity: .7; z-index: 1; }
+.texto { margin-top: auto; padding: 0 150px 420px 72px; }
+h1, p, h2 { font-family: "Fraunces"; font-weight: 900; letter-spacing: -.01em;
+  text-shadow: 0 3px 3px rgba(0,0,0,.35), 0 4px 30px rgba(0,0,0,.55); -webkit-text-stroke: 1.5px rgba(0,0,0,.25); paint-order: stroke fill; }
+em { font-style: normal; color: var(--coral); }
+.oculta { visibility: hidden; }
+.texto.gancho { margin: auto 0; padding: 0 110px 120px 72px; }
+.gancho h1 { font-size: 104px; line-height: 1.02; }
+.paso p { font-size: 82px; line-height: 1.04; }
+.num { font-family: "Figtree"; font-weight: 800; font-size: 32px; color: #fff; opacity: .8; margin-bottom: 14px; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+.cierre h2 { font-size: 82px; line-height: 1.04; }
+.cierre .cta { margin-top: 30px; font-family: "Figtree"; font-weight: 800; font-size: 36px; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+.cierre .cta::before { content: "→ "; color: var(--coral); }
+.credito { position: absolute; left: 72px; bottom: 250px; font-size: 24px; font-weight: 600; opacity: .7; z-index: 1; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
 </style></head>
 <body>
 <div id="capas"></div>
 <script>
 const DATA = {{DATA}};
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
-document.getElementById("capas").innerHTML = DATA.capas.map((c, i) => {
+// Palabras del texto; *así* marca el dato que va en color. "visibles" = cuántas se ven (el resto ocupa su sitio, invisible)
+function palabras(texto, visibles) {
+  const trozos = String(texto).split(/(\*[^*]+\*)/).filter(Boolean);
+  let n = 0, html = [];
+  for (const t of trozos) {
+    const em = t.startsWith("*") && t.endsWith("*");
+    for (const w of (em ? t.slice(1, -1) : t).split(/\s+/).filter(Boolean)) {
+      const cls = n++ >= visibles ? ' class="oculta"' : "";
+      html.push(em ? `<em${cls}>${esc(w)}</em>` : `<span${cls}>${esc(w)}</span>`);
+    }
+  }
+  return html.join(" ");
+}
+const cuenta = texto => String(texto).replace(/\*/g, "").split(/\s+/).filter(Boolean).length;
+// Cada capa se pinta en varios estados: el texto aparece palabra a palabra (el gancho, entero desde el primer fotograma)
+const estados = [];
+DATA.capas.forEach((c, i) => {
+  const total = cuenta(c.texto);
+  const pasos = c.tipo === "gancho" ? [total] : Array.from({ length: total }, (_, k) => k + 1);
+  pasos.forEach(v => estados.push({ capa: i, visibles: v, total }));
+});
+document.getElementById("capas").innerHTML = estados.map((e, j) => {
+  const c = DATA.capas[e.capa];
   let cuerpo = "";
-  if (c.tipo === "gancho") cuerpo = `<div class="texto gancho"><h1><span>${esc(c.texto)}</span></h1></div>`;
-  if (c.tipo === "paso") cuerpo = `<div class="texto paso">${c.num ? `<div class="num">${esc(c.num)}</div>` : ""}<p>${esc(c.texto)}</p></div>`;
-  if (c.tipo === "cierre") cuerpo = `<div class="texto cierre"><h2>${esc(c.texto)}</h2><div class="cta">${esc(c.cta || "Síguenos para más")}</div></div>`;
-  return `<div class="capa" id="c${i + 1}"><div class="marca">Fauna Imposible</div>${cuerpo}
+  if (c.tipo === "gancho") cuerpo = `<div class="texto gancho"><h1>${palabras(c.texto, e.visibles)}</h1></div>`;
+  if (c.tipo === "paso") cuerpo = `<div class="texto paso">${c.num ? `<div class="num">${esc(c.num)}</div>` : ""}<p>${palabras(c.texto, e.visibles)}</p></div>`;
+  if (c.tipo === "cierre") cuerpo = `<div class="texto cierre"><h2>${palabras(c.texto, e.visibles)}</h2><div class="cta"${e.visibles < e.total ? ' style="visibility:hidden"' : ""}>${esc(c.cta || "Síguenos para más")}</div></div>`;
+  return `<div class="capa" id="e${j}" data-capa="${e.capa}" data-visibles="${e.visibles}"><div class="marca">Fauna Imposible</div>${cuerpo}
     ${c.credito ? `<div class="credito">${esc(c.credito)}</div>` : ""}</div>`;
 }).join("");
+window.ESTADOS = estados;
 // si un texto no cabe, se reduce un poco
 document.fonts.ready.then(() => {
   document.querySelectorAll(".texto").forEach(t => {
     const el = t.querySelector("h1,h2,p"); let tam = parseFloat(getComputedStyle(el).fontSize);
-    while (t.getBoundingClientRect().top < 420 && tam > 44) { tam -= 4; el.style.fontSize = tam + "px"; }
+    while (t.getBoundingClientRect().top - t.closest(".capa").getBoundingClientRect().top < 420 && tam > 44) { tam -= 4; el.style.fontSize = tam + "px"; }
   });
   document.body.dataset.listo = "1";
 });

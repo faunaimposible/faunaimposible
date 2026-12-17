@@ -156,16 +156,23 @@ def montar(pedido):
         carpeta = (SALIDA / r["id"]).resolve()
         shutil.rmtree(carpeta, ignore_errors=True)
         carpeta.mkdir(parents=True)
-        clips, autores = [], []
+        clips, autores, bajados = [], [], {}
         for i, capa in enumerate(r["capas"]):
-            clave, indice = capa.pop("video").rsplit(":", 1)
-            v = resumen["videos"][clave][int(indice)]
-            ruta = carpeta / f"_clip{i + 1}.mp4"
-            reel.bajar(v["archivo"], ruta)
-            clips.append(ruta)
-            capa["credito"] = f"Vídeo: {v['autor']} / {v['fuente']}"
-            if f"{v['autor']} ({v['fuente']})" not in autores:
-                autores.append(f"{v['autor']} ({v['fuente']})")
+            refs = capa.pop("videos", None) or [capa.pop("video")]
+            rutas, nombres = [], []
+            for ref in refs:
+                clave, indice = ref.rsplit(":", 1)
+                v = resumen["videos"][clave][int(indice)]
+                if ref not in bajados:
+                    bajados[ref] = carpeta / f"_clip{len(bajados) + 1}.mp4"
+                    reel.bajar(v["archivo"], bajados[ref])
+                rutas.append(bajados[ref])
+                if v["autor"] not in nombres:
+                    nombres.append(v["autor"])
+                if f"{v['autor']} ({v['fuente']})" not in autores:
+                    autores.append(f"{v['autor']} ({v['fuente']})")
+            clips.append(rutas)
+            capa["credito"] = f"Vídeo: {', '.join(nombres)} / Pixabay"
         pista = next((p for p in musica if p["id"] == r.get("musica")), None) or random.choice(musica)
         mp3 = carpeta / "_musica.mp3"
         try:
