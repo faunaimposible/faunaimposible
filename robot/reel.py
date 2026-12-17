@@ -253,7 +253,7 @@ def montar(capas, clips, carpeta, musica=None):
         filtros.append("".join(f"[p{n}]" for n in range(len(rutas))) + f"concat=n={len(rutas)}:v=1:a=0[f0]")
         # el texto: un estado por palabra que aparece
         k = len(pngs)
-        paso = min(0.2, 0.55 * dur / max(k, 1))
+        paso = min(0.15, 0.45 * dur / max(k, 1))
         tiempos = [0.0] if capa["tipo"] == "gancho" else [0.06 + j * paso for j in range(k)]
         base = len(rutas)
         for j, png in enumerate(pngs):
