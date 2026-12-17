@@ -24,6 +24,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get install -y -qq ffmpeg > /dev/null
       - name: Comprobar Instagram
         continue-on-error: true
         env:
@@ -33,6 +34,7 @@ jobs:
       - name: Crear carruseles de prueba
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: python -m robot.generar --prueba $(cat prueba/pedir.txt) 2>&1 | tee prueba/registro.txt; exit ${PIPESTATUS[0]}
       - name: Guardar
         if: always()

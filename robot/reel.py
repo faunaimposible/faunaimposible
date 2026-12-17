@@ -1,0 +1,249 @@
+"""Crea un reel vertical (1080x1920, ~23 s) con vídeos libres de Pexels, textos con gancho y música de Mixkit."""
+import base64
+import io
+import json
+import os
+import pathlib
+import random
+import shutil
+import subprocess
+
+import requests
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+from . import ia
+from .comun import ROBOT, leer
+
+PEXELS = "https://api.pexels.com/v1/videos/search"
+MUSICA = leer(ROBOT / "musica.json")
+DURACIONES = {"gancho": 3.2, "paso": 4.0, "cierre": 3.6}
+_sesion = requests.Session()
+_sesion.headers["User-Agent"] = "FaunaImposible/1.0 (+https://github.com/faunaimposible/faunaimposible)"
+
+
+# ---------------------------------------------------------------- guion
+
+GUION = """Escribes reels de 20-25 segundos para @faunaimposible (Fauna Imposible), cuenta de Instagram en español de
+España sobre animales sorprendentes, para público general. El vídeo enseña al animal y los textos aparecen encima.
+
+Reglas:
+- El GANCHO (primeros 3 segundos) decide si la gente se queda: una frase corta que choca, intriga o reta
+  ("Es un animal muy curioso" NO; "Ve colores que tú ni imaginas" SÍ). Máx 45 caracteres.
+- 4 PASOS, cada uno un dato sorprendente y verificado, contado con chispa y comparaciones cotidianas.
+  Máx 75 caracteres cada uno: se leen en 4 segundos. Guarda el más fuerte para el último.
+- CIERRE: una pregunta que invite a comentar (máx 45 caracteres) y un "cta" corto (máx 32), p. ej. "Síguenos para más rarezas".
+- Solo datos aceptados por la ciencia; si una cifra varía, la prudente. Nada de relleno.
+- Para cada paso, "busqueda": 2-4 palabras en INGLÉS para buscar un vídeo de stock que lo ilustre
+  (p. ej. "octopus camouflage", "octopus close up"). El animal siempre en la búsqueda.
+- "busquedas": 3 búsquedas generales en inglés del animal para tener más vídeos.
+- Caption para Instagram: primera línea con gancho, luego los datos con algo más de detalle, una pregunta y
+  "Fuentes: ..." con 2-3 fuentes reales. Máx 1200 caracteres, sin hashtags (van en "hashtags", 4-6, sin tildes).
+Respondes solo con JSON válido."""
+
+
+def guion(tema):
+    return ia.pedir_json(GUION, f"""Animal del reel: {tema}
+Devuelve SOLO este JSON:
+{{"gancho": "...", "pasos": [{{"texto": "...", "busqueda": "..."}}, x4], "cierre": "...", "cta": "...",
+ "busquedas": ["...", "...", "..."], "caption": "...", "hashtags": ["#..."]}}""", max_tokens=8000, buscar=3)
+
+
+# ---------------------------------------------------------------- vídeos
+
+def pexels(consulta, orientacion=None, n=15):
+    params = {"query": consulta, "per_page": n, "size": "medium"}
+    if orientacion:
+        params["orientation"] = orientacion
+    r = _sesion.get(PEXELS, params=params, headers={"Authorization": os.environ["PEXELS_API_KEY"]}, timeout=60)
+    r.raise_for_status()
+    return r.json().get("videos", [])
+
+
+def archivo_bueno(v):
+    """El MP4 más ligero que siga siendo nítido en vertical."""
+    mp4 = [f for f in v.get("video_files", []) if f.get("file_type") == "video/mp4" and f.get("width") and f.get("height")]
+    validos = [f for f in mp4 if (f["height"] >= 1700 if f["height"] > f["width"] else f["height"] >= 1080)]
+    if not validos:
+        return None
+    return min(validos, key=lambda f: f["width"] * f["height"])
+
+
+def candidatos(g):
+    vistos, lista = set(), []
+    consultas = [p["busqueda"] for p in g["pasos"]] + g.get("busquedas", [])
+    for q in consultas:
+        for orient in ("portrait", None):
+            try:
+                for v in pexels(q, orient, n=10):
+                    if v["id"] in vistos or v.get("duration", 0) < 5 or not archivo_bueno(v):
+                        continue
+                    vistos.add(v["id"])
+                    lista.append(v)
+            except Exception as e:
+                print(f"    Pexels falló con «{q}»: {e}")
+    return lista
+
+
+def miniatura(v):
+    r = _sesion.get(v["image"], timeout=60)
+    r.raise_for_status()
+    im = Image.open(io.BytesIO(r.content)).convert("RGB")
+    im.thumbnail((480, 480))
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=80)
+    return buf.getvalue()
+
+
+def elegir_clips(tema, g, cands):
+    """La IA asigna un vídeo distinto a cada momento del reel."""
+    momentos = [("gancho", g["gancho"])] + [(f"paso {i + 1}", p["texto"]) for i, p in enumerate(g["pasos"])] + [("cierre", g["cierre"])]
+    contenido = [{"type": "text", "text": f"Reel sobre: {tema}. Estos son vídeos candidatos (fotograma de cada uno)."}]
+    usados = []
+    for i, v in enumerate(cands[:20]):
+        try:
+            img = miniatura(v)
+        except Exception:
+            continue
+        usados.append(i)
+        contenido.append({"type": "text", "text": f"Vídeo {i} ({v['width']}x{v['height']}, {v['duration']} s):"})
+        contenido.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(img).decode()}})
+    lineas = "\n".join(f"- {m}: «{t}»" for m, t in momentos)
+    contenido.append({"type": "text", "text": f"""Asigna a cada momento el vídeo que mejor lo ilustre:
+{lineas}
+Reglas: el animal correcto tiene que verse claro y bonito; nada de personas en primer plano, textos ni marcas de
+agua; cada vídeo solo una vez; el del gancho, el más espectacular. Si un vídeo no es del animal pedido, no lo uses.
+Responde solo con JSON: {{"asignacion": [índice para gancho, paso 1, paso 2, paso 3, paso 4, cierre]}}"""})
+    datos = ia.pedir_json("Eres editor de vídeo de una cuenta de naturaleza. Respondes solo con JSON.", contenido,
+                          modelo=ia.ESCRITOR, max_tokens=2000)
+    asign = [i for i in datos.get("asignacion", []) if isinstance(i, int) and i in usados]
+    if len(set(asign)) < 4:
+        raise RuntimeError(f"No hay vídeos buenos suficientes de {tema}")
+    # si faltan, se repiten los mejores para completar los 6 momentos
+    while len(asign) < len(momentos):
+        asign.append(asign[len(asign) % 3])
+    return [cands[i] for i in asign[:len(momentos)]]
+
+
+def bajar(url, destino):
+    with _sesion.get(url, stream=True, timeout=120) as r:
+        r.raise_for_status()
+        with open(destino, "wb") as f:
+            for trozo in r.iter_content(1 << 20):
+                f.write(trozo)
+
+
+# ---------------------------------------------------------------- montaje
+
+def capas_png(capas, carpeta):
+    html = ((ROBOT / "reel.html").read_text(encoding="utf-8")
+            .replace("{{FONTS}}", (ROBOT / "fuentes").as_uri())
+            .replace("{{DATA}}", json.dumps({"capas": capas}, ensure_ascii=False)))
+    tmp = carpeta / "_capas.html"
+    tmp.write_text(html, encoding="utf-8")
+    rutas = []
+    with sync_playwright() as p:
+        opciones = {"executable_path": os.environ["CHROME_PATH"]} if os.environ.get("CHROME_PATH") else {}
+        nav = p.chromium.launch(**opciones)
+        pag = nav.new_page(viewport={"width": 1080, "height": 1920})
+        pag.goto(tmp.as_uri())
+        pag.wait_for_selector("body[data-listo='1']", timeout=60000)
+        for i in range(len(capas)):
+            ruta = carpeta / f"_capa{i + 1}.png"
+            pag.locator(f"#c{i + 1}").screenshot(path=str(ruta), omit_background=True)
+            rutas.append(ruta)
+        nav.close()
+    tmp.unlink()
+    return rutas
+
+
+def ffmpeg(*args):
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *map(str, args)], capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(f"ffmpeg falló: {r.stderr[-800:]}")
+
+
+def montar(capas, clips, carpeta, musica=None):
+    carpeta = pathlib.Path(carpeta).resolve()
+    pngs = capas_png(capas, carpeta)
+    tramos = []
+    for i, (capa, clip, png) in enumerate(zip(capas, clips, pngs)):
+        dur = DURACIONES[capa["tipo"]]
+        total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(clip)],
+                                     capture_output=True, text=True).stdout.strip() or 0)
+        inicio = 0.4 if total > dur + 1 else 0
+        tramo = carpeta / f"_tramo{i + 1}.mp4"
+        ffmpeg("-ss", inicio, "-t", dur, "-i", clip, "-loop", "1", "-t", dur, "-i", png, "-filter_complex",
+               "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1,format=yuv420p[v];"
+               "[1:v]format=rgba,fade=in:st=0:d=0.35:alpha=1[o];[v][o]overlay=0:0:shortest=1,format=yuv420p[s]",
+               "-map", "[s]", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30", tramo)
+        tramos.append(tramo)
+    lista = carpeta / "_lista.txt"
+    lista.write_text("".join(f"file '{t.name}'\n" for t in tramos))
+    mudo = carpeta / "_mudo.mp4"
+    ffmpeg("-f", "concat", "-safe", "0", "-i", lista, "-c", "copy", mudo)
+    total = sum(DURACIONES[c["tipo"]] for c in capas)
+    salida = carpeta / "reel.mp4"
+    video = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-maxrate", "7M", "-bufsize", "14M",
+             "-pix_fmt", "yuv420p", "-profile:v", "high"]
+    if musica:
+        ffmpeg("-i", mudo, "-i", musica, "-filter_complex",
+               f"[1:a]atrim=0:{total},asetpts=PTS-STARTPTS,afade=t=in:d=0.5,afade=t=out:st={total - 1.8:.2f}:d=1.8,volume=0.9[a]",
+               "-map", "0:v", "-map", "[a]", *video, "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+               "-t", total, "-movflags", "+faststart", salida)
+    else:
+        ffmpeg("-i", mudo, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a", *video,
+               "-c:a", "aac", "-b:a", "128k", "-t", total, "-movflags", "+faststart", salida)
+    # portada: un fotograma del gancho con su texto
+    ffmpeg("-ss", 1.2, "-i", tramos[0], "-frames:v", "1", "-q:v", "3", carpeta / "portada.jpg")
+    for f in carpeta.glob("_*"):
+        f.unlink()
+    return salida
+
+
+def elegir_musica(usadas):
+    pistas = [p for p in MUSICA["pistas"] if p["id"] not in usadas] or MUSICA["pistas"]
+    return random.choice(pistas)
+
+
+# ---------------------------------------------------------------- todo junto
+
+def crear_reel(tema, h, carpeta):
+    carpeta.mkdir(parents=True, exist_ok=True)
+    print(f"→ reel: {tema}")
+    g = guion(tema)
+    cands = candidatos(g)
+    print(f"  {len(cands)} vídeos candidatos")
+    elegidos = elegir_clips(tema, g, cands)
+    clips = []
+    for i, v in enumerate(elegidos):
+        ruta = carpeta / f"_clip{i + 1}.mp4"
+        if not ruta.exists():
+            bajar(archivo_bueno(v)["link"], ruta)
+        clips.append(ruta)
+    capas = [{"tipo": "gancho", "texto": g["gancho"]}]
+    capas += [{"tipo": "paso", "texto": p["texto"], "num": f"{i + 1}/{len(g['pasos'])}"} for i, p in enumerate(g["pasos"])]
+    capas += [{"tipo": "cierre", "texto": g["cierre"], "cta": g.get("cta") or "Síguenos para más rarezas"}]
+    for c, v in zip(capas, elegidos):
+        c["credito"] = f"Vídeo: {v['user']['name']} / Pexels"
+    pista = elegir_musica(set(h.get("musica", [])))
+    musica = carpeta / "_musica.mp3"
+    try:
+        bajar(pista["mp3"], musica)
+    except Exception as e:
+        print(f"  sin música ({e})")
+        musica, pista = None, None
+    montar(capas, clips, carpeta, musica)
+    autores = []
+    for v in elegidos:
+        if v["user"]["name"] not in autores:
+            autores.append(v["user"]["name"])
+    tags = " ".join(t if t.startswith("#") else "#" + t for t in (g.get("hashtags") or [])[:6])
+    caption = g["caption"].strip() + f"\n\nVídeos: {', '.join(autores)} (Pexels)"
+    if pista:
+        caption += f"\nMúsica: «{pista['titulo']}», {pista['artista']} (Mixkit)"
+    caption += f"\n\n{tags}" if tags else ""
+    (carpeta / "pie.txt").write_text(caption, encoding="utf-8")
+    return {"tipo": "reel", "formato": "reel", "tema": tema, "caption": caption, "video": "reel.mp4",
+            "portada": "portada.jpg", "guion": g, "musica": pista,
+            "videos": [{"id": v["id"], "autor": v["user"]["name"], "url": v["url"]} for v in elegidos]}

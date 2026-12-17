@@ -15,8 +15,8 @@ import traceback
 import unicodedata
 
 from . import fotos, ia
-from .comun import (COLA, HORAS, MADRID, PRUEBA, PUBLICADAS, ROBOT, ahora, escribir, formato_de,
-                    guardar_historial, historial, leer)
+from .comun import (COLA, HORAS, MADRID, PRUEBA, PUBLICADAS, REEL_DIAS, REEL_HORA, ROBOT, ahora, escribir,
+                    formato_de, guardar_historial, historial, leer)
 from .render import render
 
 TEMAS = leer(ROBOT / "temas.json")
@@ -458,7 +458,45 @@ def generar_dia(fecha, forzar=False):
             break
         else:
             raise RuntimeError(f"No he podido preparar la publicación de las {hora}")
+    if fecha.weekday() in REEL_DIAS:
+        hechos += preparar_reel(fecha, h, forzar)
     return hechos
+
+
+def preparar_reel(fecha, h, forzar=False):
+    from .reel import crear_reel
+    prefijo = f"{fecha.isoformat()}-{REEL_HORA.replace(':', '')}-reel-"
+    if any(COLA.glob(prefijo + "*")) or any(PUBLICADAS.glob(prefijo + "*")):
+        print(f"{fecha} {REEL_HORA}: el reel ya está preparado")
+        return 0
+    momento = dt.datetime.combine(fecha, dt.time.fromisoformat(REEL_HORA), MADRID)
+    if momento < ahora() and not forzar:
+        print(f"{fecha} {REEL_HORA}: ya ha pasado la hora del reel")
+        return 0
+    descartados = set()
+    for intento in range(3):
+        tema = elegir_tema("reels", h, descartados)
+        tmp = COLA / f"_tmp-{prefijo}{slug(tema)}"
+        try:
+            post = crear_reel(tema, h, tmp)
+        except Exception as e:
+            traceback.print_exc()
+            print(f"  descarto el reel «{tema}»: {e}")
+            descartados.add(tema)
+            shutil.rmtree(tmp, ignore_errors=True)
+            continue
+        post["hora"] = momento.isoformat()
+        post["slug"] = slug(tema)
+        destino = COLA / f"{prefijo}{post['slug']}"
+        tmp.rename(destino)
+        escribir(destino / "post.json", post)
+        h["temas"].append({"tema": tema, "formato": "reels", "fecha": fecha.isoformat()})
+        if post.get("musica"):
+            h.setdefault("musica", []).append(post["musica"]["id"])
+        guardar_historial(h)
+        print(f"✓ reel listo: {destino.name}")
+        return 1
+    raise RuntimeError(f"No he podido preparar el reel de las {REEL_HORA}")
 
 
 def generar_prueba(formatos):
@@ -467,10 +505,14 @@ def generar_prueba(formatos):
     for formato in formatos:
         descartados = set()
         for intento in range(3):
-            tema = elegir_tema(formato, h, descartados)
+            tema = elegir_tema("reels" if formato == "reel" else formato, h, descartados)
             carpeta = salida / f"{ahora():%Y%m%d-%H%M}-{formato}-{slug(tema)}"
             try:
-                post = crear(formato, tema, h, carpeta)
+                if formato == "reel":
+                    from .reel import crear_reel
+                    post = crear_reel(tema, h, carpeta)
+                else:
+                    post = crear(formato, tema, h, carpeta)
                 break
             except Exception as e:
                 traceback.print_exc()
@@ -481,7 +523,7 @@ def generar_prueba(formatos):
             raise RuntimeError(f"No he podido crear la prueba de {formato}")
         escribir(carpeta / "post.json", post)
         # en prueba no se gasta el tema, pero sí se evita repetir especies dentro de la misma tanda
-        h["especies"] += [{"latin": e["latin"], "fecha": ahora().date().isoformat()} for e in post["especies"]]
+        h["especies"] += [{"latin": e["latin"], "fecha": ahora().date().isoformat()} for e in post.get("especies", [])]
         h["temas"].append({"tema": tema, "formato": formato, "fecha": "prueba"})
         print(f"✓ prueba lista: {carpeta.name}")
 

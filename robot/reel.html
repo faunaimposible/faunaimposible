@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Fraunces"; font-weight: 800; src: url("{{FONTS}}/fraunces-latin-800-normal.woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 900; src: url("{{FONTS}}/fraunces-latin-900-normal.woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 600; src: url("{{FONTS}}/figtree-latin-600-normal.woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 700; src: url("{{FONTS}}/figtree-latin-700-normal.woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 800; src: url("{{FONTS}}/figtree-latin-800-normal.woff2"); }
+:root { --abisal: #0E2F4F; --coral: #FF6F59; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: transparent; }
+body { font-family: "Figtree"; color: #fff; }
+/* Capa transparente que va encima del vídeo (1080x1920) */
+.capa { width: 1080px; height: 1920px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.capa::before { content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.42) 0%, rgba(0,0,0,0) 10%),
+              linear-gradient(to top, rgba(0,0,0,.82) 0%, rgba(0,0,0,.55) 22%, rgba(0,0,0,0) 42%); }
+.capa > * { position: relative; z-index: 1; }
+.marca { padding: 96px 72px 0; font-family: "Fraunces"; font-weight: 900; font-size: 38px; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
+/* zona segura: Instagram tapa la parte de abajo y la derecha con botones */
+.texto { margin-top: auto; padding: 0 160px 330px 72px; }
+.barra { width: 84px; height: 8px; background: var(--coral); margin-bottom: 30px; }
+.gancho h1 { font-family: "Fraunces"; font-weight: 900; font-size: 104px; line-height: .98; letter-spacing: -.01em; text-shadow: 0 4px 30px rgba(0,0,0,.35); }
+.paso p { font-family: "Fraunces"; font-weight: 800; font-size: 70px; line-height: 1.06; text-shadow: 0 3px 24px rgba(0,0,0,.4); }
+.paso .num { font-family: "Figtree"; font-weight: 800; font-size: 34px; color: var(--coral); margin-bottom: 18px; letter-spacing: .02em; }
+.cierre h2 { font-family: "Fraunces"; font-weight: 900; font-size: 84px; line-height: 1.02; }
+.cierre .cta { display: inline-block; margin-top: 40px; background: var(--coral); color: #fff; font-weight: 800; font-size: 40px; padding: 22px 32px; border-radius: 10px; }
+.credito { position: absolute; left: 72px; bottom: 250px; font-size: 24px; font-weight: 600; opacity: .7; z-index: 1; }
+</style></head>
+<body>
+<div id="capas"></div>
+<script>
+const DATA = {{DATA}};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+document.getElementById("capas").innerHTML = DATA.capas.map((c, i) => {
+  let cuerpo = "";
+  if (c.tipo === "gancho") cuerpo = `<div class="texto gancho"><div class="barra"></div><h1>${esc(c.texto)}</h1></div>`;
+  if (c.tipo === "paso") cuerpo = `<div class="texto paso">${c.num ? `<div class="num">${esc(c.num)}</div>` : ""}<p>${esc(c.texto)}</p></div>`;
+  if (c.tipo === "cierre") cuerpo = `<div class="texto cierre"><h2>${esc(c.texto)}</h2><div class="cta">${esc(c.cta || "Síguenos para más")}</div></div>`;
+  return `<div class="capa" id="c${i + 1}"><div class="marca">Fauna Imposible</div>${cuerpo}
+    ${c.credito ? `<div class="credito">${esc(c.credito)}</div>` : ""}</div>`;
+}).join("");
+// si un texto no cabe, se reduce un poco
+document.fonts.ready.then(() => {
+  document.querySelectorAll(".texto").forEach(t => {
+    const el = t.querySelector("h1,h2,p"); let tam = parseFloat(getComputedStyle(el).fontSize);
+    while (t.getBoundingClientRect().top < 760 && tam > 44) { tam -= 4; el.style.fontSize = tam + "px"; }
+  });
+  document.body.dataset.listo = "1";
+});
+</script>
+</body></html>

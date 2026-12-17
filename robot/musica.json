@@ -1,0 +1,1958 @@
+{
+"fuente": "https://mixkit.co/free-stock-music/",
+"licencia": "Mixkit Stock Music Free License",
+"licencia_url": "https://mixkit.co/license/#musicFree",
+"pistas": [
+{
+"id": 6,
+"titulo": "Fun and Games",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/6/6.mp3",
+"duracion": 139,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 13,
+"titulo": "Summer Fun",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/13/13.mp3",
+"duracion": 139,
+"generos": [
+"cinematic",
+"folk-pop"
+]
+},
+{
+"id": 18,
+"titulo": "Singing Bowl Meditation",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/18/18.mp3",
+"duracion": 132,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 31,
+"titulo": "Dreaming Big",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/31/31.mp3",
+"duracion": 110,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 32,
+"titulo": "Driving Ambition",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/32/32.mp3",
+"duracion": 102,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 38,
+"titulo": "Forever Love",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/38/38.mp3",
+"duracion": 111,
+"generos": [
+"children",
+"film-score"
+]
+},
+{
+"id": 41,
+"titulo": "Love in the Air",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/41/41.mp3",
+"duracion": 120,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 44,
+"titulo": "When in Love",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/44/44.mp3",
+"duracion": 100,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 53,
+"titulo": "Training",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/53/53.mp3",
+"duracion": 101,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 64,
+"titulo": "Dark Shadows",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/64/64.mp3",
+"duracion": 106,
+"generos": [
+"cinematic",
+"traditional"
+]
+},
+{
+"id": 68,
+"titulo": "Out of this World",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/68/68.mp3",
+"duracion": 99,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 69,
+"titulo": "Ramp It Up",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/69/69.mp3",
+"duracion": 102,
+"generos": [
+"corporate-music",
+"rhythmic-underscore"
+]
+},
+{
+"id": 76,
+"titulo": "Epic Games",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/76/76.mp3",
+"duracion": 99,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 79,
+"titulo": "The Journey",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/79/79.mp3",
+"duracion": 108,
+"generos": [
+"cinematic",
+"film-score"
+]
+},
+{
+"id": 88,
+"titulo": "Romantic Getaway",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/88/88.mp3",
+"duracion": 104,
+"generos": [
+"cinematic",
+"classical"
+]
+},
+{
+"id": 89,
+"titulo": "Romantic Vacation",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/89/89.mp3",
+"duracion": 112,
+"generos": [
+"jazz",
+"jazz-blues",
+"cinematic"
+]
+},
+{
+"id": 90,
+"titulo": "Snapshots",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/90/90.mp3",
+"duracion": 107,
+"generos": [
+"edm",
+"rhythmic-underscore"
+]
+},
+{
+"id": 92,
+"titulo": "Time Out",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/92/92.mp3",
+"duracion": 112,
+"generos": [
+"cinematic",
+"dream-pop"
+]
+},
+{
+"id": 104,
+"titulo": "These Nights",
+"artista": "Ahjay Stelino",
+"mp3": "https://assets.mixkit.co/music/104/104.mp3",
+"duracion": 101,
+"generos": [
+"chillout",
+"downtempo"
+]
+},
+{
+"id": 109,
+"titulo": "Deep Meditation",
+"artista": "Alejandro Magaña (A. M.)",
+"mp3": "https://assets.mixkit.co/music/109/109.mp3",
+"duracion": 147,
+"generos": [
+"ambient",
+"chillout"
+]
+},
+{
+"id": 110,
+"titulo": "Departure",
+"artista": "Alejandro Magaña (A. M.)",
+"mp3": "https://assets.mixkit.co/music/110/110.mp3",
+"duracion": 151,
+"generos": [
+"ambient",
+"electronica"
+]
+},
+{
+"id": 116,
+"titulo": "La La Land",
+"artista": "Alejandro Magaña (A. M.)",
+"mp3": "https://assets.mixkit.co/music/116/116.mp3",
+"duracion": 101,
+"generos": [
+"downtempo",
+"electronica"
+]
+},
+{
+"id": 127,
+"titulo": "Valley Sunset",
+"artista": "Alejandro Magaña (A. M.)",
+"mp3": "https://assets.mixkit.co/music/127/127.mp3",
+"duracion": 134,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 135,
+"titulo": "Sleepy Cat",
+"artista": "Alejandro Magaña (A. M.)",
+"mp3": "https://assets.mixkit.co/music/135/135.mp3",
+"duracion": 119,
+"generos": [
+"chillout",
+"downtempo",
+"lo-fi-beats"
+]
+},
+{
+"id": 138,
+"titulo": "Forest Treasure",
+"artista": "Alejandro Magaña (A. M.)",
+"mp3": "https://assets.mixkit.co/music/138/138.mp3",
+"duracion": 104,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 139,
+"titulo": "Spirit in the Woods",
+"artista": "Alejandro Magaña (A. M.)",
+"mp3": "https://assets.mixkit.co/music/139/139.mp3",
+"duracion": 113,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 140,
+"titulo": "Cyberpunk City",
+"artista": "Alejandro Magaña (A. M.)",
+"mp3": "https://assets.mixkit.co/music/140/140.mp3",
+"duracion": 100,
+"generos": [
+"ambient",
+"cinematic",
+"electronica"
+]
+},
+{
+"id": 141,
+"titulo": "Cyberpunk City 2",
+"artista": "Alejandro Magaña (A. M.)",
+"mp3": "https://assets.mixkit.co/music/141/141.mp3",
+"duracion": 115,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 147,
+"titulo": "Spirit in the Woods 2",
+"artista": "Alejandro Magaña (A. M.)",
+"mp3": "https://assets.mixkit.co/music/147/147.mp3",
+"duracion": 104,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 148,
+"titulo": "Forest Mist Whispers",
+"artista": "Alejandro Magaña (A. M.)",
+"mp3": "https://assets.mixkit.co/music/148/148.mp3",
+"duracion": 151,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 156,
+"titulo": "Fhloston Paradise Arrival",
+"artista": "Alejandro Magaña (A. M.)",
+"mp3": "https://assets.mixkit.co/music/156/156.mp3",
+"duracion": 103,
+"generos": [
+"ambient",
+"post-rock"
+]
+},
+{
+"id": 161,
+"titulo": "Minimal Techno 02",
+"artista": "Alejandro Magaña (A. M.)",
+"mp3": "https://assets.mixkit.co/music/161/161.mp3",
+"duracion": 94,
+"generos": [
+"house",
+"rhythmic-underscore"
+]
+},
+{
+"id": 168,
+"titulo": "Staring at the Night Sky",
+"artista": "Alejandro Magaña (A. M.)",
+"mp3": "https://assets.mixkit.co/music/168/168.mp3",
+"duracion": 142,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 169,
+"titulo": "Zanarkand Forest",
+"artista": "Alejandro Magaña (A. M.)",
+"mp3": "https://assets.mixkit.co/music/169/169.mp3",
+"duracion": 113,
+"generos": [
+"ambient",
+"electronica"
+]
+},
+{
+"id": 172,
+"titulo": "Amu Dabi",
+"artista": "Alejandro Magaña (A. M.)",
+"mp3": "https://assets.mixkit.co/music/172/172.mp3",
+"duracion": 168,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 184,
+"titulo": "Vastness",
+"artista": "Andrew Ev",
+"mp3": "https://assets.mixkit.co/music/184/184.mp3",
+"duracion": 230,
+"generos": [
+"ambient",
+"cinematic",
+"electronica"
+]
+},
+{
+"id": 188,
+"titulo": "Echoes",
+"artista": "Andrew Ev",
+"mp3": "https://assets.mixkit.co/music/188/188.mp3",
+"duracion": 226,
+"generos": [
+"atmospheres",
+"cinematic",
+"drone-music"
+]
+},
+{
+"id": 222,
+"titulo": "Love Slave",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/222/222.mp3",
+"duracion": 116,
+"generos": [
+"downtempo",
+"hip-hop"
+]
+},
+{
+"id": 251,
+"titulo": "Ambient",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/251/251.mp3",
+"duracion": 114,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 253,
+"titulo": "Relaxation 2",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/253/253.mp3",
+"duracion": 113,
+"generos": [
+"electronic",
+"ambient"
+]
+},
+{
+"id": 270,
+"titulo": "Shark Thank",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/270/270.mp3",
+"duracion": 97,
+"generos": [
+"orchestral-hybrid"
+]
+},
+{
+"id": 272,
+"titulo": "Wedding Music",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/272/272.mp3",
+"duracion": 129,
+"generos": [
+"cinematic",
+"orchestral-pop"
+]
+},
+{
+"id": 292,
+"titulo": "Relax Beat",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/292/292.mp3",
+"duracion": 108,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 310,
+"titulo": "Alignment",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/310/310.mp3",
+"duracion": 95,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 321,
+"titulo": "I Just Need Love",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/321/321.mp3",
+"duracion": 104,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 322,
+"titulo": "Life's a Movie",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/322/322.mp3",
+"duracion": 121,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 324,
+"titulo": "Smooth Meditation",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/324/324.mp3",
+"duracion": 154,
+"generos": [
+"ambient",
+"new-age"
+]
+},
+{
+"id": 325,
+"titulo": "Yoga Tune",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/325/325.mp3",
+"duracion": 97,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 340,
+"titulo": "Nap Time",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/340/340.mp3",
+"duracion": 103,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 344,
+"titulo": "Meditation Sitar",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/344/344.mp3",
+"duracion": 97,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 345,
+"titulo": "Nature Meditation",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/345/345.mp3",
+"duracion": 100,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 347,
+"titulo": "Transcending",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/347/347.mp3",
+"duracion": 104,
+"generos": [
+"film-score",
+"new-age"
+]
+},
+{
+"id": 350,
+"titulo": "Follow Me Home",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/350/350.mp3",
+"duracion": 74,
+"generos": [
+"pop",
+"cinematic"
+]
+},
+{
+"id": 365,
+"titulo": "Relaxation Meditation",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/365/365.mp3",
+"duracion": 104,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 382,
+"titulo": "Meditation 05",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/382/382.mp3",
+"duracion": 108,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 383,
+"titulo": "Pondering",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/383/383.mp3",
+"duracion": 105,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 385,
+"titulo": "Yoga Music 05",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/385/385.mp3",
+"duracion": 128,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 386,
+"titulo": "Yoga Music 04",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/386/386.mp3",
+"duracion": 111,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 387,
+"titulo": "Zin Uru",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/387/387.mp3",
+"duracion": 96,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 419,
+"titulo": "Pilates and Yoga",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/419/419.mp3",
+"duracion": 96,
+"generos": [
+"ambient",
+"electronica"
+]
+},
+{
+"id": 441,
+"titulo": "Meditation",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/441/441.mp3",
+"duracion": 118,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 442,
+"titulo": "Nature Yoga",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/442/442.mp3",
+"duracion": 108,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 444,
+"titulo": "Yoga Song",
+"artista": "Arulo",
+"mp3": "https://assets.mixkit.co/music/444/444.mp3",
+"duracion": 98,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 466,
+"titulo": "Games Worldbeat",
+"artista": "Bernardo R.",
+"mp3": "https://assets.mixkit.co/music/466/466.mp3",
+"duracion": 107,
+"generos": [
+"cinematic",
+"medieval",
+"world"
+]
+},
+{
+"id": 503,
+"titulo": "Christmas Jazz",
+"artista": "Diego Nava",
+"mp3": "https://assets.mixkit.co/music/503/503.mp3",
+"duracion": 94,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 509,
+"titulo": "Holiday / Seasonal 2",
+"artista": "Diego Nava",
+"mp3": "https://assets.mixkit.co/music/509/509.mp3",
+"duracion": 95,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 517,
+"titulo": "Jungle Voices",
+"artista": "Diego Nava",
+"mp3": "https://assets.mixkit.co/music/517/517.mp3",
+"duracion": 98,
+"generos": [
+"electronic",
+"cinematic",
+"electronica"
+]
+},
+{
+"id": 520,
+"titulo": "Ode to Loneliness",
+"artista": "Diego Nava",
+"mp3": "https://assets.mixkit.co/music/520/520.mp3",
+"duracion": 119,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 523,
+"titulo": "Rising Sun",
+"artista": "Diego Nava",
+"mp3": "https://assets.mixkit.co/music/523/523.mp3",
+"duracion": 92,
+"generos": [
+"cinematic",
+"edm",
+"electropop"
+]
+},
+{
+"id": 527,
+"titulo": "Vocal Percussions",
+"artista": "Diego Nava",
+"mp3": "https://assets.mixkit.co/music/527/527.mp3",
+"duracion": 105,
+"generos": [
+"rhythmic-underscore",
+"world"
+]
+},
+{
+"id": 531,
+"titulo": "Lullaby Night",
+"artista": "Diego Nava",
+"mp3": "https://assets.mixkit.co/music/531/531.mp3",
+"duracion": 103,
+"generos": [
+"film-score",
+"folk-pop"
+]
+},
+{
+"id": 535,
+"titulo": "Happy Spring",
+"artista": "Diego Nava",
+"mp3": "https://assets.mixkit.co/music/535/535.mp3",
+"duracion": 95,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 542,
+"titulo": "A Love Theme",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/542/542.mp3",
+"duracion": 124,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 543,
+"titulo": "A New Life",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/543/543.mp3",
+"duracion": 99,
+"generos": [
+"cinematic",
+"film-score",
+"orchestral-hybrid"
+]
+},
+{
+"id": 544,
+"titulo": "Kids on the Beach",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/544/544.mp3",
+"duracion": 124,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 545,
+"titulo": "Rebecca on the Shore",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/545/545.mp3",
+"duracion": 112,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 546,
+"titulo": "The Farewell",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/546/546.mp3",
+"duracion": 104,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 552,
+"titulo": "Masking the Masters",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/552/552.mp3",
+"duracion": 220,
+"generos": [
+"electronica",
+"orchestral-hybrid"
+]
+},
+{
+"id": 554,
+"titulo": "Sonnor",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/554/554.mp3",
+"duracion": 232,
+"generos": [
+"electronica",
+"underscore"
+]
+},
+{
+"id": 563,
+"titulo": "Red Lights Adhafera",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/563/563.mp3",
+"duracion": 299,
+"generos": [
+"ambient",
+"electronica"
+]
+},
+{
+"id": 564,
+"titulo": "Goats",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/564/564.mp3",
+"duracion": 212,
+"generos": [
+"atmospheres"
+]
+},
+{
+"id": 565,
+"titulo": "Fallen (Asper)",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/565/565.mp3",
+"duracion": 295,
+"generos": [
+"atmospheres",
+"film-score"
+]
+},
+{
+"id": 566,
+"titulo": "Daniel & Me",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/566/566.mp3",
+"duracion": 190,
+"generos": [
+"atmospheres"
+]
+},
+{
+"id": 570,
+"titulo": "Sonor #2",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/570/570.mp3",
+"duracion": 262,
+"generos": [
+"electronic",
+"ambient"
+]
+},
+{
+"id": 571,
+"titulo": "Voxscape",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/571/571.mp3",
+"duracion": 300,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 573,
+"titulo": "First Kiss",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/573/573.mp3",
+"duracion": 203,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 584,
+"titulo": "Rest Now",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/584/584.mp3",
+"duracion": 300,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 585,
+"titulo": "Sonor 07",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/585/585.mp3",
+"duracion": 238,
+"generos": [
+"new-age"
+]
+},
+{
+"id": 586,
+"titulo": "Charlotte",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/586/586.mp3",
+"duracion": 225,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 587,
+"titulo": "Discover",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/587/587.mp3",
+"duracion": 144,
+"generos": [
+"film-score",
+"orchestral-pop"
+]
+},
+{
+"id": 588,
+"titulo": "Feedback Dreams",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/588/588.mp3",
+"duracion": 149,
+"generos": [
+"ambient",
+"atmospheres"
+]
+},
+{
+"id": 592,
+"titulo": "Miss You",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/592/592.mp3",
+"duracion": 238,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 593,
+"titulo": "Opalescent",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/593/593.mp3",
+"duracion": 284,
+"generos": [
+"ambient",
+"electronica"
+]
+},
+{
+"id": 594,
+"titulo": "River Flow",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/594/594.mp3",
+"duracion": 270,
+"generos": [
+"cinematic",
+"electronica"
+]
+},
+{
+"id": 595,
+"titulo": "Secret Garden",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/595/595.mp3",
+"duracion": 153,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 597,
+"titulo": "Vertigo",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/597/597.mp3",
+"duracion": 191,
+"generos": [
+"cinematic",
+"film-score"
+]
+},
+{
+"id": 598,
+"titulo": "We Will Get It",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/598/598.mp3",
+"duracion": 269,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 600,
+"titulo": "Sicilian Cafe",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/600/600.mp3",
+"duracion": 148,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 601,
+"titulo": "Skyline",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/601/601.mp3",
+"duracion": 206,
+"generos": [
+"classical",
+"film-score"
+]
+},
+{
+"id": 602,
+"titulo": "The Snail",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/602/602.mp3",
+"duracion": 189,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 606,
+"titulo": "Drawing the Sky",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/606/606.mp3",
+"duracion": 207,
+"generos": [
+"cinematic",
+"orchestral-pop"
+]
+},
+{
+"id": 607,
+"titulo": "Forest Walk",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/607/607.mp3",
+"duracion": 174,
+"generos": [
+"ambient",
+"electronica",
+"cinematic"
+]
+},
+{
+"id": 609,
+"titulo": "Moon Walk",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/609/609.mp3",
+"duracion": 205,
+"generos": [
+"cinematic",
+"electronica"
+]
+},
+{
+"id": 613,
+"titulo": "Sicilian Coffee",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/613/613.mp3",
+"duracion": 153,
+"generos": [
+"cinematic",
+"film-score"
+]
+},
+{
+"id": 614,
+"titulo": "Silent Descent",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/614/614.mp3",
+"duracion": 160,
+"generos": [
+"cinematic",
+"film-score"
+]
+},
+{
+"id": 615,
+"titulo": "Tapis",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/615/615.mp3",
+"duracion": 163,
+"generos": [
+"cinematic",
+"film-score"
+]
+},
+{
+"id": 616,
+"titulo": "What it Takes",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/616/616.mp3",
+"duracion": 298,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 625,
+"titulo": "Fragments Of Bangkok",
+"artista": "Eugenio Mininni",
+"mp3": "https://assets.mixkit.co/music/625/625.mp3",
+"duracion": 300,
+"generos": [
+"atmospheres",
+"film-score"
+]
+},
+{
+"id": 640,
+"titulo": "Smooth Jazz",
+"artista": "Francisco Alvear",
+"mp3": "https://assets.mixkit.co/music/640/640.mp3",
+"duracion": 142,
+"generos": [
+"chillout",
+"downtempo"
+]
+},
+{
+"id": 649,
+"titulo": "Sad Jazz",
+"artista": "Francisco Alvear",
+"mp3": "https://assets.mixkit.co/music/649/649.mp3",
+"duracion": 186,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 655,
+"titulo": "Chillax",
+"artista": "Francisco Alvear",
+"mp3": "https://assets.mixkit.co/music/655/655.mp3",
+"duracion": 144,
+"generos": [
+"new-age"
+]
+},
+{
+"id": 657,
+"titulo": "Wedding 01",
+"artista": "Francisco Alvear",
+"mp3": "https://assets.mixkit.co/music/657/657.mp3",
+"duracion": 146,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 659,
+"titulo": "Romantic",
+"artista": "Francisco Alvear",
+"mp3": "https://assets.mixkit.co/music/659/659.mp3",
+"duracion": 159,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 660,
+"titulo": "Wedding 02",
+"artista": "Francisco Alvear",
+"mp3": "https://assets.mixkit.co/music/660/660.mp3",
+"duracion": 136,
+"generos": [
+"film-score",
+"trailer-music"
+]
+},
+{
+"id": 663,
+"titulo": "Latino 01",
+"artista": "Francisco Alvear",
+"mp3": "https://assets.mixkit.co/music/663/663.mp3",
+"duracion": 132,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 667,
+"titulo": "Random",
+"artista": "Francisco Alvear",
+"mp3": "https://assets.mixkit.co/music/667/667.mp3",
+"duracion": 127,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 669,
+"titulo": "Harp Relax",
+"artista": "Francisco Alvear",
+"mp3": "https://assets.mixkit.co/music/669/669.mp3",
+"duracion": 121,
+"generos": [
+"new-age"
+]
+},
+{
+"id": 671,
+"titulo": "Piano Horror",
+"artista": "Francisco Alvear",
+"mp3": "https://assets.mixkit.co/music/671/671.mp3",
+"duracion": 113,
+"generos": [
+"cinematic",
+"drone-music",
+"film-score"
+]
+},
+{
+"id": 672,
+"titulo": "Wedding Harp",
+"artista": "Francisco Alvear",
+"mp3": "https://assets.mixkit.co/music/672/672.mp3",
+"duracion": 141,
+"generos": [
+"film-and-orchestral",
+"film-score"
+]
+},
+{
+"id": 676,
+"titulo": "Epical Drums 01",
+"artista": "Grigoriy Nuzhny",
+"mp3": "https://assets.mixkit.co/music/676/676.mp3",
+"duracion": 106,
+"generos": [
+"cinematic",
+"percussion-trailer",
+"sound-elements"
+]
+},
+{
+"id": 677,
+"titulo": "Epical Drums 02",
+"artista": "Grigoriy Nuzhny",
+"mp3": "https://assets.mixkit.co/music/677/677.mp3",
+"duracion": 123,
+"generos": [
+"cinematic",
+"percussion-trailer",
+"sound-elements"
+]
+},
+{
+"id": 678,
+"titulo": "Epical Drums 03",
+"artista": "Grigoriy Nuzhny",
+"mp3": "https://assets.mixkit.co/music/678/678.mp3",
+"duracion": 183,
+"generos": [
+"cinematic",
+"orchestral-hybrid"
+]
+},
+{
+"id": 679,
+"titulo": "Epical Drums 04",
+"artista": "Grigoriy Nuzhny",
+"mp3": "https://assets.mixkit.co/music/679/679.mp3",
+"duracion": 121,
+"generos": [
+"cinematic",
+"orchestral-hybrid"
+]
+},
+{
+"id": 680,
+"titulo": "Epical Drums 05",
+"artista": "Grigoriy Nuzhny",
+"mp3": "https://assets.mixkit.co/music/680/680.mp3",
+"duracion": 102,
+"generos": [
+"cinematic",
+"film-score",
+"orchestral-hybrid"
+]
+},
+{
+"id": 681,
+"titulo": "Classical vibes 1",
+"artista": "Grigoriy Nuzhny",
+"mp3": "https://assets.mixkit.co/music/681/681.mp3",
+"duracion": 110,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 682,
+"titulo": "Classical vibes 2",
+"artista": "Grigoriy Nuzhny",
+"mp3": "https://assets.mixkit.co/music/682/682.mp3",
+"duracion": 113,
+"generos": [
+"children",
+"film-score"
+]
+},
+{
+"id": 683,
+"titulo": "Classical vibes 3",
+"artista": "Grigoriy Nuzhny",
+"mp3": "https://assets.mixkit.co/music/683/683.mp3",
+"duracion": 125,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 684,
+"titulo": "Classical vibes 4",
+"artista": "Grigoriy Nuzhny",
+"mp3": "https://assets.mixkit.co/music/684/684.mp3",
+"duracion": 137,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 688,
+"titulo": "Classical vibes 5",
+"artista": "Grigoriy Nuzhny",
+"mp3": "https://assets.mixkit.co/music/688/688.mp3",
+"duracion": 123,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 691,
+"titulo": "Holidays 2",
+"artista": "Grigoriy Nuzhny",
+"mp3": "https://assets.mixkit.co/music/691/691.mp3",
+"duracion": 108,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 698,
+"titulo": "Pop 06",
+"artista": "Grigoriy Nuzhny",
+"mp3": "https://assets.mixkit.co/music/698/698.mp3",
+"duracion": 153,
+"generos": [
+"lounge",
+"downtempo"
+]
+},
+{
+"id": 708,
+"titulo": "Classical 1",
+"artista": "Jonny S.",
+"mp3": "https://assets.mixkit.co/music/708/708.mp3",
+"duracion": 111,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 709,
+"titulo": "Classical 2",
+"artista": "Jonny S.",
+"mp3": "https://assets.mixkit.co/music/709/709.mp3",
+"duracion": 124,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 710,
+"titulo": "Classical 3",
+"artista": "Jonny S.",
+"mp3": "https://assets.mixkit.co/music/710/710.mp3",
+"duracion": 108,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 711,
+"titulo": "Classical 4",
+"artista": "Jonny S.",
+"mp3": "https://assets.mixkit.co/music/711/711.mp3",
+"duracion": 189,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 712,
+"titulo": "Classical 5",
+"artista": "Jonny S.",
+"mp3": "https://assets.mixkit.co/music/712/712.mp3",
+"duracion": 216,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 713,
+"titulo": "Classical 6",
+"artista": "Jonny S.",
+"mp3": "https://assets.mixkit.co/music/713/713.mp3",
+"duracion": 110,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 714,
+"titulo": "Classical 7",
+"artista": "Jonny S.",
+"mp3": "https://assets.mixkit.co/music/714/714.mp3",
+"duracion": 156,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 715,
+"titulo": "Classical 8",
+"artista": "Jonny S.",
+"mp3": "https://assets.mixkit.co/music/715/715.mp3",
+"duracion": 135,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 716,
+"titulo": "Classical 9",
+"artista": "Jonny S.",
+"mp3": "https://assets.mixkit.co/music/716/716.mp3",
+"duracion": 172,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 717,
+"titulo": "Classical 10",
+"artista": "Jonny S.",
+"mp3": "https://assets.mixkit.co/music/717/717.mp3",
+"duracion": 212,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 720,
+"titulo": "New Bass 01",
+"artista": "Lily J",
+"mp3": "https://assets.mixkit.co/music/720/720.mp3",
+"duracion": 96,
+"generos": [
+"underscore"
+]
+},
+{
+"id": 724,
+"titulo": "PlaceIt World 01",
+"artista": "Lily J",
+"mp3": "https://assets.mixkit.co/music/724/724.mp3",
+"duracion": 96,
+"generos": [
+"cinematic",
+"corporate-music",
+"film-and-orchestral"
+]
+},
+{
+"id": 726,
+"titulo": "Uplifting Bass",
+"artista": "Lily J",
+"mp3": "https://assets.mixkit.co/music/726/726.mp3",
+"duracion": 96,
+"generos": [
+"electronic",
+"ambient"
+]
+},
+{
+"id": 727,
+"titulo": "Pop Track 01",
+"artista": "Lily J",
+"mp3": "https://assets.mixkit.co/music/727/727.mp3",
+"duracion": 122,
+"generos": [
+"rhythmic-underscore",
+"underscore"
+]
+},
+{
+"id": 733,
+"titulo": "Percussions 01",
+"artista": "Lily J",
+"mp3": "https://assets.mixkit.co/music/733/733.mp3",
+"duracion": 102,
+"generos": [
+"rhythmic-underscore",
+"world"
+]
+},
+{
+"id": 746,
+"titulo": "Relaxation 02",
+"artista": "Lily J",
+"mp3": "https://assets.mixkit.co/music/746/746.mp3",
+"duracion": 100,
+"generos": [
+"underscore"
+]
+},
+{
+"id": 749,
+"titulo": "Relaxation 05",
+"artista": "Lily J",
+"mp3": "https://assets.mixkit.co/music/749/749.mp3",
+"duracion": 118,
+"generos": [
+"ambient",
+"corporate-music"
+]
+},
+{
+"id": 758,
+"titulo": "Romantic 04",
+"artista": "Lily J",
+"mp3": "https://assets.mixkit.co/music/758/758.mp3",
+"duracion": 135,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 759,
+"titulo": "Romantic 05",
+"artista": "Lily J",
+"mp3": "https://assets.mixkit.co/music/759/759.mp3",
+"duracion": 112,
+"generos": [
+"cinematic",
+"corporate-music",
+"underscore"
+]
+},
+{
+"id": 760,
+"titulo": "Relaxation 07",
+"artista": "Lily J",
+"mp3": "https://assets.mixkit.co/music/760/760.mp3",
+"duracion": 144,
+"generos": [
+"ambient"
+]
+},
+{
+"id": 761,
+"titulo": "Percussion 05",
+"artista": "Lily J",
+"mp3": "https://assets.mixkit.co/music/761/761.mp3",
+"duracion": 126,
+"generos": [
+"rhythmic-underscore"
+]
+},
+{
+"id": 767,
+"titulo": "Lo-Fi 05",
+"artista": "Lily J",
+"mp3": "https://assets.mixkit.co/music/767/767.mp3",
+"duracion": 126,
+"generos": [
+"rhythmic-underscore"
+]
+},
+{
+"id": 770,
+"titulo": "Autofahren",
+"artista": "Mauro Urbina",
+"mp3": "https://assets.mixkit.co/music/770/770.mp3",
+"duracion": 284,
+"generos": [
+"deep-house",
+"cinematic"
+]
+},
+{
+"id": 797,
+"titulo": "Forever in My Heart",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/797/797.mp3",
+"duracion": 149,
+"generos": [
+"cinematic",
+"contemporary-folk"
+]
+},
+{
+"id": 806,
+"titulo": "I'll Always Remember",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/806/806.mp3",
+"duracion": 178,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 819,
+"titulo": "Touch of YourSkin",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/819/819.mp3",
+"duracion": 140,
+"generos": [
+"underscore"
+]
+},
+{
+"id": 838,
+"titulo": "Stay With Me",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/838/838.mp3",
+"duracion": 127,
+"generos": [
+"corporate-music",
+"rhythmic-underscore"
+]
+},
+{
+"id": 842,
+"titulo": "Ahead of Time",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/842/842.mp3",
+"duracion": 125,
+"generos": [
+"rhythmic-underscore",
+"soul"
+]
+},
+{
+"id": 845,
+"titulo": "I will Remember",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/845/845.mp3",
+"duracion": 143,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 846,
+"titulo": "I Won't surrender",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/846/846.mp3",
+"duracion": 114,
+"generos": [
+"cinematic",
+"film-score",
+"trailer-music"
+]
+},
+{
+"id": 853,
+"titulo": "Night Patrol",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/853/853.mp3",
+"duracion": 89,
+"generos": [
+"funk",
+"rhythmic-underscore"
+]
+},
+{
+"id": 871,
+"titulo": "Fright Night",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/871/871.mp3",
+"duracion": 101,
+"generos": [
+"cinematic",
+"film-score"
+]
+},
+{
+"id": 887,
+"titulo": "Too Sexy for Halloween",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/887/887.mp3",
+"duracion": 113,
+"generos": [
+"lounge",
+"downtempo"
+]
+},
+{
+"id": 892,
+"titulo": "Vampires in the City",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/892/892.mp3",
+"duracion": 100,
+"generos": [
+"cinematic",
+"film-score"
+]
+},
+{
+"id": 904,
+"titulo": "Forever a Sinner",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/904/904.mp3",
+"duracion": 103,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 912,
+"titulo": "My Christmas Prayer",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/912/912.mp3",
+"duracion": 233,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 933,
+"titulo": "I'm Under The Radar",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/933/933.mp3",
+"duracion": 109,
+"generos": [
+"rhythmic-underscore"
+]
+},
+{
+"id": 952,
+"titulo": "Dreaming of You",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/952/952.mp3",
+"duracion": 149,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 955,
+"titulo": "I Believe 2",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/955/955.mp3",
+"duracion": 104,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 956,
+"titulo": "I Wanna Know",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/956/956.mp3",
+"duracion": 163,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 957,
+"titulo": "I'll Take You to My Heart",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/957/957.mp3",
+"duracion": 163,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 958,
+"titulo": "I'm So In Love with You",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/958/958.mp3",
+"duracion": 126,
+"generos": [
+"new-age"
+]
+},
+{
+"id": 988,
+"titulo": "Day Dreamin' with U",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/988/988.mp3",
+"duracion": 118,
+"generos": [
+"chillout",
+"downtempo"
+]
+},
+{
+"id": 993,
+"titulo": "Finding Myself",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/993/993.mp3",
+"duracion": 134,
+"generos": [
+"ambient",
+"new-age"
+]
+},
+{
+"id": 1015,
+"titulo": "A Christmas Hero",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/1015/1015.mp3",
+"duracion": 89,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 1019,
+"titulo": "Am I In love?",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/1019/1019.mp3",
+"duracion": 137,
+"generos": [
+"underscore"
+]
+},
+{
+"id": 1038,
+"titulo": "Old Old Love",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/1038/1038.mp3",
+"duracion": 107,
+"generos": [
+"folk",
+"underscore"
+]
+},
+{
+"id": 1047,
+"titulo": "To the Next Round",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/1047/1047.mp3",
+"duracion": 126,
+"generos": [
+"rhythmic-underscore"
+]
+},
+{
+"id": 1058,
+"titulo": "Don't Leave Me Tonight",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/1058/1058.mp3",
+"duracion": 143,
+"generos": [
+"underscore"
+]
+},
+{
+"id": 1081,
+"titulo": "We'll Be Okay",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/1081/1081.mp3",
+"duracion": 104,
+"generos": [
+"film-score"
+]
+},
+{
+"id": 1142,
+"titulo": "Gummies",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/1142/1142.mp3",
+"duracion": 100,
+"generos": [
+"synthpop",
+"underscore"
+]
+},
+{
+"id": 1148,
+"titulo": "My Father Tells Me",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/1148/1148.mp3",
+"duracion": 101,
+"generos": [
+"rhythmic-underscore",
+"world"
+]
+},
+{
+"id": 1167,
+"titulo": "Close Up",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/1167/1167.mp3",
+"duracion": 95,
+"generos": [
+"corporate-music",
+"rhythmic-underscore"
+]
+},
+{
+"id": 1170,
+"titulo": "Crumpled Letters",
+"artista": "Michael Ramir C.",
+"mp3": "https://assets.mixkit.co/music/1170/1170.mp3",
+"duracion": 116,
+"generos": [
+"chillout",
+"rhythmic-underscore"
+]
+}
+]
+}

@@ -25,15 +25,15 @@ def _post(url, **datos):
     return r.json()
 
 
-def _esperar(contenedor, token, host):
-    for _ in range(40):
+def _esperar(contenedor, token, host, intentos=40, pausa=6):
+    for _ in range(intentos):
         r = requests.get(f"{host}/{contenedor}", params={"fields": "status_code", "access_token": token}, timeout=60)
         estado = r.json().get("status_code") if r.ok else None
         if estado == "FINISHED":
             return
         if estado in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"Instagram no pudo procesar el contenedor {contenedor}: {r.text[:300]}")
-        time.sleep(6)
+        time.sleep(pausa)
     raise RuntimeError(f"Instagram tarda demasiado en procesar {contenedor}")
 
 
@@ -69,6 +69,28 @@ def publicar_carrusel(carpeta, post, token, cuenta):
                      caption=post["caption"], access_token=token)["id"]
     _esperar(carrusel, token, host)
     media = _post(f"{host}/{ig_id}/media_publish", creation_id=carrusel, access_token=token)["id"]
+    r = requests.get(f"{host}/{media}", params={"fields": "permalink", "access_token": token}, timeout=60)
+    return media, (r.json().get("permalink") if r.ok else None)
+
+
+def publicar_reel(carpeta, post, token, cuenta):
+    host, ig_id = cuenta["host"], cuenta["ig_id"]
+    (portada, video), bases = urls(carpeta, [post["portada"], post["video"]])
+    # para el vídeo, mejor un servidor que lo sirva como video/mp4
+    for base in reversed(bases):
+        intento = f"{base}/{post['video']}"
+        try:
+            r = requests.get(intento, timeout=120, stream=True)
+            if r.ok and r.headers.get("content-type", "").startswith("video/"):
+                video = intento
+                break
+        except requests.RequestException:
+            pass
+    print(f"  vídeo: {video}")
+    contenedor = _post(f"{host}/{ig_id}/media", media_type="REELS", video_url=video, cover_url=portada,
+                       caption=post["caption"], share_to_feed="true", access_token=token)["id"]
+    _esperar(contenedor, token, host, intentos=80, pausa=10)
+    media = _post(f"{host}/{ig_id}/media_publish", creation_id=contenedor, access_token=token)["id"]
     r = requests.get(f"{host}/{media}", params={"fields": "permalink", "access_token": token}, timeout=60)
     return media, (r.json().get("permalink") if r.ok else None)
 
@@ -128,7 +150,10 @@ def main():
         return
 
     print(f"Publicando {carpeta.name}…")
-    media, enlace = publicar_carrusel(carpeta, post, token, cuenta)
+    if post.get("tipo") == "reel":
+        media, enlace = publicar_reel(carpeta, post, token, cuenta)
+    else:
+        media, enlace = publicar_carrusel(carpeta, post, token, cuenta)
     mover(carpeta, post, estado="publicada", media_id=media, enlace=enlace, publicada=ahora().isoformat())
     h = historial()
     h["publicadas"].append({"carpeta": carpeta.name, "fecha": ahora().isoformat(), "enlace": enlace})
